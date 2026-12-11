@@ -34,7 +34,10 @@ export function OngekiProfilePage() {
 
   const ratingType = getRatingType(profile.playerRating);
   const newRatingType = getNewRatingType(profile.newPlayerRating);
-  const oldRating = compareVersion(profile.lastRomVersion, '1.50.00', '<');
+  // Some recent ROM versions still return only the legacy rating fields.
+  const hasLegacyRating = Number.isFinite(profile.playerRating);
+  const showNewRating = Number.isFinite(profile.newPlayerRating)
+    && (!hasLegacyRating || compareVersion(profile.lastRomVersion ?? '', '1.50.00', '>='));
   const pad2 = (n: number) => String(n).padStart(2, '0');
 
   const maskDigits: number[] = [
@@ -123,7 +126,7 @@ export function OngekiProfilePage() {
               {profile.battlePoint.toLocaleString()}
             </div>
 
-            {oldRating && (
+            {!showNewRating && hasLegacyRating && (
               <>
                 <img
                   className="rating-header"
@@ -170,14 +173,16 @@ export function OngekiProfilePage() {
                     }
                     alt=""
                   />
-                  <div className="rating-highest text-nowrap">
-                    (Max: {(profile.highestRating / 100).toFixed(2)})
-                  </div>
+                  {Number.isFinite(profile.highestRating) && (
+                    <div className="rating-highest text-nowrap">
+                      (Max: {(profile.highestRating / 100).toFixed(2)})
+                    </div>
+                  )}
                 </div>
               </>
             )}
 
-            {!oldRating && (
+            {showNewRating && (
               <>
                 <img
                   className="rating-header"

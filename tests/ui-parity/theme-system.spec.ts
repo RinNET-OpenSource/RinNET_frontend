@@ -2,6 +2,10 @@ import { expect, test, type Browser, type BrowserContext, type Page } from '@pla
 import { readFile } from 'node:fs/promises';
 
 const REACT_ORIGIN = process.env.REACT_ORIGIN ?? 'https://portal.naominet.live:5173';
+const baSurfaceModes = [
+  ['light', 'rgb(255, 255, 255)'],
+  ['dark', 'rgb(27, 44, 64)'],
+] as const;
 
 type Rgba = readonly [red: number, green: number, blue: number, alpha: number];
 
@@ -319,6 +323,283 @@ test('the first-paint script restores generic theme state without a catalog or B
   await context.close();
 });
 
+test('BA applies a saved dark preference before React starts', async ({ browser }) => {
+  const context = await themeContext(browser, { themeFamily: 'ba', colorTheme: 'dark' });
+  const page = await context.newPage();
+  await page.route('**/src/main.tsx*', (route) => route.abort());
+  await page.goto(REACT_ORIGIN, { waitUntil: 'domcontentloaded' });
+
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'ba');
+  await expect(page.locator('html')).toHaveAttribute('data-color-scheme', 'dark');
+  await context.close();
+});
+
+test('BA lets the user switch color modes and retains the preference across families', async ({ browser }) => {
+  const context = await themeContext(browser, { themeFamily: 'legacy', colorTheme: 'light' });
+  const page = await context.newPage();
+  await page.goto(REACT_ORIGIN, { waitUntil: 'domcontentloaded' });
+
+  const html = page.locator('html');
+  const trigger = page.getByLabel('主题', { exact: true });
+  const menu = page.getByRole('menu');
+
+  await trigger.click();
+  await menu.getByRole('menuitem', { name: '蔚蓝档案', exact: true }).click();
+  await expect(html).toHaveAttribute('data-theme', 'ba');
+  await expect(html).toHaveAttribute('data-color-scheme', 'light');
+  await expect(html).toHaveAttribute('data-bs-theme', 'light');
+  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#eaf4ff');
+  await expect(page.getByRole('heading', { name: 'RinNET', exact: true })).toBeVisible();
+
+  await trigger.click();
+  await expect(menu.getByText('明暗模式', { exact: true })).toBeVisible();
+  await menu.getByRole('menuitem', { name: '深色', exact: true }).click();
+  await expect(html).toHaveAttribute('data-color-scheme', 'dark');
+  await expect(html).toHaveAttribute('data-bs-theme', 'dark');
+  await expect(html).toHaveCSS('color-scheme', 'dark');
+  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#15263a');
+  await expect(page.getByRole('img', { name: 'RinNET', exact: true })).toHaveAttribute('src', /rinnet-title-dark/);
+  expect(await page.evaluate(() => localStorage.getItem('colorTheme'))).toBe('dark');
+
+  await trigger.click();
+  await expect(menu.getByRole('menuitem', { name: '深色', exact: true })).toHaveAttribute('aria-current', 'true');
+  await menu.getByRole('menuitem', { name: '经典', exact: true }).click();
+  await expect(html).toHaveAttribute('data-color-scheme', 'dark');
+  await expect(html).toHaveAttribute('data-bs-theme', 'dark');
+  expect(await page.evaluate(() => localStorage.getItem('colorTheme'))).toBe('dark');
+
+  await context.close();
+});
+
+test('BA follows system color changes in automatic mode', async ({ browser }) => {
+  const context = await themeContext(browser, { themeFamily: 'ba', colorTheme: 'auto' });
+  const page = await context.newPage();
+  await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 320, height: 740 });
+  await page.goto(REACT_ORIGIN, { waitUntil: 'domcontentloaded' });
+
+  const html = page.locator('html');
+  await expect(html).toHaveAttribute('data-color-scheme', 'dark');
+  await expect(page.locator('.ba-home-logo')).toBeVisible();
+  expect(await html.evaluate((element) => element.scrollWidth)).toBe(320);
+  await expect(page.locator('.ba-fx-host')).toHaveCount(0);
+  await page.emulateMedia({ colorScheme: 'light' });
+  await expect(html).toHaveAttribute('data-color-scheme', 'light');
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await expect(html).toHaveAttribute('data-color-scheme', 'dark');
+
+  await page.getByLabel('主题', { exact: true }).click();
+  await page.getByRole('menuitem', { name: '经典', exact: true }).click();
+  await expect(html).toHaveAttribute('data-color-scheme', 'dark');
+  await page.emulateMedia({ colorScheme: 'light' });
+  await expect(html).toHaveAttribute('data-color-scheme', 'light');
+  expect(await page.evaluate(() => localStorage.getItem('colorTheme'))).toBe('auto');
+  await context.close();
+});
+
+test('BA dark mode keeps login fields and the primary action readable', async ({ browser }) => {
+  const context = await themeContext(browser, { themeFamily: 'ba', colorTheme: 'dark' });
+  const page = await context.newPage();
+  await page.goto(`${REACT_ORIGIN}/sign-in`);
+  const form = page.locator('.authorization-card');
+  await expect(form).toHaveCSS('background-color', 'rgb(27, 44, 64)');
+  for (const control of [
+    form.getByLabel('登录名或电子邮箱'),
+    form.getByRole('button', { name: '登录', exact: true }),
+  ]) {
+    const colors = await control.evaluate((element) => {
+      const style = getComputedStyle(element);
+      return { foreground: style.color, background: style.backgroundColor };
+    });
+    expect(contrastAgainstBackground(colors.foreground, colors.background)).toBeGreaterThanOrEqual(4.5);
+  }
+  await context.close();
+});
+
+for (const [colorScheme, cardBackground] of baSurfaceModes) {
+  test.describe(`BA account and game surfaces in ${colorScheme} mode`, () => {
+    test.use({ colorScheme });
+
+    test.beforeEach(async ({ page }) => {
+      const user = {
+        name: 'Fixture Player',
+        roles: [],
+        games: ['maimai2', 'ongeki'],
+        cards: [{ extId: 1, default: true }],
+      };
+      await page.addInitScript((fixtureUser) => {
+        localStorage.setItem('currentAccount', JSON.stringify({
+          accessToken: 'fixture',
+          refreshToken: 'fixture',
+          tokenType: 'Bearer',
+        }));
+        localStorage.setItem('currentUser', JSON.stringify(fixtureUser));
+        localStorage.setItem('themeFamily', 'ba');
+        localStorage.setItem('lang', 'zh');
+      }, user);
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await page.route('https://rinnet.stehp.cn/**', (route) => route.abort());
+      await page.route((url) => url.origin === REACT_ORIGIN && url.pathname.startsWith('/api/'), (route) => {
+        if (route.request().method() !== 'GET') return route.abort();
+        const ok = (data: unknown) => ({ data, status: { code: 92001 } });
+        const fixtures: Record<string, unknown> = {
+          '/api/account/status': ok({ banned: false, eulaRequired: false }),
+          '/api/user/me': ok(user),
+          '/api/game/maimai2/profile': {
+            userName: 'Fixture Player', playerRating: 8693, highestRating: 8693,
+            totalAwake: 18, playCount: 29, lastPlayDate: '2026-12-11 20:41:05.0',
+            classRank: 0, courseRank: 0,
+          },
+          '/api/game/maimai2/userServerMissionPointInfo': ok({
+            userPointData: { totalPoints: 3, availablePoints: 3 },
+            filterPointChangelogs: [], changelogTotalCount: 0,
+          }),
+          '/api/game/maimai2/userServerMissionInfo': ok({
+            serverMissionUserInfos: [{
+              rewardType: 1, rewardTypeRelatedId: 1, missionTitle: '每日登录',
+              missionDescription: '登录一次游戏', rewardDescription: '奖励 1 任务点数',
+              refreshCycle: 'EveryDay',
+              conditionProgresses: [{ current: 1, total: 1, isDone: true, description: '登录一次游戏' }],
+            }],
+          }),
+          '/api/game/ongeki/recent': {
+            totalElements: 1, content: [{
+              musicId: 1, level: 3, bossCharaId: 1, cardId1: 1, cardId2: 2, cardId3: 3,
+              cardLevel1: 1, cardLevel2: 1, cardLevel3: 1, bossLevel: 1,
+              battleScore: 45231, overDamage: 2900, techScore: 510000, userPlayDate: '2026-12-11',
+              maxCombo: 41, judgeCriticalBreak: 107, judgeBreak: 23, judgeHit: 4, judgeMiss: 1201,
+              bellCount: 193, totalBellCount: 214, damageCount: 6,
+              rateTap: 4, rateHold: 5, rateFlick: 78, rateSideTap: 0, rateSideHold: 0,
+            }],
+          },
+        };
+        return route.fulfill({ json: fixtures[new URL(route.request().url()).pathname] ?? [] });
+      });
+    });
+
+    test('keeps the account menu compact', async ({ page }) => {
+      await page.setViewportSize({ width: 320, height: 740 });
+      await page.goto(`${REACT_ORIGIN}/mai2/profile`);
+      await page.getByRole('button', { name: '档案', exact: true }).click();
+      const menu = page.locator('.shell-user-popover');
+      await expect(menu.getByText('Fixture Player')).toBeVisible();
+      await expect(menu.getByText('登出', { exact: true })).toBeVisible();
+      expect((await menu.boundingBox())!.width).toBeLessThanOrEqual(192);
+      const colors = await menu.evaluate((element) => {
+        const style = getComputedStyle(element);
+        return { background: style.backgroundColor, foreground: style.color };
+      });
+      expect(contrastAgainstBackground(colors.foreground, colors.background)).toBeGreaterThanOrEqual(4.5);
+    });
+
+    test('keeps the mobile header full width and opens navigation from the top left', async ({ page }) => {
+      await page.setViewportSize({ width: 457, height: 844 });
+      await page.goto(`${REACT_ORIGIN}/mai2/profile`);
+      const header = page.locator('.app-navbar');
+      const trigger = header.getByRole('button', { name: '导航', exact: true });
+      const drawer = page.getByRole('dialog', { name: '导航', exact: true });
+
+      await expect(trigger).toBeVisible();
+      await expect(page.locator('.ba-mobile-nav')).toHaveCount(0);
+      for (const width of [457, 320]) {
+        await page.setViewportSize({ width, height: 844 });
+        const geometry = await header.evaluate((element) => {
+          const bounds = element.getBoundingClientRect();
+          const controls = [...element.querySelectorAll(
+            '.navbar-toggler, .navbar-brand, .theme-menu-trigger, [data-slot="popover-trigger"]',
+          )].map((control) => control.getBoundingClientRect());
+          return {
+            left: bounds.left,
+            top: bounds.top,
+            width: bounds.width,
+            pageWidth: document.documentElement.scrollWidth,
+            controlsFit: controls.every((control) =>
+              control.left >= bounds.left && control.right <= bounds.right
+              && control.top >= bounds.top && control.bottom <= bounds.bottom,
+            ),
+            controlsOrdered: controls.every((control, index) =>
+              index === 0 || control.left >= controls[index - 1].right,
+            ),
+          };
+        });
+        expect(geometry).toEqual({
+          left: 0, top: 0, width, pageWidth: width, controlsFit: true, controlsOrdered: true,
+        });
+      }
+
+      await trigger.click();
+      await expect(drawer.getByRole('link', { name: '导入', exact: true })).toBeVisible();
+      await page.keyboard.press('Escape');
+      await expect(drawer).toBeHidden();
+      await expect(trigger).toBeFocused();
+
+      await trigger.press('Enter');
+      await drawer.getByRole('link', { name: '导入', exact: true }).click();
+      await expect(page).toHaveURL(`${REACT_ORIGIN}/import`);
+      await expect(drawer).toBeHidden();
+
+      await page.setViewportSize({ width: 1280, height: 844 });
+      await expect(trigger).toBeHidden();
+      await expect(page.locator('.sidebar')).toBeVisible();
+    });
+
+    test('gives the maimai profile a card surface and full-width rows', async ({ page }) => {
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.goto(`${REACT_ORIGIN}/mai2/profile`);
+      const profile = page.locator('.maimai2-profile-table');
+      const value = profile.getByText('Fixture Player');
+      await expect(value).toBeVisible();
+      await expect(value).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+      await expect(profile.locator('..').locator('..')).toHaveCSS('background-color', cardBackground);
+      const colors = await value.evaluate((element) => ({
+        foreground: getComputedStyle(element).color,
+        background: getComputedStyle(element.closest('.list-group-item')!).backgroundColor,
+      }));
+      expect(contrastAgainstBackground(colors.foreground, colors.background)).toBeGreaterThanOrEqual(4.5);
+      expect(await page.locator('html').evaluate((element) => element.scrollWidth)).toBe(390);
+    });
+
+    test('gives points, completed missions and the changelog opaque surfaces', async ({ page }) => {
+      await page.goto(`${REACT_ORIGIN}/mai2/servermissions`);
+      for (const selector of ['.points-card', '.mission-card.completed-card', '.changelog-section']) {
+        await expect(page.locator(selector)).toHaveCSS('background-color', cardBackground);
+      }
+      for (const selector of ['.reward-description', '.refresh-badge']) {
+        const colors = await page.locator(selector).evaluate((element) => {
+          const style = getComputedStyle(element);
+          const card = getComputedStyle(element.closest('.mission-card')!);
+          return {
+            foreground: style.color,
+            background: style.backgroundColor === 'rgba(0, 0, 0, 0)' ? card.backgroundColor : style.backgroundColor,
+          };
+        });
+        expect(contrastAgainstBackground(colors.foreground, colors.background)).toBeGreaterThanOrEqual(4.5);
+      }
+    });
+
+    test('keeps every Ongeki judgement readable on the striped detail table', async ({ page }) => {
+      await page.goto(`${REACT_ORIGIN}/ongeki/recent`);
+      await page.getByText('详细', { exact: true }).click();
+      const dialog = page.getByRole('dialog', { name: '详细' });
+      const cells = dialog.getByRole('cell');
+      await expect(cells).toHaveCount(24);
+      for (const cell of await cells.evaluateAll((elements) => elements.map((element) => {
+        const style = getComputedStyle(element);
+        // Bootstrap paints opaque striped rows with an inset shadow.
+        const stripe = style.boxShadow.match(/rgb\([^)]*\)/)?.[0];
+        return {
+          text: element.textContent,
+          foreground: style.color,
+          background: stripe ?? style.backgroundColor,
+        };
+      }))) {
+        expect(contrastAgainstBackground(cell.foreground, cell.background), cell.text ?? '').toBeGreaterThanOrEqual(4.5);
+      }
+      expect((await dialog.boundingBox())!.width).toBeLessThanOrEqual(352);
+    });
+  });
+}
+
 test('the semantic contract is framework-neutral and framework adapters stay separate', async () => {
   const [contract, tailwindAdapter, liquefyTheme] = await Promise.all([
     readFile('src/styles/theme/contract.css', 'utf8'),
@@ -342,7 +623,7 @@ test('every theme resolves the complete semantic contract without missing values
   const contractTokens = [...new Set(contract.match(/--ui-[\w-]+/g) ?? [])].sort();
   expect(contractTokens.length).toBeGreaterThan(100);
 
-  for (const themeFamily of ['legacy', 'liquefy', 'animal-island']) {
+  for (const themeFamily of ['legacy', 'liquefy', 'animal-island', 'ba']) {
     for (const colorTheme of ['light', 'dark']) {
       const context = await themeContext(browser, { colorTheme, themeFamily });
       const page = await context.newPage();
@@ -813,6 +1094,33 @@ test('Animal Friends bridges RinNET notices to themed native cards', async ({ br
 
   await context.close();
 });
+
+for (const [colorTheme, cardBackground] of baSurfaceModes) {
+  test(`BA notices keep readable text for every tone in ${colorTheme} mode`, async ({ browser }) => {
+    const context = await themeContext(browser, { themeFamily: 'ba', colorTheme });
+    const page = await context.newPage();
+    await page.goto(REACT_ORIGIN, { waitUntil: 'domcontentloaded' });
+
+    await page.evaluate(async () => {
+      const { notice } = await import('/src/lib/message.ts');
+      for (const tone of ['danger', 'warning', 'success', null] as const) {
+        notice(`BA notice ${tone ?? 'default'}`, tone);
+      }
+    });
+
+    const notices = page.locator('.shell-toast');
+    await expect(notices).toHaveCount(4);
+    const colors = await notices.evaluateAll((elements) => elements.map((element) => ({
+      background: getComputedStyle(element).backgroundColor,
+      foreground: getComputedStyle(element.firstElementChild!).color,
+    })));
+    for (const { foreground, background } of colors) {
+      expect(background).toBe(cardBackground);
+      expect(contrastAgainstBackground(foreground, background)).toBeGreaterThanOrEqual(4.5);
+    }
+    await context.close();
+  });
+}
 
 test('search-param pagination does not key route contents by history entry', async () => {
   const shellSource = await readFile(

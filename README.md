@@ -26,7 +26,7 @@ RinNET 门户前端重写版：**React 19 + Vite + TypeScript + Tailwind v4 + sh
 - `localStorage`：`currentAccount`、`currentUser`、`colorTheme`、`lang`、`dbVersion`、`oauth_state`、`chusanMusicDb`
 - `sessionStorage`（iframe 夺舍）：`impersonatedAccount`
 - `IndexedDB`：库 `Aqua` v6，16 个 object store（游戏静态数据缓存）
-- 主题属性：`<html data-theme="legacy|liquefy" data-color-scheme="dark|light">`；`data-bs-theme` 仅作为 Bootstrap 兼容输出
+- 主题属性：`<html data-theme="legacy|liquefy|animal-island|ba" data-color-scheme="dark|light">`。`data-bs-theme` 仅作为 Bootstrap 兼容输出。各主题共用自动、浅色和深色偏好 `colorTheme`。
 
 ## 目录
 
@@ -39,6 +39,10 @@ src/
   features/          # 按功能域：ongeki / chuni / mai2 / admin ...
   pages/             # 路由页面组件
 ```
+
+## BA 主题素材
+
+在主题菜单的「界面风格」中选择「蔚蓝档案」，可在「明暗模式」里切换配色。背景和窗体纹理来自 BA 前端风格技能的公开净版，RinNET 字标由 [bluearchive-logo](https://github.com/nulla2011/bluearchive-logo) 的离线适配版生成，深色配色使用同一字标的浅字版。点击反馈使用 [ba-click-fx](https://github.com/CialloKing/ba-click-fx/tree/da861a75bccaf0d8bc6de51596a3e180c0983c98) v1.3.9，跟随系统的减少动态效果设置。许可见 [BA 素材声明](public/assets/ba-notices.txt)。
 
 ## 许可证
 

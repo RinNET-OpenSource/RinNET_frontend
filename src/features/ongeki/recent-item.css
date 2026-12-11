@@ -153,6 +153,30 @@
   color: orangered;
 }
 
+[data-theme='ba'] .ongeki-judgement-dialog {
+  max-inline-size: min(22rem, calc(100% - 2rem));
+}
+
+[data-theme='ba'] .judge-table :is(.combo, .critical-break, .bell) {
+  color: var(--ui-warning-text);
+}
+
+[data-theme='ba'] .judge-table .break {
+  color: var(--ui-orange);
+}
+
+[data-theme='ba'] .judge-table .hit {
+  color: var(--ui-info-text);
+}
+
+[data-theme='ba'] .judge-table .miss {
+  color: var(--ui-muted-foreground);
+}
+
+[data-theme='ba'] .judge-table .damage {
+  color: var(--ui-destructive-text);
+}
+
 .battle-area{
   margin-bottom: 10px;
 }

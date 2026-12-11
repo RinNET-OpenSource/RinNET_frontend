@@ -120,14 +120,14 @@ function ConfirmDialogRoot({
         if (!nextOpen) finish(false);
       }}
     >
-      <DialogContent className="max-w-md">
+      <DialogContent className="max-w-md" aria-describedby={undefined}>
         <DialogTitle>{opts.title ?? '确认'}</DialogTitle>
         <p className="text-[var(--bs-body-color)]">{opts.message}</p>
         <DialogFooter>
           <Button variant="outline" onClick={() => finish(false)}>
             {opts.noText ?? '取消'}
           </Button>
-          <Button onClick={() => finish(true)}>{opts.yesText ?? '确定'}</Button>
+          <Button className="confirm-dialog-action" onClick={() => finish(true)}>{opts.yesText ?? '确定'}</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>

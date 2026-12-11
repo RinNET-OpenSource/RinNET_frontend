@@ -279,7 +279,7 @@ async function installFixtureApi(
 async function installStorage(
   context: BrowserContext,
   colorTheme: 'light' | 'dark',
-  themeFamily: 'legacy' | 'liquefy' | 'animal-island' = 'legacy',
+  themeFamily: 'legacy' | 'liquefy' | 'animal-island' | 'ba' = 'legacy',
   overrides: { account?: unknown; user?: unknown } = {},
 ) {
   await context.addInitScript(
@@ -312,6 +312,48 @@ async function openPair(context: BrowserContext) {
     react.goto(`${REACT_ORIGIN}/admin`, { waitUntil: 'domcontentloaded' }),
   ]);
   return { legacy, react };
+}
+
+for (const family of ['legacy', 'liquefy', 'animal-island', 'ba'] as const) {
+  test(`the admin event table scrolls within the available page width in ${family}`, async ({ context, page }) => {
+    await installFixtureApi(context);
+    await installStorage(context, 'dark', family);
+    const longTitle = "Shooter's Dream 《bitter flavor/7EVENDAYS⇔HOLIDAYS》";
+    await context.route(new URL('/api/game/ongeki/tech-challenge-event', REACT_ORIGIN).href, (route) =>
+      route.fulfill({ json: [{
+        id: 1600931701,
+        name: longTitle,
+        chapterId: 99153,
+        chapterName: longTitle,
+        type: 1,
+        kopId: 0,
+        startDate: '2026-12-01T09:00:00+08:00',
+        endDate: '2026-12-31T23:00:00+08:00',
+        songCount: 1,
+      }] }),
+    );
+
+    await page.goto(`${REACT_ORIGIN}/admin`, { waitUntil: 'domcontentloaded' });
+    await page.getByRole('button', { name: '音击活动', exact: true }).click();
+    const region = page.getByRole('region', { name: '音击活动', exact: true });
+    await expect(region.getByRole('cell', { name: longTitle, exact: true })).toBeVisible();
+
+    for (const width of [1280, 390]) {
+      await page.setViewportSize({ width, height: 844 });
+      await region.scrollIntoViewIfNeeded();
+      const dimensions = await region.evaluate((element) => ({
+        pageWidth: document.documentElement.scrollWidth,
+        tableOverflows: element.scrollWidth > element.clientWidth,
+        withinMain: element.clientWidth <= element.closest('main')!.clientWidth,
+      }));
+      expect(dimensions).toEqual({ pageWidth: width, tableOverflows: true, withinMain: true });
+      await region.evaluate((element) => { element.scrollLeft = 0; });
+      await region.focus();
+      await expect(region).toBeFocused();
+      await page.keyboard.press('ArrowRight');
+      await expect.poll(() => region.evaluate((element) => element.scrollLeft)).toBeGreaterThan(0);
+    }
+  });
 }
 
 async function settleUsers(page: Page) {

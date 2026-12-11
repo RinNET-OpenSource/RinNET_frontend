@@ -67,7 +67,8 @@ function ToastItem({ toast }: { toast: Toast }) {
 
   return (
     <div
-      className={`pointer-events-auto w-[350px] max-w-full rounded-[var(--bs-border-radius)] shadow-[var(--bs-box-shadow)] ${colorClass}`}
+      className={`shell-toast pointer-events-auto w-[350px] max-w-full rounded-[var(--bs-border-radius)] shadow-[var(--bs-box-shadow)] ${family === 'ba' ? '' : colorClass}`}
+      data-tone={toast.classname}
       style={{ wordBreak: 'break-word' }}
     >
       <div className="p-3 text-[0.875rem]">{toast.text}</div>

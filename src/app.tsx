@@ -14,6 +14,7 @@ import { notice } from '@/lib/message';
 import { t } from 'i18next';
 import supportedBrowsers from '@/lib/supportedBrowsers';
 import { useTheme } from '@/lib/theme';
+import { install as installBaEffects } from '@/assets/ba/ba-effects-upstream.js';
 import '@/lib/i18n';
 
 const queryClient = new QueryClient();
@@ -43,6 +44,12 @@ function initializeApp(): Promise<void> {
 
 function ThemeRuntime({ children }: { children: ReactNode }) {
   const theme = useTheme();
+
+  useEffect(() => {
+    if (theme.family !== 'ba') return;
+    const effects = installBaEffects();
+    return () => effects.destroy();
+  }, [theme.family]);
 
   if (theme.family !== 'liquefy') return children;
 

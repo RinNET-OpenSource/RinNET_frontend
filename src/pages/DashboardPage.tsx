@@ -327,8 +327,11 @@ export function DashboardPage() {
                         <tr>
                           <th>{t('DashboardPage.Rating')}</th>
                           <td>
-                            {compareVersion(ongekiProfile.lastRomVersion ?? '0.00.00', '1.50.00', '>=')
-                              ? formatNumber((ongekiProfile.newPlayerRating ?? 0) / 1000, 0, 2)
+                            {ongekiProfile.newPlayerRating != null
+                              && Number.isFinite(ongekiProfile.newPlayerRating)
+                              && (ongekiProfile.playerRating == null
+                                || compareVersion(ongekiProfile.lastRomVersion ?? '0.00.00', '1.50.00', '>='))
+                              ? formatNumber(ongekiProfile.newPlayerRating / 1000, 0, 2)
                               : formatNumber((ongekiProfile.playerRating ?? 0) / 100, 1, 2)}
                           </td>
                         </tr>

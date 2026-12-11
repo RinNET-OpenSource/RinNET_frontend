@@ -725,3 +725,37 @@ test.describe('authenticated Ongeki core page visual parity', () => {
     expect(failures, 'Ongeki visual parity matrix failures').toEqual([]);
   });
 });
+
+test('Ongeki profile falls back to the saved legacy rating when the new field is absent', async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem('currentAccount', JSON.stringify({
+      accessToken: 'fixture',
+      refreshToken: 'fixture',
+      tokenType: 'Bearer',
+    }));
+    localStorage.setItem('themeFamily', 'ba');
+  });
+  await page.route('https://rinnet.stehp.cn/**', (route) => route.abort());
+  await page.route('**/api/**', async (route) => {
+    switch (new URL(route.request().url()).pathname) {
+      case '/api/account/status':
+        return route.fulfill({ json: { data: { banned: false, eulaRequired: false } } });
+      case '/api/user/me':
+        return route.fulfill({ json: { status: { code: 92001 }, data: { cards: [{ extId: 1, default: true }] } } });
+      case '/api/game/ongeki/profile':
+        return route.fulfill({ json: {
+          userName: 'Test', lastRomVersion: '1.60.00', battlePoint: 1000,
+          playerRating: 1400, highestRating: 1450, trophyId: 1,
+        } });
+      default:
+        if (new URL(route.request().url()).pathname.startsWith('/api/')) {
+          return route.fulfill({ json: [] });
+        }
+        return route.continue();
+    }
+  });
+  await page.goto(`${REACT_ORIGIN}/ongeki/profile`);
+
+  await expect(page.locator('.ongeki-profile-page .rating-highest')).toHaveText('(Max: 14.50)');
+  await expect(page.locator('.ongeki-profile-page [src*="/NaN.webp"]')).toHaveCount(0);
+});

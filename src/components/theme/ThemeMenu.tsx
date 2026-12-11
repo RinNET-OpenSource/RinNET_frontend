@@ -20,24 +20,29 @@ function titleCase(value: string) {
 export function ThemeMenu() {
   const { t } = useTranslation();
   const theme = useTheme();
+  const { family, colorTheme } = theme;
+  const isBa = family === 'ba';
   const icon =
-    theme.colorTheme === 'auto' ? <CircleHalf /> : theme.colorTheme === 'light' ? <Sun /> : <Stars />;
+    colorTheme === 'auto' ? <CircleHalf /> : colorTheme === 'light' ? <Sun /> : <Stars />;
   const itemClassName = (selected: boolean) =>
     'theme-menu-item' + (selected ? ' theme-menu-item--active' : '');
 
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <a
+        <button
+          type="button"
           className="theme-menu-trigger dropdown-toggle d-flex align-items-center cursor-pointer"
           aria-label={t('App.Footer.Theme')}
         >
           {icon}
-          <span className="ms-1">{t(`App.Footer.${titleCase(theme.colorTheme)}`)}</span>
-        </a>
+          <span className="ms-1">
+            {t(isBa ? 'App.Footer.BlueArchive' : `App.Footer.${titleCase(colorTheme)}`)}
+          </span>
+        </button>
       </DropdownMenuTrigger>
       <DropdownMenuContent
-        align="start"
+        align={isBa ? 'end' : 'start'}
         sideOffset={4}
         className="theme-menu-content"
       >
@@ -48,6 +53,7 @@ export function ThemeMenu() {
           <DropdownMenuItem
             key={item.id}
             className={itemClassName(theme.family === item.id)}
+            aria-current={theme.family === item.id ? 'true' : undefined}
             onSelect={() => setTheme({ family: item.id })}
           >
             {t(item.labelKey)}
@@ -60,7 +66,8 @@ export function ThemeMenu() {
         {colorThemes.map((item) => (
           <DropdownMenuItem
             key={item}
-            className={itemClassName(theme.colorTheme === item)}
+            className={itemClassName(colorTheme === item)}
+            aria-current={colorTheme === item ? 'true' : undefined}
             onSelect={() => setTheme({ colorTheme: item })}
           >
             {t(`App.Footer.${titleCase(item)}`)}

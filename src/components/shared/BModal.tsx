@@ -1,7 +1,7 @@
 import { useId, useLayoutEffect, type ReactNode } from 'react';
 import { LiquidDialog } from '@liquefy-ui/react';
 import { Modal as AnimalModal } from 'animal-island-ui';
-import { Dialog, DialogContent } from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 import { useTheme } from '@/lib/theme';
 import { useTranslation } from 'react-i18next';
 
@@ -92,6 +92,7 @@ export function BModal({
       <DialogContent
         showCloseButton={false}
         overlayClassName={overlayClassName}
+        aria-describedby={undefined}
         className={
           'compat-modal bg-popover border border-border rounded-[0.5rem] shadow-md p-0 gap-0 text-popover-foreground text-sm sm:max-w-[500px]' +
           (wide ? ' compat-lg' : '') +
@@ -100,8 +101,15 @@ export function BModal({
         }
       >
         <div className="modal-header">
-          <h4 className="modal-title">{resolvedTitle}</h4>
-          <button type="button" className="btn-close shadow-none" aria-label="Close" onClick={onClose} />
+          <DialogTitle asChild unstyled>
+            <h4 className="modal-title">{resolvedTitle}</h4>
+          </DialogTitle>
+          <button
+            type="button"
+            className="btn-close shadow-none"
+            aria-label={family === 'ba' ? t('Common.Close') : 'Close'}
+            onClick={onClose}
+          />
         </div>
         <div className={'modal-body small' + (scrollable ? ' overflow-y-auto' : '')}>{children}</div>
       </DialogContent>

@@ -262,7 +262,12 @@ export function OngekiRecentItem({ playLog }: { playLog: PlayerPlaylog }) {
         </div>
       </div>
 
-      <BModal open={detailsOpen} onClose={() => setDetailsOpen(false)} title={t('Ongeki.RecentPage.Details')}>
+      <BModal
+        open={detailsOpen}
+        onClose={() => setDetailsOpen(false)}
+        title={t('Ongeki.RecentPage.Details')}
+        className="ongeki-judgement-dialog"
+      >
         <table className="judge-table table table-borderless table-sm table-striped table-dark align-middle">
           <tbody>
             <tr>

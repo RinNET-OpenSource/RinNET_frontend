@@ -2,6 +2,7 @@
    表格保持自然宽度、由容器横向滚动拖动；日期/时间弹层需要下方留白。 */
 
 .ongeki-event-admin .table-responsive {
+  max-width: 100%;
   overflow-x: auto;
 }
 

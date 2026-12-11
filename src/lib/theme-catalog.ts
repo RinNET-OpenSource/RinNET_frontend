@@ -14,6 +14,11 @@ export const THEME_FAMILIES = [
     labelKey: 'App.Footer.AnimalIsland',
     statusBar: { light: '#f8f8f0', dark: '#26251f' },
   },
+  {
+    id: 'ba',
+    labelKey: 'App.Footer.BlueArchive',
+    statusBar: { light: '#eaf4ff', dark: '#15263a' },
+  },
 ] as const;
 
 export type ThemeFamily = (typeof THEME_FAMILIES)[number]['id'];

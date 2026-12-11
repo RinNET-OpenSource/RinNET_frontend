@@ -1,0 +1,18 @@
+// 公共入口保持稳定；输入、生命周期、后端和可变配置在内部独立维护。
+export {
+  default,
+  BAClickFX,
+  applyFxParamPatch,
+  BLOOM_BACKEND_CHANGE_EVENT,
+  CONFIG,
+  DEFAULT_THEME_COLOR,
+  DEFAULT_THEME_COLOR_MODE,
+  EFFECT_BACKEND_CHANGE_EVENT,
+  FX_PARAM_MIGRATIONS,
+  FX_PARAM_SCHEMA,
+  FX_PARAM_SCHEMA_VERSION,
+  HOST_COMPOSITING_CHANGE_EVENT,
+  UNITY_FX_TOUCH,
+  createConfig,
+  SIZE_CORRECTION,
+} from './engine-core.js';

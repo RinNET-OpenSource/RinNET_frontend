@@ -232,6 +232,56 @@
   color: #764ba2;
 }
 
+[data-theme='ba'] .maimai2-server-missions-page :is(.points-card, .mission-card, .changelog-section) {
+  background-color: var(--ui-card);
+  color: var(--ui-card-foreground);
+  border: var(--ui-border-width) solid var(--ui-border);
+  box-shadow: var(--ui-shadow-sm);
+}
+
+[data-theme='ba'] .maimai2-server-missions-page .mission-card {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+[data-theme='ba'] .maimai2-server-missions-page :is(.mission-description, .mission-footer, .pagination-container) {
+  border-color: var(--ui-border);
+}
+
+[data-theme='ba'] .maimai2-server-missions-page .points-divider {
+  background-color: var(--ui-border);
+}
+
+[data-theme='ba'] .maimai2-server-missions-page :is(.reward-label, .total-value, .total-count, .empty-state) {
+  color: var(--ui-muted-foreground);
+}
+
+[data-theme='ba'] .maimai2-server-missions-page :is(.reward-description, .checkbox-status) {
+  color: var(--ui-success-text);
+}
+
+[data-theme='ba'] .maimai2-server-missions-page .completed-tag {
+  background-color: var(--ui-success);
+}
+
+[data-theme='ba'] .maimai2-server-missions-page .refresh-badge {
+  background-color: var(--ui-info-subtle);
+  color: var(--ui-info-text);
+}
+
+[data-theme='ba'] .maimai2-server-missions-page .points-actions .btn-primary:hover {
+  color: var(--ui-primary-foreground);
+}
+
+[data-theme='ba'][data-color-scheme='dark'] .maimai2-server-missions-page .progress {
+  background-color: var(--ui-secondary-surface);
+}
+
+[data-theme='ba'][data-color-scheme='dark'] .maimai2-server-missions-page .custom-checkbox:not(.checked) {
+  background-color: var(--ui-card);
+  border-color: var(--ui-input-border);
+}
+
 @media (max-width: 1200px) {
   .maimai2-server-missions-page .missions-grid { grid-template-columns: repeat(2, 1fr); }
 }

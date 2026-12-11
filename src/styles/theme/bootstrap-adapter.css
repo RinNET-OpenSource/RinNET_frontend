@@ -179,6 +179,14 @@
   --bs-table-hover-color: var(--ui-table-hover-foreground);
 }
 
+[data-theme='ba'] .card {
+  --bs-card-bg: var(--ui-card);
+}
+
+[data-theme='ba'] .table {
+  --bs-table-striped-color: var(--ui-table-foreground);
+}
+
 .modal-backdrop,
 .offcanvas-backdrop {
   --bs-backdrop-bg: var(--ui-overlay);

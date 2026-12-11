@@ -1,10 +1,14 @@
 import { useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { ArrowRight } from 'react-bootstrap-icons';
 import './HomePage.css';
 import { accountStore } from '@/lib/auth/account';
 import { useStore } from '@/lib/store';
 import { assetsHost } from '@/lib/utils';
+import { useTheme } from '@/lib/theme';
+import baLogo from '@/assets/ba/rinnet-title.png';
+import baDarkLogo from '@/assets/ba/rinnet-title-dark.png';
 
 const avatarHeadData = [
   { id: '06202101', color: ['#f2bfc6', '#ea81b6', '#bf0477'] }, // Akari
@@ -35,6 +39,10 @@ export function HomePage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const account = useStore(accountStore);
+  const theme = useTheme();
+  const isBa = theme.family === 'ba';
+  const brandLogo = theme.resolvedColorTheme === 'dark' ? baDarkLogo : baLogo;
+  const turtleSrc = isBa ? '/assets/turtle.svg' : assetsHost + 'assets/turtle.svg';
   const [logoIsShow, setLogoIsShow] = useState(true);
   const [avatarHead] = useState(() => avatarHeadData[Math.floor(Math.random() * avatarHeadData.length)]);
   const logoRefs = useRef<Array<HTMLElement | null>>([]);
@@ -70,9 +78,9 @@ export function HomePage() {
   }
 
   return (
-    <div className="container-xxl p-0">
+    <div className="home-page container-xxl p-0">
       <div className="pt-3 px-0 px-sm-3">
-        <div className="row flex-sm-row-reverse justify-content-center">
+        <div className="home-hero row flex-sm-row-reverse justify-content-center">
           <div className="logo-container col-sm position-relative">
             <div
               ref={(el) => {
@@ -81,7 +89,7 @@ export function HomePage() {
               className={'logo-box' + (logoIsShow ? ' logo-bg' : '')}
               onClick={fault}
             >
-              {logoIsShow && <img className="logo cannot-drag" src={assetsHost + 'assets/turtle.svg'} alt="turtle" />}
+              {logoIsShow && <img className="logo cannot-drag" src={turtleSrc} alt="" />}
               {!logoIsShow && (
                 <svg className="logo" viewBox="0 0 128 128">
                   <g style={{ fill: avatarHead.color[0] }}>
@@ -113,38 +121,42 @@ export function HomePage() {
               {logoIsShow && (
                 <img
                   className="logo cannot-drag"
-                  src={assetsHost + 'assets/turtle.svg'}
+                  src={turtleSrc}
                   alt="turtle"
                   onClick={fault}
                 />
               )}
             </div>
           </div>
-          <div className="col-12 col-sm-6">
+          <div className="home-intro col-12 col-sm-6">
             <div className="text-center text-sm-start mb-0">
-              <h1 className="display-1 fw-semibold">RinNET</h1>
+              <h1 className="display-1 fw-semibold">
+                {isBa ? <img className="ba-home-logo" src={brandLogo} alt="RinNET" width="334" height="199" /> : 'RinNET'}
+              </h1>
             </div>
             <div className="text-center text-sm-start mb-3">
               <h2 className="lead text-secondary">{t('HomePage.Description')}</h2>
             </div>
             <div className="text-center text-sm-start mb-3">
               {account ? (
-                <button className="btn btn-primary col-12 col-sm-auto" onClick={() => navigate('/dashboard')}>
+                <button className="home-action btn btn-primary col-12 col-sm-auto" onClick={() => navigate('/dashboard')}>
                   {t('HomePage.Dashboard')}
+                  {isBa && <ArrowRight aria-hidden="true" />}
                 </button>
               ) : (
-                <button className="btn btn-primary col-12 col-sm-auto" onClick={() => navigate('/sign-in')}>
+                <button className="home-action btn btn-primary col-12 col-sm-auto" onClick={() => navigate('/sign-in')}>
                   {t('HomePage.SignIn')}
+                  {isBa && <ArrowRight aria-hidden="true" />}
                 </button>
               )}
             </div>
           </div>
         </div>
         <hr />
-        <div className="mb-5">
+        <div className="home-connect mb-5">
           <h2 className="mb-3 ps-0 fw-bold">{t('HomePage.Connect')}</h2>
           <p dangerouslySetInnerHTML={{ __html: t('HomePage.EditSegatools') }} />
-          <div className="card align-middle bg-body-tertiary">
+          <div className={'card align-middle' + (isBa ? '' : ' bg-body-tertiary')}>
             <div className="card-body">
               <pre className="m-0" style={{ textWrap: 'inherit' }}>
                 <code data-lang="ini">{'[DNS]\n            default = aqua.naominet.live'}</code>
@@ -154,7 +166,7 @@ export function HomePage() {
         </div>
         <h2 className="mb-3 ps-0 fw-bold">{t('HomePage.SupportedGames')}</h2>
         <p>{t('HomePage.SupportedGamesDesc')}</p>
-        <ul className="row mb-5 px-3">
+        <ul className="home-support row mb-5 px-3">
           <div className="col-12 col-lg-6">
             <li className="mb-3 ps-0 fw-bold">{t('HomePage.FullSupport')}</li>
             <p>{t('HomePage.FullSupportDesc')}</p>

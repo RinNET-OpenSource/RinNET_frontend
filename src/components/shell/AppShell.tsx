@@ -15,7 +15,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
-import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet';
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { Toasts } from '@/components/shell/Toasts';
 import { LoadingBar } from '@/components/shell/LoadingBar';
 import { useMobileLiquidFooter } from '@/components/shell/useMobileLiquidFooter';
@@ -29,6 +29,8 @@ import { languages, languageKeys, langStore, setLang } from '@/lib/i18n';
 import { assetsHost } from '@/lib/utils';
 import { setNavigator } from '@/lib/nav';
 import { useTheme } from '@/lib/theme';
+import baLogo from '@/assets/ba/rinnet-title.png';
+import baDarkLogo from '@/assets/ba/rinnet-title-dark.png';
 
 export interface RouteHandle {
   title?: string;
@@ -78,13 +80,6 @@ function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
   const { t } = useTranslation();
   const user = useStore(userStore);
   const isActive = useIsActive();
-  const navigate = useNavigate();
-
-  const go = (url: string) => {
-    navigate('/' + url);
-    onNavigate?.();
-  };
-
   const admin = user?.roles?.some((r) => r.name === 'ROLE_ADMIN') ?? false;
 
   const section = (game: string, icon: string, label: string, extra?: ReactNode): ReactNode =>
@@ -102,12 +97,13 @@ function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
           {menu.get(game)!.map((item) =>
             showItem(game, item, user) ? (
               <li key={item.id} className="pb-2">
-                <a
+                  <Link
+                    to={'/' + item.url}
                   className={'link-btn rounded' + (isActive(item.url) ? ' active' : '')}
-                  onClick={() => go(item.url)}
+                    onClick={onNavigate}
                 >
                   {t('App.Sidebar.' + item.name)}
-                </a>
+                  </Link>
               </li>
             ) : null,
           )}
@@ -122,28 +118,29 @@ function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
         <li>
           <ul className="list-unstyled pb-2 ps-3 small">
             <li className="pb-2">
-              <a className={'link-btn rounded' + (isActive('dashboard') ? ' active' : '')} onClick={() => go('dashboard')}>
+              <Link to="/dashboard" className={'link-btn rounded' + (isActive('dashboard') ? ' active' : '')} onClick={onNavigate}>
                 {t('App.Sidebar.Dashboard')}
-              </a>
+              </Link>
             </li>
             <li className="pb-2">
-              <a
+              <Link
+                to="/announcements"
                 className={'link-btn rounded' + (isActive('announcements') ? ' active' : '')}
-                onClick={() => go('announcements')}
+                onClick={onNavigate}
               >
                 {t('App.Sidebar.Announcements')}
-              </a>
+              </Link>
             </li>
             <li className="pb-2">
-              <a className={'link-btn rounded' + (isActive('import') ? ' active' : '')} onClick={() => go('import')}>
+              <Link to="/import" className={'link-btn rounded' + (isActive('import') ? ' active' : '')} onClick={onNavigate}>
                 {t('App.Sidebar.Import')}
-              </a>
+              </Link>
             </li>
             {admin && (
               <li className="pb-2">
-                <a className={'link-btn rounded' + (isActive('admin') ? ' active' : '')} onClick={() => go('admin')}>
+                <Link to="/admin" className={'link-btn rounded' + (isActive('admin') ? ' active' : '')} onClick={onNavigate}>
                   {t('App.Sidebar.Admin')}
-                </a>
+                </Link>
               </li>
             )}
           </ul>
@@ -187,7 +184,7 @@ function UserPopover() {
             icon={<Person size="1.35rem" />}
           />
         ) : (
-          <button className="btn btn-icon d-flex align-items-center" type="button">
+          <button className="btn btn-icon d-flex align-items-center" type="button" aria-label={t('App.UserPopup.Profile')}>
             <Person size="1.4rem" />
           </button>
         )}
@@ -267,9 +264,11 @@ function Footer() {
             </DropdownMenu>
           </div>
 
-          <div className="col-auto">
-            <ThemeMenu />
-          </div>
+          {family !== 'ba' && (
+            <div className="col-auto">
+              <ThemeMenu />
+            </div>
+          )}
         </div>
         <div className="shell-footer-details row my-2" inert={compact} aria-hidden={compact || undefined}>
           <div className="col-auto">
@@ -311,6 +310,9 @@ export function AppShell() {
   const theme = useTheme();
   const isLiquefy = String(theme.family) === 'liquefy';
   const isAnimalIsland = theme.family === 'animal-island';
+  const isBa = theme.family === 'ba';
+  const showBaNavbarLogo = isBa && location.pathname !== '/';
+  const navbarLogo = theme.resolvedColorTheme === 'dark' ? baDarkLogo : baLogo;
 
   const deepest = [...matches].reverse().find((m) => m.handle)?.handle ?? {};
   const accessLayout = deepest.accessLayout === true;
@@ -344,7 +346,7 @@ export function AppShell() {
     return () => window.clearTimeout(timer);
   }, [animalDrawerMounted, isAnimalIsland, sheetOpen, sidebarEnabled]);
 
-  return (
+  const shell = (
     <div className="app-container">
       <BootEffects />
       <div className="flex-grow-1">
@@ -375,29 +377,37 @@ export function AppShell() {
                     onClick={() => setSheetOpen(true)}
                   />
                 ) : (
-                  <button
-                    className="navbar-toggler btn btn-icon d-lg-none"
-                    type="button"
-                    aria-label={t('App.Sidebar.Navigation')}
-                    onClick={() => setSheetOpen(true)}
-                  >
-                    <div className="d-flex align-items-center">
-                      <List size="1.4rem" />
-                    </div>
-                  </button>
+                  <SheetTrigger asChild>
+                    <button
+                      className="navbar-toggler btn btn-icon d-lg-none"
+                      type="button"
+                      aria-label={t('App.Sidebar.Navigation')}
+                    >
+                      <div className="d-flex align-items-center">
+                        <List size="1.4rem" aria-hidden="true" />
+                      </div>
+                    </button>
+                  </SheetTrigger>
                 ))}
                 <Link to="/" className="navbar-brand sm-center">
-                  <img
-                    src={assetsHost + 'assets/turtle.svg'}
-                    alt="turtle"
-                    width="30"
-                    height="24"
-                    className="d-inline-block align-text-top"
-                  />
-                  RinNET
+                  {showBaNavbarLogo ? (
+                    <img className="ba-navbar-logo" src={navbarLogo} alt="RinNET" width="334" height="199" />
+                  ) : (
+                    <>
+                      <img
+                        src={isBa ? '/assets/turtle.svg' : assetsHost + 'assets/turtle.svg'}
+                        alt={isBa ? '' : 'turtle'}
+                        width="30"
+                        height="24"
+                        className="d-inline-block align-text-top"
+                      />
+                      RinNET
+                    </>
+                  )}
                 </Link>
-                <div className="hstack gap-1 ms-auto">
-                  {account && <LoadingBar inNavbar />}
+                <div className="app-navbar-actions hstack gap-1 ms-auto">
+                  {account && !isBa && <LoadingBar inNavbar />}
+                  {isBa && <ThemeMenu />}
                   {account && <UserPopover />}
                 </div>
               </div>
@@ -410,7 +420,7 @@ export function AppShell() {
             className={'d-lg-grid' + (accessLayout ? '' : ' container-xxl')}
             style={{
               gridTemplateAreas: sidebarEnabled ? "'sidebar main'" : "'main'",
-              gridTemplateColumns: sidebarEnabled ? 'auto 1fr' : 'minmax(0, 1fr)',
+              gridTemplateColumns: sidebarEnabled ? 'auto minmax(0, 1fr)' : 'minmax(0, 1fr)',
             }}
           >
             {sidebarEnabled && (
@@ -450,22 +460,21 @@ export function AppShell() {
                   </AnimalDrawer>
                 ) : null
               ) : (
-                <Sheet open={sheetOpen} onOpenChange={setSheetOpen}>
-                  <SheetContent
-                    side="left"
-                    className="shell-mobile-sheet"
-                    overlayClassName="shell-mobile-sheet-overlay"
-                  >
-                    <SheetHeader className="shell-mobile-sheet-header">
-                      <SheetTitle className="shell-mobile-sheet-title">
-                        {t('App.Sidebar.Navigation')}
-                      </SheetTitle>
-                    </SheetHeader>
-                    <div className="shell-mobile-sheet-body">
-                      <SidebarNav onNavigate={() => setSheetOpen(false)} />
-                    </div>
-                  </SheetContent>
-                </Sheet>
+                <SheetContent
+                  side="left"
+                  className="shell-mobile-sheet"
+                  overlayClassName="shell-mobile-sheet-overlay"
+                  aria-describedby={undefined}
+                >
+                  <SheetHeader className="shell-mobile-sheet-header">
+                    <SheetTitle className="shell-mobile-sheet-title">
+                      {t('App.Sidebar.Navigation')}
+                    </SheetTitle>
+                  </SheetHeader>
+                  <div className="shell-mobile-sheet-body">
+                    <SidebarNav onNavigate={() => setSheetOpen(false)} />
+                  </div>
+                </SheetContent>
               ))}
             <main
               className={'order-1 ms-0' + (accessLayout ? '' : ' ms-lg-3 me-lg-2')}
@@ -495,4 +504,6 @@ export function AppShell() {
       {!accessLayout && <Footer />}
     </div>
   );
+
+  return <Sheet open={sheetOpen} onOpenChange={setSheetOpen}>{shell}</Sheet>;
 }

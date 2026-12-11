@@ -248,8 +248,8 @@ export function OngekiEventAdmin() {
       )}
 
       {events.length > 0 && (
-        <div className="table-responsive">
-          <table className="table table-hover align-middle w-auto mb-0">
+        <div className="table-responsive" role="region" aria-label={t('Ongeki.EventsPage.Title')} tabIndex={0}>
+          <table className="table table-hover align-middle mb-0">
             <thead>
               <tr>
                 <th scope="col">{t('Ongeki.EventAdmin.Column.Event')}</th>
@@ -394,14 +394,16 @@ export function OngekiEventAdmin() {
 
       {editing && editor?.mode === 'music' && (
         <div className="ongeki-music-editor border rounded p-3 mt-3">
-          <h3 className="h6 mb-3">{t('Ongeki.EventAdmin.MusicTitle', { name: editingTitle })}</h3>
+          <h3 id="ongeki-music-editor-title" className="h6 mb-3">
+            {t('Ongeki.EventAdmin.MusicTitle', { name: editingTitle })}
+          </h3>
           {loadingSongs && <p className="text-secondary small mb-2">{t('Ongeki.EventAdmin.LoadingSongs')}</p>}
           {!loadingSongs && songs.length === 0 && (
             <p className="text-secondary small mb-2">{t('Ongeki.EventAdmin.NoSongs')}</p>
           )}
           {!loadingSongs && songs.length > 0 && (
-            <div className="table-responsive mb-2">
-              <table className="table table-sm align-middle mb-0 w-auto">
+            <div className="table-responsive mb-2" role="region" aria-labelledby="ongeki-music-editor-title" tabIndex={0}>
+              <table className="table table-sm align-middle mb-0">
                 <thead>
                   <tr>
                     <th scope="col" style={{ width: '4rem' }}>#</th>

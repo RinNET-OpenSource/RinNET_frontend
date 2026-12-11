@@ -111,7 +111,9 @@ function storedTheme(): ThemeSnapshot {
 
 function onSystemThemeChange() {
   if (snapshot.colorTheme !== 'auto') return;
-  publish({ ...snapshot, resolvedColorTheme: resolveColorTheme('auto') });
+  const resolvedColorTheme = resolveColorTheme('auto');
+  if (snapshot.resolvedColorTheme === resolvedColorTheme) return;
+  publish({ ...snapshot, resolvedColorTheme });
 }
 
 function onStorageChange(event: StorageEvent) {
