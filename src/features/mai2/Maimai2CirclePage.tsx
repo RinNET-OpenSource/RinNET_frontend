@@ -1,3 +1,4 @@
+import { ActionButton, DismissButton } from '@/components/shared/Actions';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
@@ -45,15 +46,20 @@ function jacketId(input: number): string {
 }
 
 function CirclePager({ page, total, onChange }: { page: number; total: number; onChange: (page: number) => void }) {
+  const { t } = useTranslation();
   const pages = Math.ceil(total / PAGE_SIZE) || 1;
   return (
-    <ul className="pagination justify-content-center d-flex align-items-center">
-      <li className={`page-item${page === 0 ? ' disabled' : ''}`}>
-        <a className="page-link" onClick={() => page > 0 && onChange(page - 1)}>&nbsp;&lt;&nbsp;</a>
+    <ul className="pager justify-center flex items-center">
+      <li className={`pager-entry${page === 0 ? ' disabled' : ''}`}>
+        <button type="button" className="pager-control" aria-label={t('Common.PreviousPage')} disabled={page === 0} onClick={() => onChange(page - 1)}>
+          &nbsp;&lt;&nbsp;
+        </button>
       </li>
-      <li className="page-item disabled"><span className="page-link">{page + 1} / {pages}</span></li>
-      <li className={`page-item${(page + 1) * PAGE_SIZE >= total ? ' disabled' : ''}`}>
-        <a className="page-link" onClick={() => (page + 1) * PAGE_SIZE < total && onChange(page + 1)}>&nbsp;&gt;&nbsp;</a>
+      <li className="pager-entry disabled"><span className="pager-control">{page + 1} / {pages}</span></li>
+      <li className={`pager-entry${page + 1 >= pages ? ' disabled' : ''}`}>
+        <button type="button" className="pager-control" aria-label={t('Common.NextPage')} disabled={page + 1 >= pages} onClick={() => onChange(page + 1)}>
+          &nbsp;&gt;&nbsp;
+        </button>
       </li>
     </ul>
   );
@@ -77,66 +83,66 @@ function CircleEditor({
     <Dialog open={circle !== null} onOpenChange={(open) => !open && onClose()}>
       <DialogContent
         aria-describedby={undefined}
-        className="maimai2-circle-dialog d-block modal fade show"
+        className="maimai2-circle-dialog block dialog-viewport"
         onInteractOutside={(event) => event.preventDefault()}
-        overlayClassName="maimai2-circle-dialog-overlay modal-backdrop fade show"
+        overlayClassName="maimai2-circle-dialog-overlay dialog-shade"
         overlayUnstyled
         showCloseButton={false}
         unstyled
       >
-        <div className="modal-dialog">
-          <div className="modal-content">
-            <div className="modal-header">
+        <div className="dialog-frame">
+          <div className="dialog-panel">
+            <div className="dialog-heading">
               <DialogTitle asChild unstyled>
-                <h4 className="modal-title" id="modal-basic-title">
+                <h4 className="dialog-caption" id="modal-basic-title">
                   {t(modify ? 'Maimai2.CirclePage.EditCircle' : 'Maimai2.CirclePage.CreateCircle')}
                 </h4>
               </DialogTitle>
-              <button type="button" className="btn-close" aria-label="Close" onClick={onClose} />
+              <DismissButton type="button" aria-label="Close" onClick={onClose} />
             </div>
             {circle && (
-              <div className="modal-body">
-                <label htmlFor="circleNameInput" className="form-label">{t('Maimai2.CirclePage.CircleName')}</label>
+              <div className="dialog-body">
+                <label htmlFor="circleNameInput" className="field-label">{t('Maimai2.CirclePage.CircleName')}</label>
                 <input
                   id="circleNameInput"
                   type="text"
-                  className="form-control"
+                  className="field"
                   value={circle.circleName}
                   onChange={(event) => onChange({ ...circle, circleName: event.target.value })}
                 />
-                <label htmlFor="circleCommentInput" className="form-label mt-2">{t('Maimai2.CirclePage.Comment')}</label>
+                <label htmlFor="circleCommentInput" className="field-label mt-2">{t('Maimai2.CirclePage.Comment')}</label>
                 <textarea
                   id="circleCommentInput"
                   rows={5}
-                  className="form-control multi-line-ellipsis"
+                  className="field multi-line-ellipsis"
                   value={circle.comment}
                   onChange={(event) => onChange({ ...circle, comment: event.target.value })}
                 />
-                <div className="form-check mt-2">
+                <div className="check-row mt-2">
                   <input
                     id="circlePublicInput"
-                    className="form-check-input"
+                    className="check-input"
                     type="checkbox"
                     checked={circle.isPublic}
                     onChange={(event) => onChange({ ...circle, isPublic: event.target.checked })}
                   />
-                  <label className="form-check-label" htmlFor="circlePublicInput">{t('Maimai2.CirclePage.Public')}</label>
+                  <label className="check-label" htmlFor="circlePublicInput">{t('Maimai2.CirclePage.Public')}</label>
                 </div>
-                <div className="form-check mt-2">
+                <div className="check-row mt-2">
                   <input
                     id="circleJoinInput"
-                    className="form-check-input"
+                    className="check-input"
                     type="checkbox"
                     checked={circle.isAllowAnyoneJoin}
                     onChange={(event) => onChange({ ...circle, isAllowAnyoneJoin: event.target.checked })}
                   />
-                  <label className="form-check-label" htmlFor="circleJoinInput">{t('Maimai2.CirclePage.AllowAnyoneJoin')}</label>
+                  <label className="check-label" htmlFor="circleJoinInput">{t('Maimai2.CirclePage.AllowAnyoneJoin')}</label>
                 </div>
               </div>
             )}
-            <div className="modal-footer">
-              <button type="button" className="btn btn-secondary" onClick={onClose}>{t('Maimai2.CirclePage.Cancel')}</button>
-              <button type="button" className="btn btn-success" onClick={onSubmit}>{t('Maimai2.CirclePage.Submit')}</button>
+            <div className="dialog-actions">
+              <ActionButton type="button" variant="secondary" onClick={onClose}>{t('Maimai2.CirclePage.Cancel')}</ActionButton>
+              <ActionButton type="button" variant="success" onClick={onSubmit}>{t('Maimai2.CirclePage.Submit')}</ActionButton>
             </div>
           </div>
         </div>
@@ -311,31 +317,31 @@ export function Maimai2CirclePage() {
       <h1 className="page-heading">{t('Maimai2.CirclePage.Title')}</h1>
 
       <h3 className="page-heading">{t('Maimai2.CirclePage.JoinedCircle')}</h3>
-      {!userCircleInfo?.joinedCircle && <div className="alert alert-info">{t('Maimai2.CirclePage.JoinedCircleEmpty')}</div>}
+      {!userCircleInfo?.joinedCircle && <div className="notice notice-info">{t('Maimai2.CirclePage.JoinedCircleEmpty')}</div>}
 
       {userCircleInfo?.joinedCircle && (
         <div>
-          <div className="card mb-4">
-            <div className="card-body">
+          <div className="panel mb-6">
+            <div className="panel-body">
               <div className="overflow-hidden" style={{ textOverflow: 'ellipsis' }}>
-                <h3 className="text-nowrap mb-2 fw-bold m-0">{userCircleInfo.joinedCircle.circleName}</h3>
-                <div className="d-flex mb-1 align-items-baseline"><span className="fw-bold fs-8 me-2">{t('Maimai2.CirclePage.PlaceCircle')}:</span><span>{formatBoolean(userCircleInfo.joinedCircle.isPlace)}</span></div>
-                <div className="d-flex mb-1 align-items-baseline"><span className="fw-bold fs-8 me-2">{t('Maimai2.CirclePage.CircleClass')}:</span><span>{userCircleInfo.joinedCircle.circleClass}</span></div>
-                <div className="d-flex mb-1 align-items-baseline"><span className="fw-bold fs-8 me-2">{t('Maimai2.CirclePage.Public')}:</span><span>{formatBoolean(userCircleInfo.joinedCircle.isPublic)}</span></div>
-                <div className="d-flex mb-1 align-items-baseline"><span className="fw-bold fs-8 me-2">{t('Maimai2.CirclePage.AllowAnyoneJoin')}:</span><span>{formatBoolean(userCircleInfo.joinedCircle.isAllowAnyoneJoin)}</span></div>
-                <div className="d-flex mb-3 align-items-baseline"><span className="fw-bold fs-8 me-2">{t('Maimai2.CirclePage.PlaceId')}:</span><span>{userCircleInfo.joinedCircle.placeId}</span></div>
-                <div className="d-flex mb-1 align-items-baseline"><span className="fw-bold fs-8 me-2">{t('Maimai2.CirclePage.PointUpdateDate')}:</span><span>{userCircleInfo.userCirclePointData?.aggrDate}</span></div>
-                <div className="d-flex mb-1 align-items-baseline"><span className="fw-bold fs-8 me-2">{t('Maimai2.CirclePage.Point')}:</span><span>{userCircleInfo.userCirclePointData?.point ?? 0}pt ({userCircleInfo.userCirclePointRankingResult?.lastMonthPoint ?? 0}pt {t('Maimai2.CirclePage.LastMonth')})</span></div>
-                <div className="d-flex mb-3 align-items-baseline"><span className="fw-bold fs-8 me-2">{t('Maimai2.CirclePage.LastMonthRank')}:</span><span>{userCircleInfo.userCirclePointRankingResult?.lastMonthCircleRank}</span></div>
-                {userCircleInfo.joinedCircle.comment && <div className="card d-flex"><div className="card-body"><span className="comment-text">{userCircleInfo.joinedCircle.comment}</span></div></div>}
+                <h3 className="truncate mb-2 font-bold m-0">{userCircleInfo.joinedCircle.circleName}</h3>
+                <div className="flex mb-1 items-baseline"><span className="font-bold fs-8 me-2">{t('Maimai2.CirclePage.PlaceCircle')}:</span><span>{formatBoolean(userCircleInfo.joinedCircle.isPlace)}</span></div>
+                <div className="flex mb-1 items-baseline"><span className="font-bold fs-8 me-2">{t('Maimai2.CirclePage.CircleClass')}:</span><span>{userCircleInfo.joinedCircle.circleClass}</span></div>
+                <div className="flex mb-1 items-baseline"><span className="font-bold fs-8 me-2">{t('Maimai2.CirclePage.Public')}:</span><span>{formatBoolean(userCircleInfo.joinedCircle.isPublic)}</span></div>
+                <div className="flex mb-1 items-baseline"><span className="font-bold fs-8 me-2">{t('Maimai2.CirclePage.AllowAnyoneJoin')}:</span><span>{formatBoolean(userCircleInfo.joinedCircle.isAllowAnyoneJoin)}</span></div>
+                <div className="flex mb-4 items-baseline"><span className="font-bold fs-8 me-2">{t('Maimai2.CirclePage.PlaceId')}:</span><span>{userCircleInfo.joinedCircle.placeId}</span></div>
+                <div className="flex mb-1 items-baseline"><span className="font-bold fs-8 me-2">{t('Maimai2.CirclePage.PointUpdateDate')}:</span><span>{userCircleInfo.userCirclePointData?.aggrDate}</span></div>
+                <div className="flex mb-1 items-baseline"><span className="font-bold fs-8 me-2">{t('Maimai2.CirclePage.Point')}:</span><span>{userCircleInfo.userCirclePointData?.point ?? 0}pt ({userCircleInfo.userCirclePointRankingResult?.lastMonthPoint ?? 0}pt {t('Maimai2.CirclePage.LastMonth')})</span></div>
+                <div className="flex mb-4 items-baseline"><span className="font-bold fs-8 me-2">{t('Maimai2.CirclePage.LastMonthRank')}:</span><span>{userCircleInfo.userCirclePointRankingResult?.lastMonthCircleRank}</span></div>
+                {userCircleInfo.joinedCircle.comment && <div className="panel flex"><div className="panel-body"><span className="comment-text">{userCircleInfo.joinedCircle.comment}</span></div></div>}
               </div>
             </div>
-            <div className="card-footer">
-              <div className="d-flex justify-content-between">
-                <div className="align-items-center d-flex">{userCircleInfo.userCircleData?.lastLoginDate}</div>
+            <div className="panel-footer">
+              <div className="flex justify-between">
+                <div className="items-center flex">{userCircleInfo.userCircleData?.lastLoginDate}</div>
                 <div>
-                  <button className="btn btn-primary btn-sm horizon-margin" onClick={() => void copyCircleCode(userCircleInfo.joinedCircle!)}>{t('Maimai2.CirclePage.CopyCircleCode')}</button>
-                  {!userCircleInfo.isCircleOwner && <button className="btn btn-danger btn-sm horizon-margin" onClick={() => void leaveOrDissolve(false)}>{t('Maimai2.CirclePage.ExitCircle')}</button>}
+                  <ActionButton variant="primary" size="sm" className="horizon-margin" onClick={() => void copyCircleCode(userCircleInfo.joinedCircle!)}>{t('Maimai2.CirclePage.CopyCircleCode')}</ActionButton>
+                  {!userCircleInfo.isCircleOwner && <ActionButton variant="danger" size="sm" className="horizon-margin" onClick={() => void leaveOrDissolve(false)}>{t('Maimai2.CirclePage.ExitCircle')}</ActionButton>}
                 </div>
               </div>
             </div>
@@ -346,38 +352,38 @@ export function Maimai2CirclePage() {
       {(userCircleInfo?.circleChallenge || userCircleInfo?.userCircleChallenge) && (
         <div>
           <h3 className="page-heading">{t('Maimai2.CirclePage.ChallengeSection')}</h3>
-          <div className="card mb-4">
-            <div className="card-body">
-              <div className="row g-3 align-items-start">
+          <div className="panel mb-6">
+            <div className="panel-body">
+              <div className="flow-row [--gutter:1rem] items-start">
                 {enableImages && challengeId !== 0 && (
-                  <div className="col-12 col-md-auto">
-                    <img className="challenge-jacket rounded" src={`${assetsHost}assets/mai2/jacket/UI_Jacket_${jacketId(challengeId)}.webp`} onError={imageFallback} alt="" />
+                  <div className="w-full md:w-auto">
+                    <img className="challenge-jacket rounded-md" src={`${assetsHost}assets/mai2/jacket/UI_Jacket_${jacketId(challengeId)}.webp`} onError={imageFallback} alt="" />
                   </div>
                 )}
-                <div className="col">
+                <div className="min-w-0 flex-1">
                   {challengeMusic && (
-                    <div className="mb-3">
-                      <div className="small text-body-secondary">{t('Maimai2.CirclePage.ChallengeSong')}</div>
+                    <div className="mb-4">
+                      <div className="fine-print text-muted-foreground">{t('Maimai2.CirclePage.ChallengeSong')}</div>
                       <h4 className="mb-1">{challengeMusic.name}</h4>
-                      <div className="text-body-secondary">{challengeMusic.artistName}</div>
+                      <div className="text-muted-foreground">{challengeMusic.artistName}</div>
                       <div className="challenge-meta mt-2">
-                        <div><span className="fw-bold me-2">{t('Maimai2.CirclePage.MusicId')}:</span><span>{challengeMusic.musicId}</span></div>
-                        {levelSummary && <div><span className="fw-bold me-2">{t('Maimai2.CirclePage.Levels')}:</span><span>{levelSummary}</span></div>}
+                        <div><span className="font-bold me-2">{t('Maimai2.CirclePage.MusicId')}:</span><span>{challengeMusic.musicId}</span></div>
+                        {levelSummary && <div><span className="font-bold me-2">{t('Maimai2.CirclePage.Levels')}:</span><span>{levelSummary}</span></div>}
                       </div>
                     </div>
                   )}
-                  <div className="row g-3">
+                  <div className="flow-row [--gutter:1rem]">
                     {userCircleInfo.circleChallenge && (
-                      <div className="col-12 col-xl-6">
-                        <div className="challenge-panel h-100">
+                      <div className="w-full min-[75rem]:w-1/2">
+                        <div className="challenge-panel h-full">
                           <div className="challenge-meta">
-                            <div><span className="fw-bold me-2">{t('Maimai2.CirclePage.UpdateDate')}:</span><span>{userCircleInfo.circleChallenge.updateDate || t('Maimai2.CirclePage.Dash')}</span></div>
-                            <div><span className="fw-bold me-2">{t('Maimai2.CirclePage.RewardStatus')}:</span><span>{rewardStatus(userCircleInfo.circleChallenge.rewardStatus)}</span></div>
+                            <div><span className="font-bold me-2">{t('Maimai2.CirclePage.UpdateDate')}:</span><span>{userCircleInfo.circleChallenge.updateDate || t('Maimai2.CirclePage.Dash')}</span></div>
+                            <div><span className="font-bold me-2">{t('Maimai2.CirclePage.RewardStatus')}:</span><span>{rewardStatus(userCircleInfo.circleChallenge.rewardStatus)}</span></div>
                           </div>
                           <div className="challenge-progress mt-auto">
-                            <div className="d-flex justify-content-between align-items-center mb-2"><span className="fw-bold">{t('Maimai2.CirclePage.TotalAchievement')}</span><span>{formatAchievement(userCircleInfo.circleChallenge.achievement)}</span></div>
-                            <div className="progress challenge-progress-bar" role="progressbar" aria-valuenow={Math.max(0, Math.min((userCircleInfo.circleChallenge.achievement / 10_000_000) * 100, 100))} aria-valuemin={0} aria-valuemax={100}>
-                              <div className="progress-bar" style={{ width: `${Math.max(0, Math.min((userCircleInfo.circleChallenge.achievement / 10_000_000) * 100, 100))}%` }} />
+                            <div className="flex justify-between items-center mb-2"><span className="font-bold">{t('Maimai2.CirclePage.TotalAchievement')}</span><span>{formatAchievement(userCircleInfo.circleChallenge.achievement)}</span></div>
+                            <div className="meter-track challenge-progress-bar" role="progressbar" aria-valuenow={Math.max(0, Math.min((userCircleInfo.circleChallenge.achievement / 10_000_000) * 100, 100))} aria-valuemin={0} aria-valuemax={100}>
+                              <div className="meter-fill" style={{ width: `${Math.max(0, Math.min((userCircleInfo.circleChallenge.achievement / 10_000_000) * 100, 100))}%` }} />
                             </div>
                           </div>
                         </div>
@@ -394,17 +400,17 @@ export function Maimai2CirclePage() {
       {userCircleInfo?.isCircleOwner && (
         <div>
           <h3 className="page-heading">{t('Maimai2.CirclePage.ManageYourCircle')}</h3>
-          <div className="card mb-4">
-            <div className="card-body">
-              <div className="d-flex mb-2"><div className="align-items-center d-flex">
-                <button className="btn-sm btn btn-primary" onClick={() => { setIsModify(true); setEditorCircle({ ...userCircleInfo.joinedCircle! }); }}>{t('Maimai2.CirclePage.EditCircle')}</button>
-                <button className="btn btn-danger btn-sm horizon-margin" onClick={() => void leaveOrDissolve(true)}>{t('Maimai2.CirclePage.DissolveCircle')}</button>
+          <div className="panel mb-6">
+            <div className="panel-body">
+              <div className="flex mb-2"><div className="items-center flex">
+                <ActionButton size="sm" variant="primary" onClick={() => { setIsModify(true); setEditorCircle({ ...userCircleInfo.joinedCircle! }); }}>{t('Maimai2.CirclePage.EditCircle')}</ActionButton>
+                <ActionButton variant="danger" size="sm" className="horizon-margin" onClick={() => void leaveOrDissolve(true)}>{t('Maimai2.CirclePage.DissolveCircle')}</ActionButton>
               </div></div>
               {userCircleInfo.joinedCircle && (
                 <div>
-                  <h5 className="page-heading mt-5">{t('Maimai2.CirclePage.CircleMembers')}</h5>
-                  <div className="table-responsive">
-                    <table className="table table-striped align-middle">
+                  <h5 className="page-heading mt-12">{t('Maimai2.CirclePage.CircleMembers')}</h5>
+                  <div className="table-scroll">
+                    <table className="data-table striped-rows align-middle">
                       <thead><tr><th>{t('Maimai2.CirclePage.Name')}</th><th>{t('Maimai2.CirclePage.Rating')}</th><th>{t('Maimai2.CirclePage.Point')}</th><th>{t('Maimai2.CirclePage.Achievement')}</th><th>{t('Maimai2.CirclePage.LastLogin')}</th><th>{t('Maimai2.CirclePage.Action')}</th></tr></thead>
                       <tbody>{members.map((member) => (
                         <tr key={member.userCode}>
@@ -412,13 +418,13 @@ export function Maimai2CirclePage() {
                           <td>{member.userCirclePointData?.point ? `${member.userCirclePointData.point}pt` : null}</td>
                           <td>{member.userCircleChallenge ? <div className="challenge-meta challenge-cell"><div>{formatAchievement(member.userCircleChallenge.achievement)}</div></div> : t('Maimai2.CirclePage.Dash')}</td>
                           <td>{member.userCircleData?.lastLoginDate}</td>
-                          <td><button className="btn btn-outline-danger btn-sm horizon-margin" onClick={() => void kick(member)}>{t('Maimai2.CirclePage.Kick')}</button></td>
+                          <td><ActionButton variant="outline-danger" size="sm" className="horizon-margin" onClick={() => void kick(member)}>{t('Maimai2.CirclePage.Kick')}</ActionButton></td>
                         </tr>
                       ))}</tbody>
                     </table>
                   </div>
                   <CirclePager page={memberPage} total={memberTotal} onChange={(page) => void loadMembers(aimeId, page)} />
-                  <h5 className="page-heading mt-5">{t('Maimai2.CirclePage.JoinRequests')}</h5>
+                  <h5 className="page-heading mt-12">{t('Maimai2.CirclePage.JoinRequests')}</h5>
                   {requestTotal > 0 ? (
                     <div>
                       <table className="user-table">
@@ -427,15 +433,15 @@ export function Maimai2CirclePage() {
                           <tr key={request.userCode}>
                             <td>{request.userProfile.userName}</td><td>{request.userProfile.classRank} / {request.userProfile.gradeRank}</td><td>{request.userProfile.playerRating}</td><td>{request.userProfile.lastPlayDate}</td><td>{request.requestTime}</td>
                             <td>
-                              <button className="btn btn-outline-success btn-sm horizon-margin" onClick={async () => { if (await mutate('api/game/maimai2/approveUserJoinCircle', 'ApproveJoinSuccess', 'ApproveJoinFailed', { userCode: request.userCode })) { await Promise.all([loadRequests(aimeId, requestPage), loadMembers(aimeId, memberPage)]); } }}>{t('Maimai2.CirclePage.Approve')}</button>
-                              <button className="btn btn-outline-danger btn-sm horizon-margin" onClick={async () => { if (await mutate('api/game/maimai2/rejectUserJoinCircle', 'RejectJoinSuccess', 'RejectJoinFailed', { userCode: request.userCode })) await loadRequests(aimeId, requestPage); }}>{t('Maimai2.CirclePage.Reject')}</button>
+                              <ActionButton variant="outline-success" size="sm" className="horizon-margin" onClick={async () => { if (await mutate('api/game/maimai2/approveUserJoinCircle', 'ApproveJoinSuccess', 'ApproveJoinFailed', { userCode: request.userCode })) { await Promise.all([loadRequests(aimeId, requestPage), loadMembers(aimeId, memberPage)]); } }}>{t('Maimai2.CirclePage.Approve')}</ActionButton>
+                              <ActionButton variant="outline-danger" size="sm" className="horizon-margin" onClick={async () => { if (await mutate('api/game/maimai2/rejectUserJoinCircle', 'RejectJoinSuccess', 'RejectJoinFailed', { userCode: request.userCode })) await loadRequests(aimeId, requestPage); }}>{t('Maimai2.CirclePage.Reject')}</ActionButton>
                             </td>
                           </tr>
                         ))}</tbody>
                       </table>
                       <CirclePager page={requestPage} total={requestTotal} onChange={(page) => void loadRequests(aimeId, page)} />
                     </div>
-                  ) : <div className="alert alert-info">{t('Maimai2.CirclePage.NoJoinRequests')}</div>}
+                  ) : <div className="notice notice-info">{t('Maimai2.CirclePage.NoJoinRequests')}</div>}
                 </div>
               )}
             </div>
@@ -443,20 +449,20 @@ export function Maimai2CirclePage() {
         </div>
       )}
 
-      <h3 className="page-heading mt-4">{t('Maimai2.CirclePage.PublicCircles')}</h3>
-      <button className="btn-sm btn btn-primary mb-4" onClick={() => { setIsModify(false); setEditorCircle(emptyCircle()); }}>{t('Maimai2.CirclePage.CreateCircle')}</button>
+      <h3 className="page-heading mt-6">{t('Maimai2.CirclePage.PublicCircles')}</h3>
+      <ActionButton size="sm" variant="primary" className="mb-6" onClick={() => { setIsModify(false); setEditorCircle(emptyCircle()); }}>{t('Maimai2.CirclePage.CreateCircle')}</ActionButton>
       {publicTotal > 0 ? (
-        <div className="mb-4">
-          <div className="row">
+        <div className="mb-6">
+          <div className="flow-row">
             {publicCircles.map((circle) => (
-              <div className="col-md-6 mb-3" key={circle.circleId}>
-                <div className="card position-relative h-100">
-                  {!userCircleInfo?.joinedCircle && <button className="btn btn-primary btn-sm position-absolute top-0 end-0 m-2" onClick={() => void mutate('api/game/maimai2/requestJoinCircle', 'JoinCircleSuccess', 'JoinCircleFailed', { circleId: circle.circleId })}>{t('Maimai2.CirclePage.Join')}</button>}
-                  <div className="card-body">
-                    <h5 className="card-title">{circle.circleName}</h5>
-                    <h6 className="card-subtitle mb-2 text-muted">{t('Maimai2.CirclePage.PlaceId')}: {circle.placeId}</h6>
-                    <h6 className="card-subtitle mb-2 text-muted">{t('Maimai2.CirclePage.Class')}: {circle.circleClass}</h6>
-                    {circle.comment && <div className="card"><div className="card-body"><span className="comment-text">{circle.comment}</span></div></div>}
+              <div className="md:w-1/2 mb-4" key={circle.circleId}>
+                <div className="panel relative h-full">
+                  {!userCircleInfo?.joinedCircle && <ActionButton variant="primary" size="sm" className="absolute top-0 end-0 m-2" onClick={() => void mutate('api/game/maimai2/requestJoinCircle', 'JoinCircleSuccess', 'JoinCircleFailed', { circleId: circle.circleId })}>{t('Maimai2.CirclePage.Join')}</ActionButton>}
+                  <div className="panel-body">
+                    <h5 className="panel-title">{circle.circleName}</h5>
+                    <h6 className="panel-subtitle mb-2 text-muted-foreground">{t('Maimai2.CirclePage.PlaceId')}: {circle.placeId}</h6>
+                    <h6 className="panel-subtitle mb-2 text-muted-foreground">{t('Maimai2.CirclePage.Class')}: {circle.circleClass}</h6>
+                    {circle.comment && <div className="panel"><div className="panel-body"><span className="comment-text">{circle.comment}</span></div></div>}
                   </div>
                 </div>
               </div>
@@ -464,7 +470,7 @@ export function Maimai2CirclePage() {
           </div>
           <CirclePager page={publicPage} total={publicTotal} onChange={(page) => void loadPublic(aimeId, page)} />
         </div>
-      ) : <div className="alert alert-info">{t('Maimai2.CirclePage.NoPublicCircles')}</div>}
+      ) : <div className="notice notice-info">{t('Maimai2.CirclePage.NoPublicCircles')}</div>}
 
       <CircleEditor circle={editorCircle} modify={isModify} onChange={setEditorCircle} onClose={() => setEditorCircle(null)} onSubmit={() => void submitEditor()} />
     </div>

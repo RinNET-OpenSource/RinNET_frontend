@@ -32,39 +32,39 @@ export function Maimai2ProfilePage() {
   return (
     <>
       <h1 className="page-heading">{t('Maimai2.ProfilePage.Title')}</h1>
-      <div className="card">
-        <div className="card-body">
-          <div className="card-header">{t('Maimai2.ProfilePage.Overview')}</div>
+      <div className="panel">
+        <div className="panel-body">
+          <div className="panel-header">{t('Maimai2.ProfilePage.Overview')}</div>
           {profile && (
-            <div className="maimai2-profile-table table table-striped table-borderless">
-              <ul className="list-group list-group-flush profile-list">
-                <li className="list-group-item">
+            <div className="maimai2-profile-table w-full mb-4">
+              <ul className="item-list inset-list profile-list">
+                <li className="list-entry">
                   <span className="profile-label">{t('Maimai2.ProfilePage.UserName')}</span>
                   <span className="profile-value">{profile.userName}</span>
                 </li>
-                <li className="list-group-item">
+                <li className="list-entry">
                   <span className="profile-label">{t('Maimai2.ProfilePage.Rating')}</span>
                   <span className="profile-value">
                     {profile.playerRating} (max {profile.highestRating})
                   </span>
                 </li>
-                <li className="list-group-item">
+                <li className="list-entry">
                   <span className="profile-label">{t('Maimai2.ProfilePage.AwakenedCharacter')}</span>
                   <span className="profile-value">{profile.totalAwake}</span>
                 </li>
-                <li className="list-group-item">
+                <li className="list-entry">
                   <span className="profile-label">{t('Maimai2.ProfilePage.PlayCount')}</span>
                   <span className="profile-value">{profile.playCount}</span>
                 </li>
-                <li className="list-group-item">
+                <li className="list-entry">
                   <span className="profile-label">{t('Maimai2.ProfilePage.LastPay')}</span>
                   <span className="profile-value">{profile.lastPlayDate}</span>
                 </li>
-                <li className="list-group-item">
+                <li className="list-entry">
                   <span className="profile-label">{t('Maimai2.ProfilePage.OTOMODACHI')}</span>
                   <span className="profile-value">{rankName(maimai2ClassNames, profile.classRank)}</span>
                 </li>
-                <li className="list-group-item">
+                <li className="list-entry">
                   <span className="profile-label">{t('Maimai2.ProfilePage.DANININTEI')}</span>
                   <span className="profile-value">{rankName(maimai2CourseRanks, profile.courseRank)}</span>
                 </li>

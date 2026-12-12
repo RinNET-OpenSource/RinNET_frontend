@@ -192,27 +192,27 @@
   padding: 1px !important;
   gap: 0 !important;
   overflow-y: auto;
-  color: var(--bs-body-color);
-  background-color: var(--bs-body-bg);
-  border: 1px solid var(--bs-border-color-translucent);
-  border-radius: var(--bs-border-radius-lg);
+  color: var(--ui-foreground);
+  background-color: var(--ui-background);
+  border: 1px solid var(--ui-border-translucent);
+  border-radius: var(--ui-radius-lg);
   box-shadow: none;
 }
 
-.chuni-v2-userbox-dialog .modal-body {
+.chuni-v2-userbox-dialog .dialog-body {
   padding: 1rem;
   font-size: 1rem;
 }
 
-.chuni-v2-userbox-dialog .btn-close {
+.chuni-v2-userbox-dialog .dismiss-button {
   opacity: 1;
 }
 
 .chuni-v2-userbox-dialog .selected {
-  border: 1px solid var(--bs-primary) !important;
+  border: 1px solid var(--ui-primary) !important;
 }
 
-.chuni-v2-userbox-dialog .row > .item-card {
+.chuni-v2-userbox-dialog .flow-row > .item-card {
   box-sizing: border-box;
   padding: 1%;
   border-radius: 10px;

@@ -17,7 +17,6 @@
   display: flex;
   align-items: center;
   font-size: small;
-  --bs-text-opacity: 1;
   width: 8em;
 }
 
@@ -44,7 +43,7 @@
   height: 1.4em;
   width: 1.4em;
   margin-inline-end: 0.6em;
-  color: var(--bs-body-color);
+  color: var(--ui-foreground);
 }
 
 .profile-page .oauth-icon {

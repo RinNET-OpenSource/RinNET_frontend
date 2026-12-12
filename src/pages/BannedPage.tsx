@@ -1,3 +1,4 @@
+import { ActionButton } from '@/components/shared/Actions';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import './BannedPage.css';
@@ -28,19 +29,19 @@ export function BannedPage() {
   }
 
   return (
-    <main className="ban-page d-flex align-items-center justify-content-center text-center p-4">
+    <main className="ban-page flex items-center justify-center text-center p-6">
       <div>
         <div className="ban-title">YOU ARE BANNED</div>
         <div className="ban-title chinese">你被封禁了</div>
-        <p className="lead mt-4">当前账号无法使用 RinNET 网页服务。</p>
+        <p className="intro-copy mt-6">当前账号无法使用 RinNET 网页服务。</p>
         <p>如需申诉，请加入 QQ 群并联系群主：</p>
-        <button className="btn btn-lg btn-outline-light appeal" onClick={() => void copy()}>
+        <ActionButton size="lg" variant="outline-light" className="appeal" onClick={() => void copy()}>
           {appealGroup} · {copied ? '已复制' : '复制群号'}
-        </button>
-        <div className="mt-4">
-          <button className="btn btn-light" onClick={doLogout}>
+        </ActionButton>
+        <div className="mt-6">
+          <ActionButton variant="light" onClick={doLogout}>
             退出登录
-          </button>
+          </ActionButton>
         </div>
       </div>
     </main>

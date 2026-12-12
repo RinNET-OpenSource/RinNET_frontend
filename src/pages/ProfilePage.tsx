@@ -1,10 +1,11 @@
+import { ActionButton } from '@/components/shared/Actions';
 import { useEffect, useState, type ReactNode } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import QRCode from 'qrcode';
 import './pages-common.css';
 import './auth/auth.css';
-import { BModal } from '@/components/shared/BModal';
+import { AppDialog } from '@/components/shared/AppDialog';
 import { Card, CardContent } from '@/components/ui/card';
 import { api } from '@/lib/api/client';
 import { notice } from '@/lib/message';
@@ -38,10 +39,10 @@ interface ProfileRowProps {
 function ProfileCard({ children }: { children: ReactNode }) {
   return (
     <Card
-      className="mb-4 gap-4 overflow-hidden rounded-lg py-4 text-sm shadow-none"
+      className="mb-6 gap-6 overflow-hidden rounded-lg py-6 text-sm shadow-none"
       data-size="default"
     >
-      <CardContent className="flex flex-col gap-4 px-4">{children}</CardContent>
+      <CardContent className="flex flex-col gap-6 px-6">{children}</CardContent>
     </Card>
   );
 }
@@ -54,9 +55,9 @@ function ProfileRow({
   valueClassName = '',
 }: ProfileRowProps) {
   return (
-    <div className="d-flex flex-wrap align-items-center gap-x-4 gap-y-1">
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
       <span className={labelClassName}>{label}</span>
-      <span className={`min-w-0 flex-1 text-sm fw-bold${valueClassName ? ` ${valueClassName}` : ''}`}>
+      <span className={`min-w-0 flex-1 text-sm font-bold${valueClassName ? ` ${valueClassName}` : ''}`}>
         {value}
       </span>
       {action}
@@ -405,7 +406,7 @@ export function ProfilePage() {
   return (
     <div className="content profile-page">
       <h1 className="page-heading">{t('ProfilePage.Title')}</h1>
-      <h2 className="mb-3 mt-4">{t('ProfilePage.PersonalInformation')}</h2>
+      <h2 className="mb-4 mt-6">{t('ProfilePage.PersonalInformation')}</h2>
       {user && (
         <ProfileCard>
           <ProfileRow label={t('ProfilePage.Nickname')} value={user.name} />
@@ -413,13 +414,13 @@ export function ProfilePage() {
           <ProfileRow
             label={t('ProfilePage.Email')}
             value={user.email}
-            valueClassName="text-break"
+            valueClassName="wrap-anywhere"
           />
           <ProfileRow label={t('ProfilePage.Password')} value="********" />
         </ProfileCard>
       )}
 
-      <h2 className="mb-3">{t('ProfilePage.LinkedAccounts')}</h2>
+      <h2 className="mb-4">{t('ProfilePage.LinkedAccounts')}</h2>
       {user && (
         <ProfileCard>
           {providers.map((provider) => {
@@ -446,7 +447,7 @@ export function ProfilePage() {
                     {tokenTypes.get(provider)}
                   </>
                 }
-                labelClassName="d-flex w-28 shrink-0 align-items-center gap-2 text-sm"
+                labelClassName="flex w-28 shrink-0 items-center gap-2 text-sm"
                 value={oauth?.email ?? t('ProfilePage.NotLinked')}
               />
             );
@@ -454,7 +455,7 @@ export function ProfilePage() {
         </ProfileCard>
       )}
 
-      <h2 className="mb-3">{t('ProfilePage.TwoFactor')}</h2>
+      <h2 className="mb-4">{t('ProfilePage.TwoFactor')}</h2>
       <ProfileCard>
         <ProfileRow
           action={
@@ -503,7 +504,7 @@ export function ProfilePage() {
         <p className="text-xs text-muted-foreground">{t('ProfilePage.TotpTip')}</p>
       </ProfileCard>
 
-      <h2 className="mb-3">{t('ProfilePage.Passkeys')}</h2>
+      <h2 className="mb-4">{t('ProfilePage.Passkeys')}</h2>
       <ProfileCard>
         {passkeysLoaded && passkeys.length === 0 && (
           <div className="text-sm text-muted-foreground">{t('ProfilePage.NoPasskeys')}</div>
@@ -522,8 +523,8 @@ export function ProfilePage() {
         ))}
         {webAuthnSupported && (
           <div>
-            <button
-              className={'btn btn-primary btn-sm' + (addingPasskey ? ' disabled' : '')}
+            <ActionButton
+              variant="primary" size="sm" disabled={addingPasskey}
               onClick={() => {
                 setPasskeyNick('');
                 setPasskeyTotp('');
@@ -531,83 +532,83 @@ export function ProfilePage() {
               }}
             >
               {t('ProfilePage.AddPasskey')}
-            </button>
+            </ActionButton>
           </div>
         )}
       </ProfileCard>
 
       {/* 恢复码（唯一一次明文展示） */}
-      <BModal open={!!recoveryCodes} onClose={() => {}} title={t('ProfilePage.TotpRecovery')}>
-        <div className="d-grid">
-          <p className="mb-3 ms-1 text-danger-emphasis">{t('ProfilePage.TotpRecoveryWarning')}</p>
-          <pre className="bg-body-secondary rounded p-3 mb-3 user-select-all">
+      <AppDialog open={!!recoveryCodes} onClose={() => {}} title={t('ProfilePage.TotpRecovery')}>
+        <div className="grid">
+          <p className="mb-4 ms-1 text-error-strong">{t('ProfilePage.TotpRecoveryWarning')}</p>
+          <pre className="bg-secondary rounded-md p-4 mb-4 select-all">
             {recoveryCodes?.join('\n')}
           </pre>
-          <button className="btn btn-outline-primary btn-sm mb-2" onClick={copyRecoveryCodes}>
+          <ActionButton variant="outline-primary" size="sm" className="mb-2" onClick={copyRecoveryCodes}>
             {t('ProfilePage.TotpRecoveryCopy')}
-          </button>
-          <button
-            className="btn btn-primary btn-sm"
+          </ActionButton>
+          <ActionButton
+            variant="primary" size="sm"
             onClick={() => {
               setRecoveryCodes(null);
               loadTotpStatus();
             }}
           >
             {t('ProfilePage.TotpRecoverySaved')}
-          </button>
+          </ActionButton>
         </div>
-      </BModal>
+      </AppDialog>
 
       {/* 重新生成恢复码 */}
-      <BModal open={regenModalOpen} onClose={() => setRegenModalOpen(false)} title={t('ProfilePage.TotpRecoveryRegenerate')}>
-        <div className="d-grid">
-          <p className="mb-3 ms-1">{t('ProfilePage.TotpRecoveryRegenerateTip')}</p>
+      <AppDialog open={regenModalOpen} onClose={() => setRegenModalOpen(false)} title={t('ProfilePage.TotpRecoveryRegenerate')}>
+        <div className="grid">
+          <p className="mb-4 ms-1">{t('ProfilePage.TotpRecoveryRegenerateTip')}</p>
           <input
             type="text"
-            className="form-control form-control-sm mb-3"
+            className="field field-compact mb-4"
             autoComplete="one-time-code"
             maxLength={11}
             placeholder={t('ProfilePage.TotpCode')}
             value={regenCode}
             onChange={(e) => setRegenCode(e.target.value)}
           />
-          <button className={'btn btn-primary btn-sm' + (totpBusy ? ' disabled' : '')} onClick={regenerateRecoveryCodes}>
+          <ActionButton variant="primary" size="sm" disabled={totpBusy} onClick={regenerateRecoveryCodes}>
             {t('Common.OK')}
-          </button>
+          </ActionButton>
         </div>
-      </BModal>
+      </AppDialog>
 
       {/* 启用 TOTP：输入密码 */}
-      <BModal open={passwordModalOpen} onClose={() => setPasswordModalOpen(false)} title={t('ProfilePage.TotpEnable')}>
-        <div className="d-grid">
-          <p className="mb-3 ms-1">{t('ProfilePage.TotpPasswordTip')}</p>
+      <AppDialog open={passwordModalOpen} onClose={() => setPasswordModalOpen(false)} title={t('ProfilePage.TotpEnable')}>
+        <div className="grid">
+          <p className="mb-4 ms-1">{t('ProfilePage.TotpPasswordTip')}</p>
           <input
             type="password"
-            className="form-control form-control-sm mb-3"
+            className="field field-compact mb-4"
             autoComplete="current-password"
             placeholder={t('ProfilePage.Password')}
             value={totpPassword}
             onChange={(e) => setTotpPassword(e.target.value)}
           />
-          <button className={'btn btn-primary btn-sm' + (totpBusy ? ' disabled' : '')} onClick={startTotpSetup}>
+          <ActionButton variant="primary" size="sm" disabled={totpBusy} onClick={startTotpSetup}>
             {t('Common.OK')}
-          </button>
+          </ActionButton>
         </div>
-      </BModal>
+      </AppDialog>
 
       {/* 启用 TOTP：扫码验证 */}
-      <BModal open={setupModalOpen} onClose={() => setSetupModalOpen(false)} title={t('ProfilePage.TotpEnable')}>
-        <div className="d-grid text-center">
-          <p className="mb-2 small">{t('ProfilePage.TotpScanTip')}</p>
+      <AppDialog open={setupModalOpen} onClose={() => setSetupModalOpen(false)} title={t('ProfilePage.TotpEnable')}>
+        <div className="grid text-center">
+          <p className="mb-2 fine-print">{t('ProfilePage.TotpScanTip')}</p>
           {totpQr && <img src={totpQr} alt="TOTP QR" className="mx-auto mb-2" style={{ maxWidth: 220 }} />}
-          <p className="mb-1 small text-secondary">{t('ProfilePage.TotpSecret')}</p>
-          <p className="mb-3 font-monospace user-select-all text-break">{totpSecret}</p>
-          <label htmlFor="totp-enable-code" className="form-label small text-start">
+          <p className="mb-1 fine-print text-subdued">{t('ProfilePage.TotpSecret')}</p>
+          <p className="mb-4 font-mono select-all wrap-anywhere">{totpSecret}</p>
+          <label htmlFor="totp-enable-code" className="field-label fine-print text-start">
             {t('ProfilePage.TotpCode')}
           </label>
           <input
             type="text"
-            className="form-control form-control-sm mb-3"
+            className="field field-compact mb-4"
             id="totp-enable-code"
             inputMode="numeric"
             autoComplete="one-time-code"
@@ -615,53 +616,53 @@ export function ProfilePage() {
             value={enableCode}
             onChange={(e) => setEnableCode(e.target.value)}
           />
-          <button className={'btn btn-primary btn-sm' + (totpBusy ? ' disabled' : '')} onClick={enableTotp}>
+          <ActionButton variant="primary" size="sm" disabled={totpBusy} onClick={enableTotp}>
             {t('Common.OK')}
-          </button>
+          </ActionButton>
         </div>
-      </BModal>
+      </AppDialog>
 
       {/* 关闭 TOTP */}
-      <BModal open={disableModalOpen} onClose={() => setDisableModalOpen(false)} title={t('ProfilePage.TotpDisable')}>
-        <div className="d-grid">
-          <p className="mb-3 ms-1">{t('ProfilePage.TotpDisableTip')}</p>
+      <AppDialog open={disableModalOpen} onClose={() => setDisableModalOpen(false)} title={t('ProfilePage.TotpDisable')}>
+        <div className="grid">
+          <p className="mb-4 ms-1">{t('ProfilePage.TotpDisableTip')}</p>
           <input
             type="text"
-            className="form-control form-control-sm mb-3"
+            className="field field-compact mb-4"
             autoComplete="one-time-code"
             maxLength={11}
             placeholder={t('ProfilePage.TotpCode')}
             value={disableCode}
             onChange={(e) => setDisableCode(e.target.value)}
           />
-          <button className={'btn btn-danger btn-sm' + (totpBusy ? ' disabled' : '')} onClick={disableTotp}>
+          <ActionButton variant="danger" size="sm" disabled={totpBusy} onClick={disableTotp}>
             {t('Common.OK')}
-          </button>
+          </ActionButton>
         </div>
-      </BModal>
+      </AppDialog>
 
       {/* 添加 passkey */}
-      <BModal open={addPasskeyOpen} onClose={() => setAddPasskeyOpen(false)} title={t('ProfilePage.AddPasskey')}>
+      <AppDialog open={addPasskeyOpen} onClose={() => setAddPasskeyOpen(false)} title={t('ProfilePage.AddPasskey')}>
         <form>
-          <div className="d-grid">
-            <label htmlFor="passkey-nick" className="form-label small">
+          <div className="grid">
+            <label htmlFor="passkey-nick" className="field-label fine-print">
               {t('ProfilePage.PasskeyNick')}
             </label>
             <input
               type="text"
-              className="form-control form-control-sm mb-3"
+              className="field field-compact mb-4"
               id="passkey-nick"
               maxLength={32}
               value={passkeyNick}
               onChange={(e) => setPasskeyNick(e.target.value)}
             />
             <div hidden={!totpEnabled}>
-              <label htmlFor="passkey-totp" className="form-label small">
+              <label htmlFor="passkey-totp" className="field-label fine-print">
                 {t('ProfilePage.TotpCode')}
               </label>
               <input
                 type="text"
-                className="form-control form-control-sm mb-3 w-100"
+                className="field field-compact mb-4 w-full"
                 id="passkey-totp"
                 autoComplete="one-time-code"
                 maxLength={11}
@@ -669,61 +670,61 @@ export function ProfilePage() {
                 onChange={(e) => setPasskeyTotp(e.target.value)}
               />
             </div>
-            <button
+            <ActionButton
               type="button"
-              className={'btn btn-primary btn-sm' + (addingPasskey ? ' disabled' : '')}
+              variant="primary" size="sm" disabled={addingPasskey}
               onClick={() => void onAddPasskey()}
             >
               {t('Common.OK')}
-            </button>
+            </ActionButton>
           </div>
         </form>
-      </BModal>
+      </AppDialog>
 
       {/* 移除 passkey */}
-      <BModal open={!!removingPasskey} onClose={() => setRemovingPasskey(null)} title={t('ProfilePage.RemovePasskey')}>
+      <AppDialog open={!!removingPasskey} onClose={() => setRemovingPasskey(null)} title={t('ProfilePage.RemovePasskey')}>
         <form>
-          <div className="d-grid">
-            <p className="mb-3 ms-1">{t('ProfilePage.RemovePasskeyTip')}</p>
-            <button
+          <div className="grid">
+            <p className="mb-4 ms-1">{t('ProfilePage.RemovePasskeyTip')}</p>
+            <ActionButton
               type="button"
-              className="btn btn-danger btn-sm"
+              variant="danger" size="sm"
               onClick={() => {
                 if (removingPasskey) onRemovePasskey(removingPasskey.id);
                 setRemovingPasskey(null);
               }}
             >
               {t('Common.OK')}
-            </button>
+            </ActionButton>
           </div>
         </form>
-      </BModal>
+      </AppDialog>
 
       {/* 解绑 OAuth */}
-      <BModal open={unlinking !== null} onClose={() => setUnlinking(null)} title={t('ProfilePage.Unlink')}>
+      <AppDialog open={unlinking !== null} onClose={() => setUnlinking(null)} title={t('ProfilePage.Unlink')}>
         <form>
-          <div className="d-grid">
-            <p className="mb-3 ms-1">{t('ProfilePage.UnlinkTip')}</p>
-            <button
+          <div className="grid">
+            <p className="mb-4 ms-1">{t('ProfilePage.UnlinkTip')}</p>
+            <ActionButton
               type="button"
-              className="btn btn-danger btn-sm"
+              variant="danger" size="sm"
               onClick={() => {
                 if (unlinking !== null) onUnlink(unlinking);
                 setUnlinking(null);
               }}
             >
               {t('Common.OK')}
-            </button>
+            </ActionButton>
           </div>
         </form>
-      </BModal>
+      </AppDialog>
 
       {/* OAuth 绑定（回调进入） */}
-      <BModal open={linkModalOpen} onClose={() => setLinkModalOpen(false)} title={t('ProfilePage.Link')}>
+      <AppDialog open={linkModalOpen} onClose={() => setLinkModalOpen(false)} title={t('ProfilePage.Link')}>
         <form>
-          <div className="d-grid">
+          <div className="grid">
             <p
-              className="mb-3 ms-1"
+              className="mb-4 ms-1"
               dangerouslySetInnerHTML={{
                 __html: t('ProfilePage.LinkTip', {
                   type: linkType ? tokenTypes.get(linkType) : '',
@@ -732,12 +733,12 @@ export function ProfilePage() {
               }}
             />
             <div hidden={!totpEnabled}>
-              <label htmlFor="link-totp" className="form-label small">
+              <label htmlFor="link-totp" className="field-label fine-print">
                 {t('ProfilePage.TotpCode')}
               </label>
               <input
                 type="text"
-                className="form-control form-control-sm mb-3 w-100"
+                className="field field-compact mb-4 w-full"
                 id="link-totp"
                 autoComplete="one-time-code"
                 maxLength={11}
@@ -745,16 +746,16 @@ export function ProfilePage() {
                 onChange={(e) => setLinkTotpCode(e.target.value)}
               />
             </div>
-            <button
+            <ActionButton
               type="button"
-              className="btn btn-primary btn-sm"
+              variant="primary" size="sm"
               onClick={() => doLink(totpEnabled ? linkTotpCode : undefined)}
             >
               {t('Common.OK')}
-            </button>
+            </ActionButton>
           </div>
         </form>
-      </BModal>
+      </AppDialog>
     </div>
   );
 }

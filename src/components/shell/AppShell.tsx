@@ -1,7 +1,8 @@
+import { ActionButton } from '@/components/shared/Actions';
+import { Languages, Menu, UserRound } from 'lucide-react';
 import { useEffect, useState, type ReactNode } from 'react';
 import { Outlet, useLocation, useNavigate, Link, useMatches } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { List, Person, Translate } from 'react-bootstrap-icons';
 import { LiquidDrawer, LiquidIconButton } from '@liquefy-ui/react';
 import {
   Button as AnimalButton,
@@ -85,21 +86,21 @@ function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
   const section = (game: string, icon: string, label: string, extra?: ReactNode): ReactNode =>
     showMenu(game, user) && (
       <li key={game}>
-        <div className="d-flex mb-2 ps-1 gap-2">
+        <div className="flex mb-2 ps-1 gap-2">
           <div>
             <svg width="1em" height="1em" fill="currentColor" viewBox="0 0 1024 1024">
               <use href={`/assets/${icon}.svg#icon`} />
             </svg>
           </div>
-          <strong className="w-100 fw-semibold">{t(label)}</strong>
+          <strong className="w-full font-semibold">{t(label)}</strong>
         </div>
-        <ul className="list-unstyled pb-2 ps-3 small">
+        <ul className="list-plain pb-2 ps-4 fine-print">
           {menu.get(game)!.map((item) =>
             showItem(game, item, user) ? (
               <li key={item.id} className="pb-2">
                   <Link
                     to={'/' + item.url}
-                  className={'link-btn rounded' + (isActive(item.url) ? ' active' : '')}
+                  className={'link-btn rounded-md' + (isActive(item.url) ? ' active' : '')}
                     onClick={onNavigate}
                 >
                   {t('App.Sidebar.' + item.name)}
@@ -113,32 +114,32 @@ function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
     );
 
   return (
-    <nav className="shell-sidebar-nav user-select-none">
-      <ul className="list-unstyled mt-2">
+    <nav className="shell-sidebar-nav select-none">
+      <ul className="list-plain mt-2">
         <li>
-          <ul className="list-unstyled pb-2 ps-3 small">
+          <ul className="list-plain pb-2 ps-4 fine-print">
             <li className="pb-2">
-              <Link to="/dashboard" className={'link-btn rounded' + (isActive('dashboard') ? ' active' : '')} onClick={onNavigate}>
+              <Link to="/dashboard" className={'link-btn rounded-md' + (isActive('dashboard') ? ' active' : '')} onClick={onNavigate}>
                 {t('App.Sidebar.Dashboard')}
               </Link>
             </li>
             <li className="pb-2">
               <Link
                 to="/announcements"
-                className={'link-btn rounded' + (isActive('announcements') ? ' active' : '')}
+                className={'link-btn rounded-md' + (isActive('announcements') ? ' active' : '')}
                 onClick={onNavigate}
               >
                 {t('App.Sidebar.Announcements')}
               </Link>
             </li>
             <li className="pb-2">
-              <Link to="/import" className={'link-btn rounded' + (isActive('import') ? ' active' : '')} onClick={onNavigate}>
+              <Link to="/import" className={'link-btn rounded-md' + (isActive('import') ? ' active' : '')} onClick={onNavigate}>
                 {t('App.Sidebar.Import')}
               </Link>
             </li>
             {admin && (
               <li className="pb-2">
-                <Link to="/admin" className={'link-btn rounded' + (isActive('admin') ? ' active' : '')} onClick={onNavigate}>
+                <Link to="/admin" className={'link-btn rounded-md' + (isActive('admin') ? ' active' : '')} onClick={onNavigate}>
                   {t('App.Sidebar.Admin')}
                 </Link>
               </li>
@@ -148,7 +149,7 @@ function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
         {section('ongeki', 'ongeki', 'Common.Ongeki')}
         {section('chusan', 'chunithm', 'Common.ChuniV2', (
           <li className="pb-2">
-            <a className="link-btn rounded" href="https://chu3-match.sega.ink/rooms" target="_blank" rel="noreferrer">
+            <a className="link-btn rounded-md" href="https://chu3-match.sega.ink/rooms" target="_blank" rel="noreferrer">
               {t('App.Sidebar.OnlineBattle')}
             </a>
           </li>
@@ -181,29 +182,29 @@ function UserPopover() {
             className="animal-island-user-trigger"
             type="primary"
             aria-label={t('App.UserPopup.Profile')}
-            icon={<Person size="1.35rem" />}
+            icon={<UserRound size="1.35rem" />}
           />
         ) : (
-          <button className="btn btn-icon d-flex align-items-center" type="button" aria-label={t('App.UserPopup.Profile')}>
-            <Person size="1.4rem" />
-          </button>
+          <ActionButton variant="icon" className="flex items-center" type="button" aria-label={t('App.UserPopup.Profile')}>
+            <UserRound size="1.4rem" />
+          </ActionButton>
         )}
       </PopoverTrigger>
       <PopoverContent align="end" side="bottom" sideOffset={0} className="shell-user-popover">
-        <div className="vstack user-popover">
-          <label className="text-start mx-2 h5">{user.name}</label>
+        <div className="column-stack user-popover">
+          <label className="text-start mx-2 text-xl">{user.name}</label>
           <hr className="my-2 border" />
-          <Link to="/profile" className={'link-btn rounded mb-2' + (isActive('profile') ? ' active' : '')} onClick={close}>
+          <Link to="/profile" className={'link-btn rounded-md mb-2' + (isActive('profile') ? ' active' : '')} onClick={close}>
             {t('App.UserPopup.Profile')}
           </Link>
-          <Link to="/cards" className={'link-btn rounded mb-2' + (isActive('cards') ? ' active' : '')} onClick={close}>
+          <Link to="/cards" className={'link-btn rounded-md mb-2' + (isActive('cards') ? ' active' : '')} onClick={close}>
             {t('App.UserPopup.MyCards')}
           </Link>
-          <Link to="/keychip" className={'link-btn rounded mb-2' + (isActive('keychip') ? ' active' : '')} onClick={close}>
+          <Link to="/keychip" className={'link-btn rounded-md mb-2' + (isActive('keychip') ? ' active' : '')} onClick={close}>
             {t('App.UserPopup.Keychip')}
           </Link>
           <a
-            className="link-btn link-btn-danger rounded"
+            className="link-btn link-btn-danger rounded-md"
             onClick={() => {
               close();
               doLogout();
@@ -229,7 +230,7 @@ function Footer() {
       ref={footerRef}
       data-scroll-state={family === 'liquefy' ? (compact ? 'compact' : 'expanded') : undefined}
       className={
-        'footer container-xxl' +
+        'footer shell-width' +
         (family === 'liquefy' || family === 'animal-island' ? '' : ' mb-2')
       }
     >
@@ -237,23 +238,23 @@ function Footer() {
         <AnimalFooter className="animal-island-footer-decoration" />
       )}
       <hr className="m-0 pt-2" />
-      <div className="shell-footer-layout d-flex justify-content-between flex-wrap px-2 px-lg-3 py-3 column-gap-3">
-        <div className="shell-footer-controls row fw-bold my-2">
-          <div className="col-auto">
+      <div className="shell-footer-layout flex justify-between flex-wrap px-2 min-[62rem]:px-4 py-4 gap-x-4">
+        <div className="shell-footer-controls flow-row font-bold my-2">
+          <div className="w-auto">
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <a className="dropdown-toggle d-flex align-items-center cursor-pointer">
-                  <Translate />
+                <button type="button" className="menu-caret flex items-center">
+                  <Languages size="1em" />
                   <span className="ms-1">{languages.get(currentLang)}</span>
-                </a>
+                </button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="start" sideOffset={2} className="shell-legacy-dropdown">
                 {languageKeys.map((key) => (
                   <DropdownMenuItem
                     key={key}
                     className={
-                      'shell-dropdown-item small my-1' +
-                      (currentLang === key ? ' active bg-[var(--bs-tertiary-bg)] font-bold' : '')
+                      'shell-dropdown-item fine-print my-1' +
+                      (currentLang === key ? ' active bg-[var(--ui-muted-surface)] font-bold' : '')
                     }
                     onClick={() => setLang(key)}
                   >
@@ -264,27 +265,25 @@ function Footer() {
             </DropdownMenu>
           </div>
 
-          {family !== 'ba' && (
-            <div className="col-auto">
-              <ThemeMenu />
-            </div>
-          )}
+          <div className="w-auto">
+            <ThemeMenu />
+          </div>
         </div>
-        <div className="shell-footer-details row my-2" inert={compact} aria-hidden={compact || undefined}>
-          <div className="col-auto">
+        <div className="shell-footer-details flow-row my-2" inert={compact} aria-hidden={compact || undefined}>
+          <div className="w-auto">
             <a target="_blank" rel="noreferrer" href="https://status.naominet.live/status/aquaserver">
               {t('App.Footer.Status')}
             </a>
-            <a className="ms-4" target="_blank" rel="noreferrer" href="https://github.com/RinNET-OpenSource/aqua_viewer">
+            <a className="ms-6" target="_blank" rel="noreferrer" href="https://github.com/RinNET-OpenSource/aqua_viewer">
               Github
             </a>
           </div>
-          <div className="col-auto" dangerouslySetInnerHTML={{ __html: t('App.Footer.Licence') }} />
-          <div className="col-auto">
+          <div className="w-auto" dangerouslySetInnerHTML={{ __html: t('App.Footer.Licence') }} />
+          <div className="w-auto">
             <Link to="/contributors">{t('App.Footer.Contributors')}</Link>
           </div>
           {family === 'animal-island' && (
-            <div className="col-auto">
+            <div className="w-auto">
               <a
                 href="https://github.com/guokaigdg/animal-island-ui"
                 target="_blank"
@@ -294,7 +293,7 @@ function Footer() {
               </a>
             </div>
           )}
-          <div className="col-auto">{t('App.Footer.Copyright')}</div>
+          <div className="w-auto">{t('App.Footer.Copyright')}</div>
         </div>
       </div>
     </footer>
@@ -349,47 +348,47 @@ export function AppShell() {
   const shell = (
     <div className="app-container">
       <BootEffects />
-      <div className="flex-grow-1">
+      <div className="grow">
         {!accessLayout && (
           <>
             {sidebarEnabled && isLiquefy && (
               <LiquidIconButton
-                className="app-navbar-menu-trigger app-navbar-menu-trigger-detached d-lg-none"
+                className="app-navbar-menu-trigger app-navbar-menu-trigger-detached min-[62rem]:hidden"
                 label={t('App.Sidebar.Navigation')}
                 onClick={() => setSheetOpen(true)}
                 shape="circle"
               >
-                <List size="1.4rem" />
+                <Menu size="1.4rem" />
               </LiquidIconButton>
             )}
             <nav
               className={
-                'app-navbar navbar navbar-expand-lg position-fixed' + (isLiquefy ? '' : ' shadow')
+                'app-navbar fixed' + (isLiquefy ? '' : ' shadow-(--ui-shadow)')
               }
             >
-              <div className="container-xxl">
+              <div className="shell-width">
                 {sidebarEnabled && !isLiquefy && (isAnimalIsland ? (
                   <AnimalButton
-                    className="app-navbar-menu-trigger animal-island-navbar-trigger d-lg-none"
+                    className="app-navbar-menu-trigger animal-island-navbar-trigger min-[62rem]:hidden"
                     type="text"
                     aria-label={t('App.Sidebar.Navigation')}
-                    icon={<List size="1.4rem" />}
+                    icon={<Menu size="1.4rem" />}
                     onClick={() => setSheetOpen(true)}
                   />
                 ) : (
                   <SheetTrigger asChild>
-                    <button
-                      className="navbar-toggler btn btn-icon d-lg-none"
+                    <ActionButton
+                      variant="icon" className="shell-menu-toggle min-[62rem]:hidden"
                       type="button"
                       aria-label={t('App.Sidebar.Navigation')}
                     >
-                      <div className="d-flex align-items-center">
-                        <List size="1.4rem" aria-hidden="true" />
+                      <div className="flex items-center">
+                        <Menu size="1.4rem" aria-hidden="true" />
                       </div>
-                    </button>
+                    </ActionButton>
                   </SheetTrigger>
                 ))}
-                <Link to="/" className="navbar-brand sm-center">
+                <Link to="/" className="shell-brand sm-center">
                   {showBaNavbarLogo ? (
                     <img className="ba-navbar-logo" src={navbarLogo} alt="RinNET" width="334" height="199" />
                   ) : (
@@ -399,33 +398,32 @@ export function AppShell() {
                         alt={isBa ? '' : 'turtle'}
                         width="30"
                         height="24"
-                        className="d-inline-block align-text-top"
+                        className="inline-block align-text-top"
                       />
                       RinNET
                     </>
                   )}
                 </Link>
-                <div className="app-navbar-actions hstack gap-1 ms-auto">
+                <div className="app-navbar-actions inline-row gap-1 ms-auto">
                   {account && !isBa && <LoadingBar inNavbar />}
-                  {isBa && <ThemeMenu />}
                   {account && <UserPopover />}
                 </div>
               </div>
             </nav>
           </>
         )}
-        <div className="position-relative">
+        <div className="relative">
           <LoadingBar />
           <div
-            className={'d-lg-grid' + (accessLayout ? '' : ' container-xxl')}
+            className={'min-[62rem]:grid' + (accessLayout ? '' : ' shell-width')}
             style={{
               gridTemplateAreas: sidebarEnabled ? "'sidebar main'" : "'main'",
               gridTemplateColumns: sidebarEnabled ? 'auto minmax(0, 1fr)' : 'minmax(0, 1fr)',
             }}
           >
             {sidebarEnabled && (
-              <aside className="sidebar d-none d-lg-block overflow-y-auto position-sticky">
-                <div className="d-none d-lg-block">
+              <aside className="sidebar hidden min-[62rem]:block overflow-y-auto sticky">
+                <div className="hidden min-[62rem]:block">
                   <SidebarNav />
                 </div>
               </aside>
@@ -477,7 +475,7 @@ export function AppShell() {
                 </SheetContent>
               ))}
             <main
-              className={'order-1 ms-0' + (accessLayout ? '' : ' ms-lg-3 me-lg-2')}
+              className={'order-1 ms-0' + (accessLayout ? '' : ' min-[62rem]:ms-4 min-[62rem]:me-2')}
               style={{
                 marginTop: accessLayout
                   ? '0'

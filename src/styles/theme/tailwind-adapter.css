@@ -25,6 +25,17 @@
   --color-destructive-control-active: var(--ui-destructive-control-active-background);
   --color-invalid: var(--ui-invalid);
   --color-overlay: var(--ui-overlay);
+  --color-subdued: var(--ui-secondary);
+  --color-subdued-soft: var(--ui-secondary-subtle);
+  --color-subdued-strong: var(--ui-secondary-text);
+  --color-success: var(--ui-success);
+  --color-info: var(--ui-info);
+  --color-warning: var(--ui-warning);
+  --color-dark: var(--ui-dark);
+  --color-light: var(--ui-light);
+  --color-error-soft: var(--ui-destructive-border);
+  --color-error-strong: var(--ui-destructive-text);
+
   --color-border: var(--ui-border);
   --color-input: var(--ui-input-border);
   --color-ring: var(--ui-focus-ring);

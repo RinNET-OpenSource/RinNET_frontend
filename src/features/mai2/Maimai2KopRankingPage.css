@@ -1,4 +1,4 @@
-/* KOP leaderboard. Keep the table scoped so other pages' Bootstrap tables are unaffected. */
+/* KOP leaderboard. Keep the table scoped so other pages' data tables are unaffected. */
 .kop-ranking-page .kop-rank {
   width: 3.5rem;
   white-space: nowrap;

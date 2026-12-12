@@ -175,7 +175,7 @@ async function settlePage(page: Page, route: ProfileRoute) {
     state: 'visible',
     timeout: 10_000,
   });
-  await expect(page.locator('.card .table')).toHaveCount(route.tableCount);
+  await expect(page.locator(':is(.card .table, .panel .data-table, .panel .maimai2-profile-table)')).toHaveCount(route.tableCount);
   await page.evaluate(async () => {
     await document.fonts.ready;
     await Promise.all(Array.from(document.images, (image) => image.decode().catch(() => undefined)));

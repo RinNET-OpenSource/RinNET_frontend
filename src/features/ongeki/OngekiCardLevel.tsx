@@ -13,14 +13,14 @@ export function OngekiCardLevel({
 }) {
   return (
     <div
-      className={'level-container ratio user-select-none' + (className ? ' ' + className : '')}
+      className={'level-container media-frame select-none' + (className ? ' ' + className : '')}
       style={{
         backgroundImage: `url(${assetsHost}assets/ongeki/gameUi/UI_CMN_CharaLevel_base.webp)`,
       }}
     >
-      <div className="hstack w-100 align-items-center" style={{ paddingLeft: '6%' }}>
+      <div className="inline-row w-full items-center" style={{ paddingLeft: '6%' }}>
         <img
-          className="h-75"
+          className="h-3/4"
           src={assetsHost + `assets/ongeki/gameUi/UI_CMN_AttributeIcon_${attribute}_mini.webp`}
           alt=""
         />

@@ -28,7 +28,7 @@
 }
 
 .chuni-v2-rating-page .difficulty-ultima {
-  background: var(--bs-black);
+  background: #000;
   color: #ff2855;
 }
 
@@ -40,4 +40,3 @@
 .chuni-v2-rating-page .rating-score b {
   padding: 0 3px;
 }
-

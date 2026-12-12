@@ -1,8 +1,10 @@
+import { PagerItems } from '@/components/shared/Pagination';
+import { ActionButton } from '@/components/shared/Actions';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { TransitionEvent as ReactTransitionEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router-dom';
-import { BModal } from '@/components/shared/BModal';
+import { AppDialog } from '@/components/shared/AppDialog';
 import { api } from '@/lib/api/client';
 import { notice } from '@/lib/message';
 import { dbGetAll, dbGetByKey } from '@/lib/db/db';
@@ -102,37 +104,6 @@ function holoSheetStyle(index: string): React.CSSProperties {
   } as React.CSSProperties;
 }
 
-function createLegacyPageArray(currentPage: number, totalPages: number, paginationRange = 7) {
-  const pages: Array<{ label: number | string; value: number }> = [];
-  const halfWay = Math.ceil(paginationRange / 2);
-  const isStart = currentPage <= halfWay;
-  const isEnd = totalPages - halfWay < currentPage;
-  const isMiddle = !isStart && !isEnd;
-  const ellipsesNeeded = paginationRange < totalPages;
-
-  for (let i = 1; i <= totalPages && i <= paginationRange; i++) {
-    let pageNumber: number;
-    if (i === paginationRange) pageNumber = totalPages;
-    else if (i === 1) pageNumber = 1;
-    else if (paginationRange < totalPages && totalPages - halfWay < currentPage) {
-      pageNumber = totalPages - paginationRange + i;
-    } else if (paginationRange < totalPages && halfWay < currentPage) {
-      pageNumber = currentPage - halfWay + i;
-    } else {
-      pageNumber = i;
-    }
-
-    const openingEllipsesNeeded = i === 2 && (isMiddle || isEnd);
-    const closingEllipsesNeeded = i === paginationRange - 1 && (isMiddle || isStart);
-    pages.push({
-      label: ellipsesNeeded && (openingEllipsesNeeded || closingEllipsesNeeded) ? '...' : pageNumber,
-      value: pageNumber,
-    });
-  }
-
-  return pages;
-}
-
 function GalleryPagination({
   current,
   pageSize,
@@ -145,34 +116,11 @@ function GalleryPagination({
   onPageChange: (page: number) => void;
 }) {
   const totalPages = Math.max(Math.ceil(totalItems / pageSize), 1);
-  const pages = useMemo(
-    () => createLegacyPageArray(current, totalPages),
-    [current, totalPages],
-  );
 
   return (
-    <div className="ongeki-card-gallery-pagination user-select-none">
-      <ul className="pagination pagination-sm justify-content-center my-2">
-        <li className={'page-item' + (current <= 1 ? ' disabled' : '')}>
-          <a className="page-link" onClick={() => current > 1 && onPageChange(current - 1)}>
-            &nbsp;&lt;&nbsp;
-          </a>
-        </li>
-        {pages.map((page, index) => (
-          <li
-            key={`${page.label}-${page.value}-${index}`}
-            className={'page-item' + (current === page.value ? ' active' : '')}
-          >
-            <a className="page-link" onClick={() => current !== page.value && onPageChange(page.value)}>
-              {page.label}
-            </a>
-          </li>
-        ))}
-        <li className={'page-item' + (current >= totalPages ? ' disabled' : '')}>
-          <a className="page-link" onClick={() => current < totalPages && onPageChange(current + 1)}>
-            &nbsp;&gt;&nbsp;
-          </a>
-        </li>
+    <div className="ongeki-card-gallery-pagination select-none">
+      <ul className="pager pager-compact justify-center my-2">
+        <PagerItems current={current} totalPages={totalPages} onPageChange={onPageChange} mode="jump" />
       </ul>
     </div>
   );
@@ -574,7 +522,7 @@ export function OngekiCardGalleryPage() {
     s === 'Support' ? 'Assist' : s === 'DangerSupport' ? 'DangerAssist' : s;
 
   const detailsTable = (item: PlayerCard) => (
-    <table className="card-details-table table table-borderless table-sm table-striped align-middle text-center small">
+    <table className="card-details-table data-table plain-table dense-table striped-rows align-middle text-center fine-print">
       <tbody>
         <tr>
           <td>ID</td>
@@ -632,11 +580,11 @@ export function OngekiCardGalleryPage() {
     <div className="content">
       <h1 className="page-heading">{t('Ongeki.CardGallery.Title')}</h1>
 
-      <div className="row mb-2 g-1">
-        <div className="col-12 col-sm-auto pt-1 me-3">{t('Ongeki.CardGallery.Display')}</div>
-        <div className="col-12 col-sm">
-          <div className="row justify-content-start align-items-center g-1">
-            <div className="col-auto">
+      <div className="flow-row mb-2 [--gutter:0.25rem]">
+        <div className="w-full min-[36rem]:w-auto pt-1 me-4">{t('Ongeki.CardGallery.Display')}</div>
+        <div className="w-full min-[36rem]:flex-1">
+          <div className="flow-row justify-start items-center [--gutter:0.25rem]">
+            <div className="w-auto">
               <input
                 className="checkbox checkbox-btn"
                 type="checkbox"
@@ -649,7 +597,7 @@ export function OngekiCardGalleryPage() {
                 {t('Ongeki.CardGallery.Holo')}
               </label>
             </div>
-            <div className="col-auto">
+            <div className="w-auto">
               <input
                 className="checkbox checkbox-btn"
                 type="checkbox"
@@ -668,15 +616,15 @@ export function OngekiCardGalleryPage() {
 
       <div
         id="filterCollapse"
-        className={`collapse ongeki-card-gallery-filter-collapse${filterCollapsed ? '' : ' show'}`}
+        className={`ongeki-card-gallery-filter-collapse${filterCollapsed ? '' : ' show'}`}
         aria-hidden={filterCollapsed}
       >
         <div className="ongeki-card-gallery-filter-collapse-inner">
-          <div className="row mb-2 g-1">
-            <div className="col-12 col-sm-auto pt-1 me-3">{t('Ongeki.CardGallery.IsAcquired')}</div>
-            <div className="col-12 col-sm">
-              <div className="row justify-content-start align-items-center g-1">
-                <div className="col-auto">
+          <div className="flow-row mb-2 [--gutter:0.25rem]">
+            <div className="w-full min-[36rem]:w-auto pt-1 me-4">{t('Ongeki.CardGallery.IsAcquired')}</div>
+            <div className="w-full min-[36rem]:flex-1">
+              <div className="flow-row justify-start items-center [--gutter:0.25rem]">
+                <div className="w-auto">
                   <input
                     className="checkbox checkbox-btn"
                     type="checkbox"
@@ -716,12 +664,12 @@ export function OngekiCardGalleryPage() {
               display: toDisplaySkillCategory,
             },
           ].map((group) => (
-            <div className="row mb-2 g-1" key={group.label}>
-              <div className="col-12 col-sm-auto pt-1 me-3">{group.label}</div>
-              <div className="col-12 col-sm">
-                <div className="row justify-content-start align-items-center g-1">
+            <div className="flow-row mb-2 [--gutter:0.25rem]" key={group.label}>
+              <div className="w-full min-[36rem]:w-auto pt-1 me-4">{group.label}</div>
+              <div className="w-full min-[36rem]:flex-1">
+                <div className="flow-row justify-start items-center [--gutter:0.25rem]">
                   {group.items.map((item, i) => (
-                    <div className="col-auto" key={item}>
+                    <div className="w-auto" key={item}>
                       <input
                         className="checkbox checkbox-btn"
                         type="checkbox"
@@ -740,13 +688,13 @@ export function OngekiCardGalleryPage() {
             </div>
           ))}
 
-          <div className="row mb-2 g-1">
-            <div className="col-12 col-sm-auto pt-1 me-3">{t('Ongeki.CardGallery.SortBy')}</div>
-            <div className="col-12 col-sm">
-              <div className="row justify-content-start align-items-center g-1">
-                <div className="col-12 p-0">
+          <div className="flow-row mb-2 [--gutter:0.25rem]">
+            <div className="w-full min-[36rem]:w-auto pt-1 me-4">{t('Ongeki.CardGallery.SortBy')}</div>
+            <div className="w-full min-[36rem]:flex-1">
+              <div className="flow-row justify-start items-center [--gutter:0.25rem]">
+                <div className="w-full p-0">
                   <select
-                    className="form-select form-select-sm"
+                    className="choice-field field-compact"
                     value={sort}
                     onChange={(e) => setSort(e.target.value)}
                   >
@@ -758,11 +706,11 @@ export function OngekiCardGalleryPage() {
             </div>
           </div>
 
-          <div className="row mb-2 g-1">
-            <div className="col-12 p-0">
+          <div className="flow-row mb-2 [--gutter:0.25rem]">
+            <div className="w-full p-0">
               <input
                 type="text"
-                className="form-control form-control-sm"
+                className="field field-compact"
                 placeholder={t('Ongeki.CardGallery.FilterPlaceholder')}
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
@@ -775,11 +723,11 @@ export function OngekiCardGalleryPage() {
       {cardList && (
         <div className="mb-2">
           <span>{t('Ongeki.CardGallery.TotalCardNum', { num: filteredIds.length })}</span>
-          <a className="link-btn ms-3" onClick={() => setFilterCollapsed((v) => !v)}>
+          <a className="link-btn ms-4" onClick={() => setFilterCollapsed((v) => !v)}>
             {filterCollapsed ? t('Ongeki.CardGallery.ShowFilter') : t('Ongeki.CardGallery.HideFilter')}
           </a>
           {!isDefaultFilter && (
-            <a className="link-btn ms-3" onClick={resetFilter}>
+            <a className="link-btn ms-4" onClick={resetFilter}>
               {t('Ongeki.CardGallery.ResetFilter')}
             </a>
           )}
@@ -801,10 +749,10 @@ export function OngekiCardGalleryPage() {
 
       {cardList && (
         <div className="text-center px-1">
-          <div className="row row-cols-2 row-cols-sm-3 row-cols-md-4">
+          <div className="flow-row *:w-1/2 min-[36rem]:*:w-1/3 md:*:w-1/4">
             {cardList.map((item, i) => (
-              <div className="col p-2" key={`${item.cardId}-${i}`}>
-                <div className="w-100">
+              <div className="p-2" key={`${item.cardId}-${i}`}>
+                <div className="w-full">
                   <OngekiCardSurface
                     item={item}
                     showHolo={showHolo}
@@ -850,17 +798,17 @@ export function OngekiCardGalleryPage() {
       )}
       <div className="mb-2" />
 
-      <BModal
+      <AppDialog
         open={!!detailsCard}
         onClose={() => setDetailsCard(null)}
         title={t('Ongeki.CardGallery.Details')}
       >
         {detailsCard && detailsCard.digitalStock >= 1 && (
-          <div className="modal-body">
+          <div className="dialog-body">
             {detailsTable(detailsCard)}
-            <div className="hstack gap-1 float-end">
-              <button
-                className="btn btn-sm btn-outline-secondary"
+            <div className="inline-row gap-1 float-end">
+              <ActionButton
+                size="sm" variant="outline-secondary"
                 disabled={detailsCard.kaikaDate !== '0000-00-00 00:00:00.0'}
                 onClick={() => {
                   kaika(detailsCard.cardId, 'kaika');
@@ -868,9 +816,9 @@ export function OngekiCardGalleryPage() {
                 }}
               >
                 {t('Ongeki.CardGallery.Kaika')}
-              </button>
-              <button
-                className="btn btn-sm btn-outline-secondary"
+              </ActionButton>
+              <ActionButton
+                size="sm" variant="outline-secondary"
                 disabled={detailsCard.choKaikaDate !== '0000-00-00 00:00:00.0'}
                 onClick={() => {
                   kaika(detailsCard.cardId, 'choKaika');
@@ -878,27 +826,27 @@ export function OngekiCardGalleryPage() {
                 }}
               >
                 {t('Ongeki.CardGallery.ChoKaika')}
-              </button>
+              </ActionButton>
             </div>
           </div>
         )}
         {detailsCard && detailsCard.digitalStock < 1 && (
-          <div className="modal-body">
+          <div className="dialog-body">
             {detailsTable(detailsCard)}
-            <div className="hstack gap-1 float-end">
-              <button
-                className="btn btn-sm btn-outline-secondary"
+            <div className="inline-row gap-1 float-end">
+              <ActionButton
+                size="sm" variant="outline-secondary"
                 onClick={() => {
                   insertCard(detailsCard.cardId);
                   setDetailsCard(null);
                 }}
               >
                 I want it
-              </button>
+              </ActionButton>
             </div>
           </div>
         )}
-      </BModal>
+      </AppDialog>
     </div>
   );
 }

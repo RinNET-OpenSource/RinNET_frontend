@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 const REACT_ORIGIN = process.env.REACT_ORIGIN ?? 'https://portal.naominet.live:5173';
 
-test('Tailwind utilities override legacy Bootstrap element defaults', async ({ page }) => {
+test('Tailwind utilities override shared element defaults', async ({ page }) => {
   await page.goto(REACT_ORIGIN, { waitUntil: 'domcontentloaded' });
 
   const styles = await page.evaluate(() => {

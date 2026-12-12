@@ -1,17 +1,16 @@
+import { SongDetailContent, SongScoreCard } from '@/components/shared/SongDetail';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Sheet, SheetClose, SheetContent } from '@/components/ui/sheet';
-import { StopFill } from 'react-bootstrap-icons';
+import { Sheet } from '@/components/ui/sheet';
 import { api } from '@/lib/api/client';
 import { notice } from '@/lib/message';
 import { dbGetByKey } from '@/lib/db/db';
 import { getCurrentUser } from '@/lib/user';
-import { assetsHost, enableImages } from '@/lib/utils';
+import { assetsHost } from '@/lib/utils';
 import { fullWidth, ordinal, padDigits } from '@/lib/format';
 import { toLevelDecimal, toTechHonorSprite } from './pipes';
 import { OngekiCardLevel } from './OngekiCardLevel';
 import type { OngekiCard, OngekiMusic } from './models';
-import '@/styles/song-detail.css';
 import './song-score-ranking.css';
 
 interface Ranking {
@@ -122,16 +121,22 @@ export function OngekiSongScoreRanking({
 
   useEffect(() => {
     if (!music || !open) return;
+    let active = true;
     setSongData(null);
+    setRanking([]);
+    setBossCard(null);
     setLoadingSongData(true);
     setActiveTab(isLunatic(music) ? 10 : 3);
 
-    void dbGetByKey<OngekiCard>('ongekiCard', music.bossCardId).then((x) => x && setBossCard(x));
+    void dbGetByKey<OngekiCard>('ongekiCard', music.bossCardId).then((x) => {
+      if (active && x) setBossCard(x);
+    });
 
     const aimeId = String(getCurrentUser()?.defaultCard?.extId ?? '');
     void api
       .get(`api/game/ongeki/song/${music.id}`, { aimeId })
       .then((res) => {
+        if (!active) return;
         const data: Record<number, ISongData> = {};
         for (const d of res ?? []) {
           data[d.level] = d;
@@ -140,6 +145,7 @@ export function OngekiSongScoreRanking({
         setLoadingSongData(false);
       })
       .catch(() => {
+        if (!active) return;
         notice(t('Common.FailedToLoad'), 'danger');
         setLoadingSongData(false);
       });
@@ -149,7 +155,13 @@ export function OngekiSongScoreRanking({
         musicId: music.id,
         level: isLunatic(music) ? 10 : 3,
       })
-      .then((res) => setRanking(res ?? []));
+      .then((res) => {
+        if (active) setRanking(res ?? []);
+      });
+
+    return () => {
+      active = false;
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [music, open]);
 
@@ -168,89 +180,68 @@ export function OngekiSongScoreRanking({
     const meta = DIFF_META[difficulty];
     const data = songData?.[difficulty];
     return (
-      <div className="card my-2" key={difficulty}>
-        <div
-          className={
-            'card-header py-1 px-2 text-truncate' +
-            (meta.lunatic ? ' border border-danger bg-lunatic text-danger' : '')
-          }
-        >
-          <div className="hstack">
-            <StopFill className={(meta.lunatic ? '' : meta.color) + ' h-100 d-flex align-items-center'} />
-            <div className="p-0 align-middle ps-1 small">
-              {meta.name} {toLevelDecimal(getLevelString(music, difficulty))}
-            </div>
-          </div>
+      <SongScoreCard
+        key={difficulty}
+        marker={meta.lunatic ? '' : meta.color}
+        headerClassName={meta.lunatic ? 'border border-destructive bg-lunatic text-destructive' : undefined}
+        label={`${meta.name} ${toLevelDecimal(getLevelString(music, difficulty))}`}
+        playCount={data?.playCount}
+        playCountLabel={t('Ongeki.MusicList.SongScoreRanking.PlayCount')}
+      >
+        <div className="fine-print font-bold">
+          {data ? data.techScoreMax : 'No Record'}
         </div>
-        <div className="card-body py-1 px-3">
-          <div className="difficulty-detail-body d-flex align-items-center justify-content-between">
-            <div className="float-start small fw-bold">
-              {data ? (
-                <>
-                  <div>{data.techScoreMax}</div>
-                  <div className="small text-secondary">
-                    {t('Ongeki.MusicList.SongScoreRanking.PlayCount')}
-                    {t('Common.Colon')}
-                    {data.playCount}
-                  </div>
-                </>
-              ) : (
-                <div>No Record</div>
-              )}
-            </div>
-            {data && (
-              <div className="honor float-end">
-                <img
-                  className="honor-badge"
-                  src={assetsHost + `assets/ongeki/gameUi/${toTechHonorSprite(data.techScoreRank)}`}
-                  alt=""
-                />
-                {data.isAllBreake ? (
-                  <img
-                    className="honor-badge"
-                    src={assetsHost + 'assets/ongeki/gameUi/UI_SLC_MusicSelect_HornorBadge_AB.webp'}
-                    alt=""
-                  />
-                ) : data.isFullCombo ? (
-                  <img
-                    className="honor-badge"
-                    src={assetsHost + 'assets/ongeki/gameUi/UI_SLC_MusicSelect_HornorBadge_FC.webp'}
-                    alt=""
-                  />
-                ) : (
-                  <img
-                    className="honor-badge"
-                    src={assetsHost + 'assets/ongeki/gameUi/UI_SLC_MusicSelect_HornorBadge_None.webp'}
-                    alt=""
-                  />
-                )}
-                <img
-                  className="honor-badge"
-                  src={
-                    assetsHost +
-                    `assets/ongeki/gameUi/UI_SLC_MusicSelect_HornorBadge_${data.isFullBell ? 'FB' : 'None'}.webp`
-                  }
-                  alt=""
-                />
-              </div>
+        {data && (
+          <div className="honor flex shrink-0 items-center">
+            <img
+              className="honor-badge"
+              src={assetsHost + `assets/ongeki/gameUi/${toTechHonorSprite(data.techScoreRank)}`}
+              alt=""
+            />
+            {data.isAllBreake ? (
+              <img
+                className="honor-badge"
+                src={assetsHost + 'assets/ongeki/gameUi/UI_SLC_MusicSelect_HornorBadge_AB.webp'}
+                alt=""
+              />
+            ) : data.isFullCombo ? (
+              <img
+                className="honor-badge"
+                src={assetsHost + 'assets/ongeki/gameUi/UI_SLC_MusicSelect_HornorBadge_FC.webp'}
+                alt=""
+              />
+            ) : (
+              <img
+                className="honor-badge"
+                src={assetsHost + 'assets/ongeki/gameUi/UI_SLC_MusicSelect_HornorBadge_None.webp'}
+                alt=""
+              />
             )}
+            <img
+              className="honor-badge"
+              src={
+                assetsHost +
+                `assets/ongeki/gameUi/UI_SLC_MusicSelect_HornorBadge_${data.isFullBell ? 'FB' : 'None'}.webp`
+              }
+              alt=""
+            />
           </div>
-        </div>
-      </div>
+        )}
+      </SongScoreCard>
     );
   };
 
   const rankingTable = (playerRanking?: { rank: number; playedCount: number }) => (
     <>
       {playerRanking && (
-        <div className="callout callout-info mt-2 mb-1">
+        <div className="callout callout-info my-2 py-2 px-3 fine-print">
           {t('Ongeki.MusicList.SongScoreRanking.RankingInfo', {
             ranking: ordinal(playerRanking.rank),
             total: playerRanking.playedCount,
           })}
         </div>
       )}
-      <table className="table table-striped table-borderless mb-0">
+      <table className="data-table striped-rows plain-table mb-0">
         <thead>
           <tr>
             <th>No.</th>
@@ -294,52 +285,23 @@ export function OngekiSongScoreRanking({
         }
       }}
     >
-      <SheetContent
-        side="right"
-        showCloseButton={false}
-        className="song-detail-surface ongeki-song-score-ranking ongeki-song-score-ranking-sheet z-[1045] w-[400px] max-w-full sm:max-w-[400px] p-0 text-sm bg-[var(--bs-body-bg)] outline-none"
+      <SongDetailContent
+        className="ongeki-song-score-ranking ongeki-song-score-ranking-sheet"
         overlayClassName="ongeki-song-score-ranking-overlay"
+        title={music.name}
+        artist={music.artistName}
+        genre={music.genre}
+        jacket={`${assetsHost}assets/ongeki/jacket/UI_Jacket_${padDigits(music.id, 4)}.webp`}
       >
-        <div className="offcanvas-header position-absolute end-0 z-3">
-          <SheetClose asChild>
-            <button type="button" className="btn-close" aria-label="Close" />
-          </SheetClose>
-        </div>
-        <SheetClose asChild>
-          <button type="button" className="btn-close song-detail-modern-close" aria-label="Close" />
-        </SheetClose>
-        <div className="offcanvas-body pt-0 px-0">
-          <div
-            className="music-info-container row pb-3 pt-3 gap-3 px-3 m-0"
-            style={
-              {
-                '--jacket-img': `url(${assetsHost}assets/ongeki/jacket/UI_Jacket_${padDigits(music.id, 4)}.webp)`,
-              } as React.CSSProperties
-            }
-          >
-            <div className="col-12 p-0">
-              {enableImages && (
-                <img
-                  className="music-img"
-                  src={assetsHost + `assets/ongeki/jacket/UI_Jacket_${padDigits(music.id, 4)}.webp`}
-                  alt=""
-                />
-              )}
-            </div>
-            <div className="col-12 music-info">
-              <h4 className="music-title">{music.name}</h4>
-              <div className="mb-1">{music.artistName}</div>
-              <div className="text-secondary">{music.genre}</div>
-            </div>
-          </div>
-
-          {bossCard && (
-            <>
-              <hr className="mt-0" />
-              <div className="mx-3">
-                <section className="mb-2">
-                  <h3 className="mb-3">{t('Ongeki.MusicList.SongScoreRanking.Boss')}</h3>
-                  <div className="d-flex align-items-end">
+        {bossCard && (
+          <section className="ongeki-boss-section">
+            <div className="panel my-2 ongeki-boss-panel">
+              <div className="panel-body py-1.5 px-4">
+                <div className="ongeki-boss-row flex items-center justify-between gap-3">
+                  <span className="fine-print font-semibold">
+                    {t('Ongeki.MusicList.SongScoreRanking.Boss')}
+                  </span>
+                  <div className="flex items-end shrink-0">
                     <img
                       className="boss-img"
                       src={
@@ -354,71 +316,55 @@ export function OngekiSongScoreRanking({
                       attribute={bossCard.attribute ?? ''}
                     />
                   </div>
-                </section>
+                </div>
               </div>
-            </>
-          )}
+            </div>
+          </section>
+        )}
 
-          {loadingSongData && (
-            <>
-              <hr />
-              <div className="text-center">
-                <div className="spinner-border" role="status">
-                  <span className="visually-hidden">Loading...</span>
-                </div>
+        {loadingSongData && (
+          <div className="py-4 text-center">
+            <div className="busy-indicator" role="status">
+              <span className="sr-only">Loading...</span>
+            </div>
+          </div>
+        )}
+        {!loadingSongData && !songData && (
+          <section className="my-2">
+            <div className="notice notice-danger" role="alert">
+              {t('Common.FailedToLoad')}
+            </div>
+          </section>
+        )}
+        {songData && (
+          <>
+            <section>
+              {(lunatic ? [10] : [0, 1, 2, 3]).map((d) => difficultyDetail(d))}
+            </section>
+            <nav>
+              <div className="tab-strip" id="nav-tab" role="tablist">
+                {tabs.map((level) => (
+                  <button
+                    key={level}
+                    className={'tab-button' + (activeTab === level ? ' active' : '')}
+                    type="button"
+                    role="tab"
+                    aria-selected={activeTab === level}
+                    onClick={() => handleTabButtonClick(level)}
+                  >
+                    {tabName[level]}
+                  </button>
+                ))}
               </div>
-            </>
-          )}
-          {!loadingSongData && !songData && (
-            <>
-              <hr />
-              <div className="mx-3">
-                <section className="mb-3">
-                  <h3 className="mb-3">{t('Ongeki.MusicList.SongScoreRanking.Details')}</h3>
-                  <div className="alert alert-danger" role="alert">
-                    {t('Common.FailedToLoad')}
-                  </div>
-                </section>
+            </nav>
+            <div className="tab-panels">
+              <div className="tab-panel active" role="tabpanel">
+                {rankingTable(songData[activeTab]?.ranking)}
               </div>
-            </>
-          )}
-          {songData && (
-            <>
-              <hr />
-              <div className="mx-3">
-                <section className="mb-3">
-                  <h3 className="mb-3">{t('Ongeki.MusicList.SongScoreRanking.Details')}</h3>
-                  {(lunatic ? [10] : [0, 1, 2, 3]).map((d) => difficultyDetail(d))}
-                </section>
-              </div>
-              <hr />
-              <div className="mx-3">
-                <h3>{t('Ongeki.MusicList.SongScoreRanking.Ranking')}</h3>
-                <nav>
-                  <div className="nav nav-tabs" id="nav-tab" role="tablist">
-                    {tabs.map((level) => (
-                      <button
-                        key={level}
-                        className={'nav-link' + (activeTab === level ? ' active' : '')}
-                        type="button"
-                        role="tab"
-                        onClick={() => handleTabButtonClick(level)}
-                      >
-                        {tabName[level]}
-                      </button>
-                    ))}
-                  </div>
-                </nav>
-                <div className="tab-content">
-                  <div className="tab-pane fade show active">
-                    {rankingTable(songData[activeTab]?.ranking)}
-                  </div>
-                </div>
-              </div>
-            </>
-          )}
-        </div>
-      </SheetContent>
+            </div>
+          </>
+        )}
+      </SongDetailContent>
     </Sheet>
   );
 }

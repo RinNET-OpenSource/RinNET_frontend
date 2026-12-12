@@ -41,7 +41,7 @@ async function dashboardSnapshot(page: Page) {
       src: image.currentSrc,
       width: image.naturalWidth,
     })),
-    placeholders: content.querySelectorAll('.placeholder').length,
+    placeholders: content.querySelectorAll(':is(.placeholder, .skeleton-block)').length,
     text: (content.textContent ?? '').replace(/\s+/g, ' ').trim(),
   }));
 }
@@ -64,10 +64,10 @@ async function settlePage(page: Page) {
 
   const dashboard = dashboardRoot(page);
   await expect(dashboard.locator('h3')).toHaveCount(3, { timeout: DASHBOARD_READY_TIMEOUT_MS });
-  await expect(dashboard.locator('.list-group-item')).toHaveCount(2, {
+  await expect(dashboard.locator(':is(.list-group-item, .list-entry)')).toHaveCount(2, {
     timeout: DASHBOARD_READY_TIMEOUT_MS,
   });
-  await expect(dashboard.locator('.placeholder')).toHaveCount(0, {
+  await expect(dashboard.locator(':is(.placeholder, .skeleton-block)')).toHaveCount(0, {
     timeout: DASHBOARD_READY_TIMEOUT_MS,
   });
   await dashboard.locator('h3 + code').waitFor({
@@ -78,10 +78,10 @@ async function settlePage(page: Page) {
     state: 'visible',
     timeout: DASHBOARD_READY_TIMEOUT_MS,
   });
-  await expect(page.locator('.progress.fixed-top')).toHaveCount(0, {
+  await expect(page.locator(':is(.progress.fixed-top, .loading-line)')).toHaveCount(0, {
     timeout: DASHBOARD_READY_TIMEOUT_MS,
   });
-  await expect(dashboard.locator('.col-lg-4 .spinner-border')).toHaveCount(0, {
+  await expect(dashboard.locator(':is(.col-lg-4 .spinner-border, .dashboard-data .busy-indicator)')).toHaveCount(0, {
     timeout: DASHBOARD_READY_TIMEOUT_MS,
   });
 
@@ -112,8 +112,8 @@ async function settlePage(page: Page) {
   await page.waitForTimeout(VISUAL_STABILITY_DELAY_MS);
   const after = await dashboardSnapshot(page);
   expect(after, 'Dashboard content must remain stable before capture').toEqual(before);
-  await expect(page.locator('.progress.fixed-top')).toHaveCount(0);
-  await expect(dashboard.locator('.placeholder')).toHaveCount(0);
+  await expect(page.locator(':is(.progress.fixed-top, .loading-line)')).toHaveCount(0);
+  await expect(dashboard.locator(':is(.placeholder, .skeleton-block)')).toHaveCount(0);
 }
 
 async function saveComparison(oldBuffer: Buffer, newBuffer: Buffer, testInfo: TestInfo) {

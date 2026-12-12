@@ -181,13 +181,13 @@ export function OngekiEventsPage() {
 
   return (
     <div className="content ongeki-events-page">
-      <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+      <div className="flex flex-wrap justify-between items-center gap-2 mb-4">
         <h1 className="page-heading mb-0">{t('Ongeki.EventsPage.Title')}</h1>
         {selected?.type === 2 && (
-          <label className="d-flex align-items-center gap-2 small">
+          <label className="flex items-center gap-2 fine-print">
             <span>{t('Ongeki.EventsPage.Area')}</span>
             <input
-              className="form-control form-control-sm"
+              className="field field-compact"
               style={{ width: '7rem' }}
               type="number"
               min="0"
@@ -198,30 +198,30 @@ export function OngekiEventsPage() {
         )}
       </div>
 
-      {loadingEvents && <p className="text-secondary">{t('Ongeki.EventsPage.Loading')}</p>}
+      {loadingEvents && <p className="text-subdued">{t('Ongeki.EventsPage.Loading')}</p>}
       {!loadingEvents && events.length === 0 && (
-        <div className="alert alert-info" role="status">
+        <div className="notice notice-info" role="status">
           {t('Ongeki.EventsPage.Empty')}
         </div>
       )}
-      {error && <div className="alert alert-danger" role="alert">{error}</div>}
+      {error && <div className="notice notice-danger" role="alert">{error}</div>}
 
       {events.length > 0 && (
-        <div className="row g-3">
-          <div className="col-12 col-lg-4">
-            <div className="list-group">
+        <div className="flow-row [--gutter:1rem]">
+          <div className="w-full min-[62rem]:w-1/3">
+            <div className="item-list">
               {events.map((event) => (
                 <button
                   type="button"
                   key={event.id}
-                  className={'list-group-item list-group-item-action text-start' + (event.id === selectedId ? ' active' : '')}
+                  className={'list-entry interactive-entry text-start' + (event.id === selectedId ? ' active' : '')}
                   onClick={() => setSelectedId(event.id)}
                 >
-                  <div className="event-heading d-flex justify-content-between gap-2">
+                  <div className="event-heading flex justify-between gap-2">
                     <strong>{event.name || event.chapterName}</strong>
-                    <span className="badge text-bg-secondary">{eventType(event)}</span>
+                    <span className="tag tone-secondary">{eventType(event)}</span>
                   </div>
-                  <div className="small mt-1">
+                  <div className="fine-print mt-1">
                     {t('Ongeki.EventsPage.Period')} {event.id}
                     {event.chapterName && ` · ${event.chapterName}`}
                     {' · '}
@@ -232,15 +232,15 @@ export function OngekiEventsPage() {
             </div>
           </div>
 
-          <div className="col-12 col-lg-8">
+          <div className="w-full min-[62rem]:w-2/3">
             {selected && (
               <>
-                <div className="card mb-3">
-                  <div className="card-body">
-                    <div className="event-heading d-flex flex-wrap justify-content-between gap-2">
+                <div className="panel mb-4">
+                  <div className="panel-body">
+                    <div className="event-heading flex flex-wrap justify-between gap-2">
                       <div>
-                        <h2 className="h5 mb-1">{selected.name || selected.chapterName}</h2>
-                        <div className="text-secondary small">
+                        <h2 className="text-xl mb-1">{selected.name || selected.chapterName}</h2>
+                        <div className="text-subdued fine-print">
                           {eventType(selected)}
                           {' · '}
                           {t('Ongeki.EventsPage.Period')} {selected.id}
@@ -248,22 +248,22 @@ export function OngekiEventsPage() {
                           {selected.type === 2 && ` · KoP ${selected.kopId}`}
                         </div>
                       </div>
-                      <span className={'badge ' + (selected.active ? 'text-bg-success' : 'text-bg-secondary')}>
+                      <span className={'tag ' + (selected.active ? 'tone-success' : 'tone-secondary')}>
                         {selected.active ? t('Ongeki.EventsPage.Active') : t('Ongeki.EventsPage.Inactive')}
                       </span>
                     </div>
-                    <div className="row mt-2 small">
-                      <div className="col-sm-6">
-                        <span className="text-secondary">{formatDateTime(selected.startDate)}</span>
+                    <div className="flow-row mt-2 fine-print">
+                      <div className="min-[36rem]:w-1/2">
+                        <span className="text-subdued">{formatDateTime(selected.startDate)}</span>
                       </div>
-                      <div className="col-sm-6 text-sm-end">
-                        <span className="text-secondary">{formatDateTime(selected.endDate)}</span>
+                      <div className="min-[36rem]:w-1/2 min-[36rem]:text-end">
+                        <span className="text-subdued">{formatDateTime(selected.endDate)}</span>
                       </div>
                     </div>
                   </div>
                 </div>
 
-                <div className="d-flex flex-wrap gap-2 mb-3">
+                <div className="flex flex-wrap gap-2 mb-4">
                   {TABS.map((item) => (
                     <button
                       key={item.key}
@@ -278,35 +278,35 @@ export function OngekiEventsPage() {
 
                 {tab === 'songs' && (
                   <>
-                    {loadingResults && <p className="text-secondary small">{t('Ongeki.EventsPage.Loading')}</p>}
+                    {loadingResults && <p className="text-subdued fine-print">{t('Ongeki.EventsPage.Loading')}</p>}
                     {!loadingResults && music.length === 0 && (
-                      <p className="text-secondary small">{t('Ongeki.EventsPage.NoSongs')}</p>
+                      <p className="text-subdued fine-print">{t('Ongeki.EventsPage.NoSongs')}</p>
                     )}
                     {music.map((song) => {
                       const badge = DIFFICULTY_BADGES[song.level];
                       return (
-                        <div className="card mb-2" key={`${song.musicId}-${song.level}`}>
-                          <div className="song-info card-body hstack gap-2 p-0">
-                            <div className="jacket-container ratio ratio-1x1">
+                        <div className="panel mb-2" key={`${song.musicId}-${song.level}`}>
+                          <div className="song-info panel-body inline-row gap-2 p-0">
+                            <div className="jacket-container media-frame aspect-square">
                               {enableImages && (
                                 <img
-                                  className="position-absolute rounded-start"
+                                  className="absolute rounded-s-md"
                                   src={assetsHost + `assets/ongeki/jacket/UI_Jacket_${padDigits(song.musicId, 4)}.webp`}
                                   alt=""
                                 />
                               )}
                             </div>
                             <div className="overflow-hidden">
-                              <div className="song-info-title text-truncate fw-bold">
+                              <div className="song-info-title truncate font-bold">
                                 <span>
                                   {song.musicId}.「{song.name || t('Ongeki.EventsPage.UnknownSong')}」
                                 </span>
                               </div>
-                              <div className="song-info-artist text-truncate mb-1">
+                              <div className="song-info-artist truncate mb-1">
                                 <span>{song.artistName || '—'}</span>
                               </div>
-                              <div className="row m-0 align-items-center gap-2">
-                                <span className={'col-auto difficulty ' + (badge?.className ?? '') + ' badge rounded-pill'}>
+                              <div className="flow-row m-0 items-center gap-2">
+                                <span className={'w-auto difficulty ' + (badge?.className ?? '') + ' tag rounded-full'}>
                                   {badge?.label ?? song.level} {song.chartLevel || '—'}
                                 </span>
                               </div>
@@ -320,29 +320,29 @@ export function OngekiEventsPage() {
 
                 {tab === 'record' && (
                   <>
-                    <div className="card mb-3">
-                      <div className="card-body">
-                        <h2 className="h6">{t('Ongeki.EventsPage.MyRecord')}</h2>
-                        {loadingResults && <p className="text-secondary small mb-0">{t('Ongeki.EventsPage.Loading')}</p>}
+                    <div className="panel mb-4">
+                      <div className="panel-body">
+                        <h2 className="text-base">{t('Ongeki.EventsPage.MyRecord')}</h2>
+                        {loadingResults && <p className="text-subdued fine-print mb-0">{t('Ongeki.EventsPage.Loading')}</p>}
                         {detail && detail.rank == null && (
-                          <p className="text-secondary small mb-2">{t('Ongeki.EventsPage.NotPlayed')}</p>
+                          <p className="text-subdued fine-print mb-2">{t('Ongeki.EventsPage.NotPlayed')}</p>
                         )}
                         {detail && (
-                          <div className="row g-2 small">
-                            <div className="col-6 col-md-3">
-                              <span className="text-secondary">{t('Ongeki.EventsPage.Rank')}</span>
-                              <div className="fs-5">{detail.rank ?? '—'}</div>
+                          <div className="flow-row [--gutter:0.5rem] fine-print">
+                            <div className="w-1/2 md:w-1/4">
+                              <span className="text-subdued">{t('Ongeki.EventsPage.Rank')}</span>
+                              <div className="text-xl">{detail.rank ?? '—'}</div>
                             </div>
-                            <div className="col-6 col-md-3">
-                              <span className="text-secondary">{t('Ongeki.EventsPage.TechScore')}</span>
-                              <div className="fs-5">{detail.totalTechScore}</div>
+                            <div className="w-1/2 md:w-1/4">
+                              <span className="text-subdued">{t('Ongeki.EventsPage.TechScore')}</span>
+                              <div className="text-xl">{detail.totalTechScore}</div>
                             </div>
-                            <div className="col-6 col-md-3">
-                              <span className="text-secondary">{t('Ongeki.EventsPage.PlatinumScore')}</span>
-                              <div className="fs-5">{detail.totalPlatinumScore}</div>
+                            <div className="w-1/2 md:w-1/4">
+                              <span className="text-subdued">{t('Ongeki.EventsPage.PlatinumScore')}</span>
+                              <div className="text-xl">{detail.totalPlatinumScore}</div>
                             </div>
-                            <div className="col-6 col-md-3">
-                              <span className="text-secondary">{t('Ongeki.EventsPage.Recorded')}</span>
+                            <div className="w-1/2 md:w-1/4">
+                              <span className="text-subdued">{t('Ongeki.EventsPage.Recorded')}</span>
                               <div>{formatDateTime(detail.techRecordDate)}</div>
                             </div>
                           </div>
@@ -350,11 +350,11 @@ export function OngekiEventsPage() {
                       </div>
                     </div>
 
-                    <h2 className="h6">{t('Ongeki.EventsPage.SongScores')}</h2>
-                    {loadingRecord && <p className="text-secondary small">{t('Ongeki.EventsPage.Loading')}</p>}
+                    <h2 className="text-base">{t('Ongeki.EventsPage.SongScores')}</h2>
+                    {loadingRecord && <p className="text-subdued fine-print">{t('Ongeki.EventsPage.Loading')}</p>}
                     {!loadingRecord && scores.length > 0 && (
-                      <div className="table-responsive mb-3">
-                        <table className="table table-sm table-hover align-middle mb-0">
+                      <div className="table-scroll mb-4">
+                        <table className="data-table dense-table highlight-rows align-middle mb-0">
                           <thead>
                             <tr>
                               <th scope="col">{t('Ongeki.EventsPage.SongTitle')}</th>
@@ -372,11 +372,11 @@ export function OngekiEventsPage() {
                               return (
                                 <tr key={`${score.musicId}-${score.level}`}>
                                   <td>
-                                    <span className="text-secondary me-2">{score.musicId}</span>
+                                    <span className="text-subdued me-2">{score.musicId}</span>
                                     {score.name || t('Ongeki.EventsPage.UnknownSong')}
                                   </td>
                                   <td>
-                                    <span className={'badge rounded-pill ' + (badge?.className ?? 'text-bg-secondary')}>
+                                    <span className={'tag rounded-full ' + (badge?.className ?? 'tone-secondary')}>
                                       {badge?.label ?? score.level} {score.chartLevel || '—'}
                                     </span>
                                   </td>
@@ -386,8 +386,8 @@ export function OngekiEventsPage() {
                                   <td style={{ whiteSpace: 'nowrap' }}>
                                     {!score.played && '—'}
                                     {marks}
-                                    {score.isFullCombo && <span className="badge text-bg-info me-1">FULL COMBO</span>}
-                                    {score.isAllBreak && <span className="badge text-bg-warning">ALL BREAK</span>}
+                                    {score.isFullCombo && <span className="tag tone-info me-1">FULL COMBO</span>}
+                                    {score.isAllBreak && <span className="tag tone-warning">ALL BREAK</span>}
                                   </td>
                                 </tr>
                               );
@@ -397,8 +397,8 @@ export function OngekiEventsPage() {
                       </div>
                     )}
 
-                    <div className="d-flex flex-wrap justify-content-between align-items-center gap-2">
-                      <h2 className="h6 mb-0">{t('Ongeki.EventsPage.PlayRecords')}</h2>
+                    <div className="flex flex-wrap justify-between items-center gap-2">
+                      <h2 className="text-base mb-0">{t('Ongeki.EventsPage.PlayRecords')}</h2>
                       {playlogTotal > 0 && (
                         <OngekiPagination
                           current={playlogPage}
@@ -410,9 +410,9 @@ export function OngekiEventsPage() {
                       )}
                     </div>
                     {!loadingRecord && playlogs.length === 0 && (
-                      <p className="text-secondary small mb-0">{t('Ongeki.EventsPage.NoPlayRecords')}</p>
+                      <p className="text-subdued fine-print mb-0">{t('Ongeki.EventsPage.NoPlayRecords')}</p>
                     )}
-                    <div className="list-group gap-3 my-3">
+                    <div className="item-list gap-4 my-4">
                       {playlogs.map((playLog, index) => (
                         <div key={index}>
                           <OngekiRecentItem playLog={playLog} />
@@ -425,11 +425,11 @@ export function OngekiEventsPage() {
                 {tab === 'ranking' && (
                   <>
                     {!loadingResults && ranking.length === 0 && (
-                      <div className="alert alert-secondary" role="status">{t('Ongeki.EventsPage.NoRanking')}</div>
+                      <div className="notice notice-secondary" role="status">{t('Ongeki.EventsPage.NoRanking')}</div>
                     )}
                     {ranking.length > 0 && (
-                      <div className="table-responsive">
-                        <table className="table table-hover align-middle">
+                      <div className="table-scroll">
+                        <table className="data-table highlight-rows align-middle">
                           <thead>
                             <tr>
                               <th scope="col">{t('Ongeki.EventsPage.Rank')}</th>

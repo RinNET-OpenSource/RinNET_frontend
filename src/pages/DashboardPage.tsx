@@ -1,15 +1,11 @@
+import { ActionButton } from '@/components/shared/Actions';
+import { Check, CircleHelp, TriangleAlert, X } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { marked } from 'marked';
 import DOMPurify from 'dompurify';
-import {
-  ExclamationTriangleFill,
-  CheckLg,
-  XLg,
-  QuestionLg,
-} from 'react-bootstrap-icons';
-import { BModal } from '@/components/shared/BModal';
+import { AppDialog } from '@/components/shared/AppDialog';
 import { api } from '@/lib/api/client';
 import { notice } from '@/lib/message';
 import { StatusCode } from '@/lib/models';
@@ -190,14 +186,14 @@ export function DashboardPage() {
   }, [states]);
 
   const announcementItem = (a: Announcement) => (
-    <li className="list-group-item card-btn" key={a.id} onClick={() => setDetail(a)}>
-      <div className="d-flex align-items-center gap-1 mb-1">
-        <div className="fw-light small text-secondary">{a.updatedAt.toLocaleDateString()}</div>
-        <span className={typeBadgeClass[a.type] + ' badge rounded-pill'}>
+    <li className="list-entry interactive-panel" key={a.id} onClick={() => setDetail(a)}>
+      <div className="flex items-center gap-1 mb-1">
+        <div className="font-light fine-print text-subdued">{a.updatedAt.toLocaleDateString()}</div>
+        <span className={typeBadgeClass[a.type] + ' tag rounded-full'}>
           {t('AnnouncementsPage.' + typeLabel(a.type))}
         </span>
         {a.priority > 0 && (
-          <span className="bg-danger-subtle text-danger badge rounded-pill border-danger-subtle border-1 border-solid">
+          <span className="bg-destructive-subtle text-destructive tag rounded-full border-error-soft border">
             {t('AnnouncementsPage.Pinned')}
           </span>
         )}
@@ -207,18 +203,18 @@ export function DashboardPage() {
   );
 
   const announcementPlaceholder = (
-    <li className="list-group-item placeholder-glow">
-      <div className="d-flex align-items-center gap-1 mb-1">
-        <div className="placeholder fw-light small text-secondary" style={{ width: '8em' }} />
+    <li className="list-entry skeleton-pulse">
+      <div className="flex items-center gap-1 mb-1">
+        <div className="skeleton-block font-light fine-print text-subdued" style={{ width: '8em' }} />
       </div>
-      <h4 className="placeholder mb-1" style={{ width: '12em' }} />
+      <h4 className="skeleton-block mb-1" style={{ width: '12em' }} />
     </li>
   );
 
   const announcementError = (
-    <li className="list-group-item">
-      <div className="d-flex align-items-center gap-1 mb-1">
-        <div className="fw-light small text-secondary" style={{ width: '8em' }} />
+    <li className="list-entry">
+      <div className="flex items-center gap-1 mb-1">
+        <div className="font-light fine-print text-subdued" style={{ width: '8em' }} />
       </div>
       <h4 className="my-2">{t('App.Messages.LoadingFailed')}</h4>
     </li>
@@ -227,17 +223,17 @@ export function DashboardPage() {
   return (
     <div className="content">
       <h1 className="page-heading">{t('DashboardPage.Title')}</h1>
-      <div className="row">
-        <div className="col-12 col-lg-8">
-          <div className="mb-4">
-            <div className="mb-3 d-flex justify-content-between align-items-end">
+      <div className="flow-row">
+        <div className="w-full min-[62rem]:w-2/3">
+          <div className="mb-6">
+            <div className="mb-4 flex justify-between items-end">
               <h3 className="m-0">{t('DashboardPage.LatestAnnouncement')}</h3>
               <Link className="more-announcements" to="/announcements">
                 {t('DashboardPage.More')}
               </Link>
             </div>
-            <div className="card user-select-none mb-2">
-              <ul className="list-group list-group-flush">
+            <div className="panel select-none mb-2">
+              <ul className="item-list inset-list">
                 {loadingAnnouncement && announcementPlaceholder}
                 {!loadingAnnouncement && !announcement && announcementError}
                 {!loadingAnnouncement && announcement && announcementItem(announcement)}
@@ -247,8 +243,8 @@ export function DashboardPage() {
               </ul>
             </div>
             {!loadingKeychip && !loadingTrustedKeychip && !hasKeychip && !hasTrustedKeychip && (
-              <div className="hstack alert alert-danger" role="alert">
-                <ExclamationTriangleFill className="me-2" size="1em" />
+              <div className="inline-row notice notice-danger" role="alert">
+                <TriangleAlert className="me-2" size="1em" />
                 <div>
                   {t('DashboardPage.NoKeychipMessage')}
                   <Link to="/keychip">{t('DashboardPage.GoToKeychipPage')}</Link>
@@ -256,8 +252,8 @@ export function DashboardPage() {
               </div>
             )}
             {hasTrustedKeychip && (
-              <div className="hstack alert alert-warning" role="alert">
-                <ExclamationTriangleFill className="me-2" />
+              <div className="inline-row notice notice-warning" role="alert">
+                <TriangleAlert size="1em" className="me-2" />
                 <div>
                   {t('DashboardPage.HasTrustedKeychipMessage')}
                   <Link to="/keychip">{t('DashboardPage.GoToKeychipPage')}</Link>
@@ -266,12 +262,12 @@ export function DashboardPage() {
             )}
           </div>
 
-          <div className="mb-4">
-            <div className="mb-3 d-flex justify-content-between align-items-end">
-              <div className="d-flex align-items-center">
+          <div className="mb-6">
+            <div className="mb-4 flex justify-between items-end">
+              <div className="flex items-center">
                 <h3 className="m-0">{t('DashboardPage.Profiles')}</h3>
                 {!loadingProfiles && !profilesError && (
-                  <code className="small">({currentCard ?? t('DashboardPage.NoBind')})</code>
+                  <code className="fine-print">({currentCard ?? t('DashboardPage.NoBind')})</code>
                 )}
               </div>
               {!loadingProfiles && !profilesError && (
@@ -282,8 +278,8 @@ export function DashboardPage() {
             </div>
 
             {noCard && (
-              <div className="hstack alert alert-warning" role="alert">
-                <ExclamationTriangleFill className="me-2" />
+              <div className="inline-row notice notice-warning" role="alert">
+                <TriangleAlert size="1em" className="me-2" />
                 <div>
                   {t('DashboardPage.NoCardMessage')}
                   <Link to="/cards">{t('DashboardPage.GoToCardPage')}</Link>
@@ -291,26 +287,26 @@ export function DashboardPage() {
               </div>
             )}
             {!loadingProfiles && !profilesError && !noCard && !ongekiProfile && !chusanProfile && !mai2Profile && (
-              <div className="alert alert-warning" role="alert">
+              <div className="notice notice-warning" role="alert">
                 {t('DashboardPage.NoProfileMessage')}
               </div>
             )}
             {!loadingProfiles && profilesError && (
-              <div className="alert alert-danger" role="alert">
+              <div className="notice notice-danger" role="alert">
                 {t('App.Messages.LoadingFailed')}
               </div>
             )}
 
             {ongekiProfile && (
-              <div className="card mb-2">
-                <div className="card-header fw-bold d-flex align-items-center gap-2">
+              <div className="panel mb-2">
+                <div className="panel-header font-bold flex items-center gap-2">
                   <svg width="1em" height="1em" fill="currentColor" viewBox="0 0 1024 1024">
                     <use href="assets/ongeki.svg#icon" />
                   </svg>
                   {fullWidth(ongekiProfile.userName ?? '')}
                 </div>
-                <div className="card-body p-2">
-                  <div className="hstack gap-2">
+                <div className="panel-body p-2">
+                  <div className="inline-row gap-2">
                     {enableImages && (
                       <img
                         className="profile-icon"
@@ -343,8 +339,8 @@ export function DashboardPage() {
                     </table>
                   </div>
                 </div>
-                <div className="card-footer">
-                  <div className="float-end fw-bold small">
+                <div className="panel-footer">
+                  <div className="float-end font-bold fine-print">
                     {t('DashboardPage.LastPlay')}
                     {t('Common.Colon')}
                     {new Date(ongekiProfile.lastPlayDate ?? '').toLocaleString()}
@@ -354,15 +350,15 @@ export function DashboardPage() {
             )}
 
             {chusanProfile && (
-              <div className="card mb-2">
-                <div className="card-header fw-bold d-flex align-items-center gap-2">
+              <div className="panel mb-2">
+                <div className="panel-header font-bold flex items-center gap-2">
                   <svg width="1em" height="1em" fill="currentColor" viewBox="0 0 1024 1024">
                     <use href="assets/chunithm.svg#icon" />
                   </svg>
                   {fullWidth(chusanProfile.userName ?? '')}
                 </div>
-                <div className="card-body p-2">
-                  <div className="hstack gap-2">
+                <div className="panel-body p-2">
+                  <div className="inline-row gap-2">
                     {enableImages && (
                       <img
                         className="profile-icon"
@@ -391,8 +387,8 @@ export function DashboardPage() {
                     </table>
                   </div>
                 </div>
-                <div className="card-footer">
-                  <div className="float-end fw-bold small">
+                <div className="panel-footer">
+                  <div className="float-end font-bold fine-print">
                     {t('DashboardPage.LastPlay')}
                     {t('Common.Colon')}
                     {new Date(chusanProfile.lastPlayDate ?? '').toLocaleString()}
@@ -402,15 +398,15 @@ export function DashboardPage() {
             )}
 
             {mai2Profile && (
-              <div className="card mb-2">
-                <div className="card-header fw-bold d-flex align-items-center gap-2">
+              <div className="panel mb-2">
+                <div className="panel-header font-bold flex items-center gap-2">
                   <svg width="1em" height="1em" fill="currentColor" viewBox="0 0 1024 1024">
                     <use href="assets/mai2.svg#icon" />
                   </svg>
                   {fullWidth(mai2Profile.userName ?? '')}
                 </div>
-                <div className="card-body p-2">
-                  <div className="hstack gap-2">
+                <div className="panel-body p-2">
+                  <div className="inline-row gap-2">
                     {enableImages && (
                       <img
                         className="profile-icon"
@@ -436,8 +432,8 @@ export function DashboardPage() {
                     </table>
                   </div>
                 </div>
-                <div className="card-footer">
-                  <div className="float-end fw-bold small">
+                <div className="panel-footer">
+                  <div className="float-end font-bold fine-print">
                     {t('DashboardPage.LastPlay')}
                     {t('Common.Colon')}
                     {new Date(mai2Profile.lastPlayDate ?? '').toLocaleString()}
@@ -448,33 +444,33 @@ export function DashboardPage() {
           </div>
         </div>
 
-        <div className="col-12 col-lg-4">
-          <h3 className="mb-3">{t('DashboardPage.GameData')}</h3>
-          <div className="card mb-3">
-            <div className="card-body">
+        <div className="dashboard-data w-full min-[62rem]:w-1/3">
+          <h3 className="mb-4">{t('DashboardPage.GameData')}</h3>
+          <div className="panel mb-4">
+            <div className="panel-body">
               {(checking === 'checking' || (preloadStats.loadingDatabase && preloadStats.downloading === 0)) && (
                 <div className="mb-2">
                   <span className="pe-2">{t('DashboardPage.CheckingUpdate')}</span>
-                  <span className="spinner-border spinner-border-sm" role="status">
-                    <span className="visually-hidden">Loading...</span>
+                  <span className="busy-indicator busy-small" role="status">
+                    <span className="sr-only">Loading...</span>
                   </span>
                 </div>
               )}
               {checking !== 'checking' && preloadStats.loadingDatabase && preloadStats.downloading > 0 && (
-                <div className="d-flex align-items-center mb-2">
+                <div className="flex items-center mb-2">
                   <span className="pe-2">
                     {t('DashboardPage.Downloading')}
                     {t('Common.Colon')}
                     {preloadStats.completed}/{preloadStats.total}
                   </span>
-                  <span className="spinner-border spinner-border-sm" role="status">
-                    <span className="visually-hidden">Loading...</span>
+                  <span className="busy-indicator busy-small" role="status">
+                    <span className="sr-only">Loading...</span>
                   </span>
                 </div>
               )}
               {checking === 'completed' && !preloadStats.loadingDatabase && preloadStats.error === 0 && (
-                <div className="d-flex align-items-center mb-2">
-                  <CheckLg className="d-flex align-items-center me-2 text-success" />
+                <div className="flex items-center mb-2">
+                  <Check size="1em" className="flex items-center me-2 text-success" />
                   <span className="pe-2">
                     {t('DashboardPage.Version')}
                     {t('Common.Colon')}
@@ -483,8 +479,8 @@ export function DashboardPage() {
                 </div>
               )}
               {checking === 'error' && !preloadStats.loadingDatabase && preloadStats.error === 0 && (
-                <div className="d-flex align-items-center mb-2">
-                  <QuestionLg className="d-flex align-items-center me-2 text-warning" />
+                <div className="flex items-center mb-2">
+                  <CircleHelp size="1em" className="flex items-center me-2 text-warning" />
                   <span className="pe-2">
                     {t('DashboardPage.Version')}
                     {t('Common.Colon')}
@@ -493,8 +489,8 @@ export function DashboardPage() {
                 </div>
               )}
               {checking !== 'checking' && !preloadStats.loadingDatabase && preloadStats.error > 0 && (
-                <div className="d-flex align-items-center mb-2">
-                  <XLg className="d-flex align-items-center me-2 text-danger" />
+                <div className="flex items-center mb-2">
+                  <X size="1em" className="flex items-center me-2 text-destructive" />
                   <span className="pe-2">
                     {t('DashboardPage.DownloadFailed')}
                     {t('Common.Colon')}
@@ -502,20 +498,19 @@ export function DashboardPage() {
                   </span>
                 </div>
               )}
-              <button
-                className={
-                  'btn btn-danger btn-sm mt-1' + (checking === 'checking' || preloadStats.loadingDatabase ? ' disabled' : '')
-                }
+              <ActionButton
+                variant="danger" size="sm" className="mt-1"
+                disabled={checking === 'checking' || preloadStats.loadingDatabase}
                 onClick={() => void reload()}
               >
                 {t('DashboardPage.Reload')}
-              </button>
+              </ActionButton>
             </div>
           </div>
         </div>
       </div>
 
-      <BModal
+      <AppDialog
         className="announcement-detail-dialog"
         open={!!detail}
         onClose={() => setDetail(null)}
@@ -529,7 +524,7 @@ export function DashboardPage() {
             }}
           />
         )}
-      </BModal>
+      </AppDialog>
     </div>
   );
 }

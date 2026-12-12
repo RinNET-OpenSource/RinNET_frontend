@@ -1,18 +1,17 @@
-@layer properties, liquefy-ui, theme, base, legacy-bootstrap, components, utilities;
+@layer properties, liquefy-ui, theme, base, layout, components, utilities;
 
 @import "@liquefy-ui/react/tailwind.css";
 @import "animal-island-ui/style";
 @import "animal-island-ui/es/components/Cursor/cursor.css";
 @import "tailwindcss";
 @import "tw-animate-css";
-/* RinNET owns semantics; themes implement them and Bootstrap consumes them. */
-@import "bootstrap/dist/css/bootstrap.css" layer(legacy-bootstrap);
 @import "./theme/contract.css";
 @import "./theme/tailwind-adapter.css";
 @import "./theme/legacy.css";
+@import "./controls.css";
+@import "./surfaces.css";
 @import "./theme/liquefy.css";
 @import "./theme/animal-island.css";
-@import "./theme/bootstrap-adapter.css";
 @import "./theme/ba.css";
 @layer base {
   * {
@@ -21,7 +20,7 @@
   }
 
   /* Tailwind preflight 将 img 设为 display:block，破坏旧模板的行内图片布局
-     （如卡牌攻击力数字），恢复 Bootstrap 时代的行内行为 */
+     （如卡牌攻击力数字），保持行内布局 */
   img {
     display: inline-block;
   }
@@ -51,77 +50,35 @@
 }
 
 @layer components {
-  /* Bootstrap Reboot 位于 Tailwind base 之后；shadcn 标题/描述显式恢复无外边距。 */
   .ui-title,
   .ui-description {
     margin: 0;
   }
 
-  /* 与旧 Angular/CDK 弹窗适配层保持同一套 Bootstrap 几何契约。 */
-  .compat-modal,
-  .compat-offcanvas {
-    padding: 0 !important;
-    gap: 0 !important;
-  }
+  .app-dialog { padding: 0; gap: 0; }
 
-  .compat-modal {
-    --bs-modal-width: 500px;
-    --bs-modal-padding: 1rem;
-    --bs-modal-margin: 0.5rem;
-    --bs-modal-color: var(--ui-foreground);
-    --bs-modal-bg: var(--bs-body-bg);
-    --bs-modal-border-color: var(--ui-border);
-    --bs-modal-border-width: var(--bs-border-width);
-    --bs-modal-border-radius: var(--bs-border-radius-lg);
-    --bs-modal-box-shadow: var(--bs-box-shadow-sm);
-    --bs-modal-inner-border-radius: calc(var(--bs-border-radius-lg) - var(--bs-border-width));
-    --bs-modal-header-padding-x: 1rem;
-    --bs-modal-header-padding-y: 1rem;
-    --bs-modal-header-padding: 1rem 1rem;
-    --bs-modal-header-border-color: var(--ui-border);
-    --bs-modal-header-border-width: var(--bs-border-width);
-    --bs-modal-title-line-height: 1.5;
-    --bs-modal-footer-gap: 0.5rem;
-    --bs-modal-footer-bg: transparent;
-    --bs-modal-footer-border-color: var(--ui-border);
-    --bs-modal-footer-border-width: var(--bs-border-width);
-  }
-
-  .compat-modal.compat-sm {
-    width: 300px !important;
-    max-width: 300px !important;
-  }
-
-  .compat-modal.compat-lg {
+  .app-dialog.wide-dialog {
     width: 800px !important;
     max-width: min(92vw, 800px) !important;
   }
 
-  .compat-modal.compat-xl {
-    width: 1140px !important;
-    max-width: min(94vw, 1140px) !important;
-  }
-
-  .compat-modal.compat-scrollable,
-  .compat-scrollable {
+  .scroll-dialog {
     max-height: calc(100dvh - 3.5rem) !important;
     overflow: hidden !important;
     display: flex !important;
     flex-direction: column !important;
   }
 
-  .compat-scrollable .modal-header {
+  .scroll-dialog .dialog-heading {
     position: sticky;
     top: 0;
     z-index: 2;
-    background: var(--bs-modal-bg, var(--bs-body-bg));
+    background: var(--ui-popover);
   }
 }
 
-/* ==================================================================
- * 旧版 styles.scss 全局工具类原样移植
- * ================================================================== */
-@layer legacy-bootstrap {
+/* Shared page layout and typography. */
+@layer layout {
 .spacer-util {
   flex: 1 1 auto;
 }
@@ -199,13 +156,13 @@ table {
   background: #e0e0e0 !important;
 }
 
-.btn-icon {
+.action-icon {
   border-width: 0 !important;
 }
-.btn-icon:hover {
+.action-icon:hover {
   opacity: 0.75;
 }
-.btn-icon:active {
+.action-icon:active {
   opacity: 0.5;
 }
 
@@ -213,30 +170,9 @@ table {
   cursor: pointer;
 }
 
-.ongeki-song-score-ranking {
-  width: 35vw !important;
-}
-
-/* The legacy Ongeki contract keeps a wider desktop drawer.  Modern song
- * details follow the Maimai 400px surface in Liquefy and Animal Friends. */
-[data-theme='liquefy'] .song-detail-surface,
-[data-theme='animal-island'] .song-detail-surface {
-  width: 400px !important;
-}
-
-@media only screen and (max-width: 766px) {
-  .ongeki-song-score-ranking {
-    width: 100vw !important;
-  }
-}
-
-.card-btn {
+.interactive-panel {
   cursor: pointer;
   transition: ease-in-out, background-color 0.15s;
-}
-
-.card-btn:hover {
-  background-color: var(--bs-card-cap-bg);
 }
 
 .v-hidden {
@@ -249,38 +185,38 @@ table {
   width: 0;
 }
 
-/* callout（等价 Bootstrap docs 风格提示框） */
+/* 带有状态色的提示框 */
 .callout {
   padding: 1.25rem;
   margin-top: 1.25rem;
   margin-bottom: 1.25rem;
-  color: var(--bd-callout-color, inherit);
-  background-color: var(--bd-callout-bg, var(--bs-gray-100));
-  border-left: 0.25rem solid var(--bd-callout-border, var(--bs-gray-300));
+  color: var(--callout-color, inherit);
+  background-color: var(--callout-bg, #f8f9fa);
+  border-left: 0.25rem solid var(--callout-border, #dee2e6);
 }
 
-.callout-primary {
-  --bd-callout-color: var(--bs-primary-text-emphasis);
-  --bd-callout-bg: var(--bs-primary-bg-subtle);
-  --bd-callout-border: var(--bs-primary-border-subtle);
+.callout-primary, .notice-primary {
+  --callout-color: var(--ui-primary-text);
+  --callout-bg: var(--ui-primary-subtle);
+  --callout-border: var(--ui-primary-border);
 }
 
-.callout-info {
-  --bd-callout-color: var(--bs-info-text-emphasis);
-  --bd-callout-bg: var(--bs-info-bg-subtle);
-  --bd-callout-border: var(--bs-info-border-subtle);
+.callout-info, .notice-info {
+  --callout-color: var(--ui-info-text);
+  --callout-bg: var(--ui-info-subtle);
+  --callout-border: var(--ui-info-border);
 }
 
-.callout-warning {
-  --bd-callout-color: var(--bs-warning-text-emphasis);
-  --bd-callout-bg: var(--bs-warning-bg-subtle);
-  --bd-callout-border: var(--bs-warning-border-subtle);
+.callout-warning, .notice-warning {
+  --callout-color: var(--ui-warning-text);
+  --callout-bg: var(--ui-warning-subtle);
+  --callout-border: var(--ui-warning-border);
 }
 
-.callout-danger {
-  --bd-callout-color: var(--bs-danger-text-emphasis);
-  --bd-callout-bg: var(--bs-danger-bg-subtle);
-  --bd-callout-border: var(--bs-danger-border-subtle);
+.callout-danger, .notice-danger {
+  --callout-color: var(--ui-destructive-text);
+  --callout-bg: var(--ui-destructive-subtle);
+  --callout-border: var(--ui-destructive-border);
 }
 
 /* 标题缩放（旧版全局） */
@@ -320,14 +256,14 @@ h6 {
   display: block;
   margin-top: 9px;
   border-radius: 2px;
-  background-color: var(--bs-yellow);
+  background-color: #ffc107;
 }
 
 /* 登录/注册等居中卡片 */
 .authorization-card {
   margin-top: 5rem !important;
   max-width: 36rem;
-  box-shadow: var(--bs-box-shadow);
+  box-shadow: var(--ui-shadow);
 }
 
 @media (max-width: 991.98px) {
@@ -338,77 +274,41 @@ h6 {
   }
 }
 
-.btn-theme {
-  display: flex;
-  align-items: center;
-}
-
-[data-color-scheme="light"] .btn-theme {
-  color: var(--bs-gray-800);
-  background-color: var(--bs-white);
-  border-color: var(--bs-gray-300);
-}
-[data-color-scheme="light"] .btn-theme:hover {
-  color: var(--bs-gray-800);
-  background-color: #e2e2e2; /* shade-color(white, 10%) */
-  border-color: #c8c9ca; /* shade-color(gray-300, 10%) */
-}
-
-[data-color-scheme="dark"] .btn-theme {
-  color: var(--bs-gray-200);
-  background-color: var(--bs-gray-900);
-  border-color: var(--bs-gray-700);
-}
-[data-color-scheme="dark"] .btn-theme:hover {
-  color: var(--bs-gray-200);
-  background-color: #3d4349; /* tint-color(gray-900, 10%) */
-  border-color: #5d6268; /* tint-color(gray-700, 10%) */
-}
-
 .grayscale {
   -webkit-filter: grayscale(1);
   filter: grayscale(1);
 }
 
 .bg-indigo {
-  background-color: var(--bs-purple);
+  background-color: #6f42c1;
 }
 
 .bg-teal {
-  background-color: var(--bs-teal);
+  background-color: #20c997;
 }
 
 .bg-orange {
-  background-color: var(--bs-orange);
+  background-color: var(--ui-orange);
 }
 
 .bg-orange-subtitle {
-  background-color: var(--bs-orange-bg-subtle);
+  background-color: var(--ui-orange-subtle);
 }
 
 .text-orange {
-  color: var(--bs-orange);
+  color: var(--ui-orange);
 }
 
 .bg-gray {
-  background-color: var(--bs-gray);
-}
-
-.border-solid {
-  border: solid;
-}
-
-.text-nowrap {
-  overflow: hidden;
-  text-overflow: ellipsis;
+  background-color: #6c757d;
 }
 
 /* 胶囊筛选按钮（歌单流派/版本筛选等） */
 .tab-selector {
   text-wrap: nowrap;
   user-select: none;
-  border: var(--bs-border-width) solid var(--ui-border);
-  border-radius: var(--bs-border-radius);
+  border: var(--ui-border-width) solid var(--ui-border);
+  border-radius: var(--ui-radius-md);
   color: var(--ui-link);
   background-color: var(--ui-background);
   padding: 0.25rem 0.5rem;
@@ -423,14 +323,14 @@ h6 {
 
 .tab-selector:hover {
   color: var(--ui-link-hover);
-  background-color: var(--bs-tertiary-bg);
+  background-color: var(--ui-muted-surface);
 }
 
 .tab-selector-active {
   cursor: default;
-  color: var(--bs-light) !important;
-  background-color: var(--bs-primary) !important;
-  border-color: var(--bs-primary) !important;
+  color: var(--ui-light) !important;
+  background-color: var(--ui-primary) !important;
+  border-color: var(--ui-primary) !important;
 }
 
 .link-btn {
@@ -452,8 +352,8 @@ h6 {
 .checkbox-label {
   text-wrap: nowrap;
   user-select: none;
-  border: var(--bs-border-width) solid var(--ui-border);
-  border-radius: var(--bs-border-radius);
+  border: var(--ui-border-width) solid var(--ui-border);
+  border-radius: var(--ui-radius-md);
   color: var(--ui-link);
   background-color: var(--ui-background);
   padding: 0.25rem 0.5rem;
@@ -468,13 +368,13 @@ h6 {
 
 input[type="checkbox"] + .checkbox-label:hover {
   color: var(--ui-link-hover);
-  background-color: var(--bs-tertiary-bg);
+  background-color: var(--ui-muted-surface);
 }
 
 input[type="checkbox"]:checked + .checkbox-label {
-  color: var(--bs-light);
-  background-color: var(--bs-primary);
-  border-color: var(--bs-primary);
+  color: var(--ui-light);
+  background-color: var(--ui-primary);
+  border-color: var(--ui-primary);
 }
 
 /* 原始 JSON 查看器（innerHTML 注入，必须全局） */
@@ -483,7 +383,7 @@ input[type="checkbox"]:checked + .checkbox-label {
   overflow: auto;
   padding: 0.75rem;
   border-radius: 0.375rem;
-  background: var(--bs-secondary-bg);
+  background: var(--ui-secondary-surface);
 }
 
 .json-view .json-key { color: #0b5ed7; }
@@ -507,13 +407,13 @@ input[type="checkbox"]:checked + .checkbox-label {
   min-height: 100vh;
 }
 
-.navbar-brand {
+.shell-brand {
   user-select: none;
 }
 
 .app-navbar {
   backdrop-filter: blur(25px) brightness(100%) saturate(160%);
-  background: rgba(var(--bs-tertiary-bg-rgb), 0.9) !important;
+  background: rgba(var(--ui-muted-surface-rgb), 0.9);
   height: 3.6rem;
   left: 0;
   right: 0;
@@ -542,7 +442,7 @@ input[type="checkbox"]:checked + .checkbox-label {
 .shell-sidebar-nav .link-btn:hover,
 .shell-sidebar-nav .link-btn.active {
   color: #fff !important;
-  background-color: var(--bs-primary);
+  background-color: var(--ui-primary);
 }
 
 .shell-sidebar-nav .link-btn.active {
@@ -553,7 +453,7 @@ input[type="checkbox"]:checked + .checkbox-label {
   min-width: 10rem;
 }
 
-/* Bootstrap 5.2 offcanvas contract for the authenticated mobile sidebar. */
+/* Mobile navigation sheet. */
 .shell-mobile-sheet-overlay {
   z-index: 1040 !important;
   background-color: var(--ui-overlay) !important;
@@ -568,10 +468,10 @@ input[type="checkbox"]:checked + .checkbox-label {
   padding: 0 !important;
   gap: 0 !important;
   overflow: hidden !important;
-  color: var(--bs-body-color) !important;
-  background-color: var(--bs-body-bg) !important;
-  border-right: var(--bs-border-width) solid var(--bs-border-color-translucent) !important;
-  box-shadow: var(--bs-box-shadow-sm) !important;
+  color: var(--ui-foreground) !important;
+  background-color: var(--ui-background) !important;
+  border-right: var(--ui-border-width) solid var(--ui-border-translucent) !important;
+  box-shadow: var(--ui-shadow-sm) !important;
 }
 
 .shell-mobile-sheet-header {
@@ -615,7 +515,7 @@ input[type="checkbox"]:checked + .checkbox-label {
   height: 1rem;
 }
 
-/* ng-bootstrap popover geometry for the account menu. */
+/* Popover geometry for the account menu. */
 [data-theme="legacy"] .shell-user-popover {
   z-index: 1070 !important;
   width: auto !important;
@@ -623,10 +523,10 @@ input[type="checkbox"]:checked + .checkbox-label {
   padding: 1rem !important;
   font-size: 0.875rem !important;
   line-height: 1.5;
-  color: var(--bs-body-color) !important;
-  background-color: var(--bs-body-bg) !important;
-  border: var(--bs-border-width) solid var(--bs-border-color-translucent) !important;
-  border-radius: var(--bs-border-radius-lg) !important;
+  color: var(--ui-foreground) !important;
+  background-color: var(--ui-background) !important;
+  border: var(--ui-border-width) solid var(--ui-border-translucent) !important;
+  border-radius: var(--ui-radius-lg) !important;
   box-shadow: none !important;
 }
 
@@ -644,26 +544,26 @@ input[type="checkbox"]:checked + .checkbox-label {
 
 [data-theme="legacy"] .shell-user-popover[data-popover-side="bottom"]::before {
   top: -0.55rem;
-  border-bottom: 0.5rem solid var(--bs-border-color-translucent);
+  border-bottom: 0.5rem solid var(--ui-border-translucent);
 }
 
 [data-theme="legacy"] .shell-user-popover[data-popover-side="bottom"]::after {
   top: -0.48rem;
-  border-bottom: 0.5rem solid var(--bs-body-bg);
+  border-bottom: 0.5rem solid var(--ui-background);
 }
 
-/* ng-bootstrap dropdown geometry and active item treatment for Legacy. */
+/* Dropdown geometry and active item treatment for Legacy. */
 [data-theme="legacy"] .shell-legacy-dropdown {
   z-index: 1000 !important;
   min-width: 10rem !important;
   padding: 0.5rem 0 !important;
   font-size: 1rem !important;
-  color: var(--bs-body-color) !important;
+  color: var(--ui-foreground) !important;
   text-align: left;
-  background-color: var(--bs-body-bg) !important;
+  background-color: var(--ui-background) !important;
   background-clip: padding-box;
-  border: var(--bs-border-width) solid var(--bs-border-color-translucent) !important;
-  border-radius: var(--bs-border-radius) !important;
+  border: var(--ui-border-width) solid var(--ui-border-translucent) !important;
+  border-radius: var(--ui-radius-md) !important;
   box-shadow: none !important;
 }
 
@@ -675,7 +575,7 @@ input[type="checkbox"]:checked + .checkbox-label {
   font-size: 0.875rem !important;
   font-weight: 400 !important;
   line-height: 1.5;
-  color: var(--bs-body-color) !important;
+  color: var(--ui-foreground) !important;
   text-align: inherit;
   white-space: nowrap;
   background-color: transparent !important;
@@ -686,23 +586,23 @@ input[type="checkbox"]:checked + .checkbox-label {
 
 [data-theme="legacy"] .shell-dropdown-item:hover,
 [data-theme="legacy"] .shell-dropdown-item:focus {
-  color: var(--bs-body-color) !important;
-  background-color: var(--bs-tertiary-bg) !important;
+  color: var(--ui-foreground) !important;
+  background-color: var(--ui-muted-surface) !important;
 }
 
 [data-theme="legacy"] .shell-dropdown-item.active {
   color: #fff !important;
-  background-color: var(--bs-primary) !important;
+  background-color: var(--ui-primary) !important;
 }
 
 .link-btn-danger {
-  color: var(--bs-danger);
+  color: var(--ui-destructive);
 }
 
 .link-btn-danger:hover,
 .link-btn-danger.active {
   color: #fff;
-  background-color: var(--bs-danger);
+  background-color: var(--ui-destructive);
 }
 
 .sidebar {
@@ -730,16 +630,16 @@ input[type="checkbox"]:checked + .checkbox-label {
 }
 
 /* 全局请求进行中：顶部 2px 双层不定进度条 */
-.progress {
+.meter-track {
   display: flex;
   height: 1rem;
   overflow: hidden;
   font-size: 0.75rem;
-  background-color: var(--bs-secondary-bg);
-  border-radius: var(--bs-border-radius-sm);
+  background-color: var(--ui-secondary-surface);
+  border-radius: var(--ui-radius-sm);
 }
 
-.progress-bar {
+.meter-fill {
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -747,17 +647,17 @@ input[type="checkbox"]:checked + .checkbox-label {
   color: #fff;
   text-align: center;
   white-space: nowrap;
-  background-color: var(--bs-progress-bar-bg);
+  background-color: var(--ui-progress);
   transition: width 0.6s ease;
 }
 
-.progress {
+.meter-track.loading-line {
   border-radius: 0;
   height: 2px;
 }
 
-/* Bootstrap 兼容定位类（旧模板保留用法） */
-.fixed-top {
+/* 请求进度条固定在顶栏下方 */
+.loading-line {
   position: fixed;
   top: 0;
   right: 0;
@@ -765,13 +665,13 @@ input[type="checkbox"]:checked + .checkbox-label {
   z-index: 1030;
 }
 
-.progress-bar.indeterminate-front {
+.meter-fill.indeterminate-front {
   position: relative;
   animation: progress-indeterminate 3s ease-in-out infinite;
   animation-delay: -0.5s !important;
 }
 
-.progress-bar.indeterminate-back {
+.meter-fill.indeterminate-back {
   position: relative;
   animation: progress-indeterminate 3s ease-out infinite;
   animation-delay: 1s !important;
@@ -794,12 +694,12 @@ input[type="checkbox"]:checked + .checkbox-label {
   font-size: small;
 }
 
-.footer a {
+.footer :is(a, .menu-caret) {
   color: var(--ui-foreground);
   text-decoration: none;
 }
 
-.footer a:hover {
+.footer :is(a, .menu-caret):hover {
   color: var(--ui-foreground);
   cursor: pointer;
   text-decoration: underline;

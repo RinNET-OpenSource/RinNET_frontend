@@ -61,73 +61,73 @@ export function ContributorsPage() {
 
   return (
     <div>
-      <h1 className="mb-4">{t('ContributorsPage.Title')}</h1>
+      <h1 className="mb-6">{t('ContributorsPage.Title')}</h1>
       <div>
-        <h2 className="mb-3">{t('ContributorsPage.Developers')}</h2>
-        <div className="mb-4">
+        <h2 className="mb-4">{t('ContributorsPage.Developers')}</h2>
+        <div className="mb-6">
           {shuffledDevelopers.map((developer) => (
-            <span key={developer.id} className="hstack d-inline-block me-3 mb-1">
-              <a className="text-decoration-none" target="_blank" rel="noreferrer" href={developer.link}>
+            <span key={developer.id} className="inline-row inline-block me-4 mb-1">
+              <a className="no-underline" target="_blank" rel="noreferrer" href={developer.link}>
                 <img className="avator me-1" src={`https://avatars.githubusercontent.com/u/${developer.id}`} alt="" />
                 {developer.name}
               </a>
             </span>
           ))}
         </div>
-        <h2 className="mb-3">{t('ContributorsPage.CDNProvider')}</h2>
-        <div className="mb-4">
-          <div className="hstack d-inline-block">
-            <a className="text-decoration-none" target="_blank" rel="noreferrer" href="https://github.com/Steve0807">
+        <h2 className="mb-4">{t('ContributorsPage.CDNProvider')}</h2>
+        <div className="mb-6">
+          <div className="inline-row inline-block">
+            <a className="no-underline" target="_blank" rel="noreferrer" href="https://github.com/Steve0807">
               <img className="avator me-1" src="https://avatars.githubusercontent.com/u/104258961" alt="" />
               Steve0807
             </a>
           </div>
         </div>
-        <h2 className="mb-3">{t('ContributorsPage.CommunityContributors')}</h2>
-        <div className="mb-4 lh-lg">
-          <span className="hstack d-inline-block me-3 mb-1">
-            <a className="text-decoration-none" target="_blank" rel="noreferrer" href="https://github.com/XinJiDA">
+        <h2 className="mb-4">{t('ContributorsPage.CommunityContributors')}</h2>
+        <div className="mb-6 leading-[2]">
+          <span className="inline-row inline-block me-4 mb-1">
+            <a className="no-underline" target="_blank" rel="noreferrer" href="https://github.com/XinJiDA">
               <img className="avator me-1" src="https://avatars.githubusercontent.com/u/78793632" alt="" />
               XinJiDA
             </a>
           </span>
-          <span className="hstack d-inline-block me-3 mb-1">
-            <a className="text-decoration-none" target="_blank" rel="noreferrer" href="https://github.com/DGCtanuki">
+          <span className="inline-row inline-block me-4 mb-1">
+            <a className="no-underline" target="_blank" rel="noreferrer" href="https://github.com/DGCtanuki">
               <img className="avator me-1" src="https://avatars.githubusercontent.com/u/164617811" alt="" />
               DGCtanuki
             </a>
           </span>
-          <span className="hstack d-inline-block me-3 mb-1">
-            <a className="text-decoration-none" target="_blank" rel="noreferrer" href="https://github.com/qcsmallblack">
+          <span className="inline-row inline-block me-4 mb-1">
+            <a className="no-underline" target="_blank" rel="noreferrer" href="https://github.com/qcsmallblack">
               <img className="avator me-1" src="https://avatars.githubusercontent.com/u/60247450" alt="" />
               Sherlock Ji
             </a>
           </span>
-          <span className="hstack d-inline-block me-3 mb-1">
-            <a className="text-decoration-none" target="_blank" rel="noreferrer" href="https://github.com/Eternal973">
+          <span className="inline-row inline-block me-4 mb-1">
+            <a className="no-underline" target="_blank" rel="noreferrer" href="https://github.com/Eternal973">
               <img className="avator me-1" src="https://avatars.githubusercontent.com/u/51935482" alt="" />
               Eternal973
             </a>
           </span>
-          <span className="hstack d-inline-block me-3 mb-1">
-            <a className="text-decoration-none" target="_blank" rel="noreferrer" href="https://github.com/XaviorShen">
+          <span className="inline-row inline-block me-4 mb-1">
+            <a className="no-underline" target="_blank" rel="noreferrer" href="https://github.com/XaviorShen">
               <img className="avator me-1" src="https://avatars.githubusercontent.com/u/58615985" alt="" />
               XaviorShen
             </a>
           </span>
         </div>
-        <h2 className="mb-3">{t('ContributorsPage.Donations')}</h2>
-        <div className="mb-3 lh-lg">
+        <h2 className="mb-4">{t('ContributorsPage.Donations')}</h2>
+        <div className="mb-4 leading-[2]">
           {sponsors.map((sponsor) => (
             <span
               key={sponsor.UserId}
               className={
-                'hstack d-inline-block me-3 mb-1' +
-                (sponsor.CurrentPlan && sponsor.CurrentPlan !== '' ? ' fw-bold' : '')
+                'inline-row inline-block me-4 mb-1' +
+                (sponsor.CurrentPlan && sponsor.CurrentPlan !== '' ? ' font-bold' : '')
               }
             >
               <a
-                className="text-decoration-none"
+                className="no-underline"
                 target="_blank"
                 rel="noreferrer"
                 href={`https://afdian.com/u/${sponsor.UserId}`}
@@ -138,15 +138,15 @@ export function ContributorsPage() {
             </span>
           ))}
         </div>
-        <div className="mb-4">
-          <a className="btn sponsor-me" target="_blank" rel="noreferrer" href="https://afdian.com/a/rinnet">
+        <div className="mb-6">
+          <a className="action sponsor-me" target="_blank" rel="noreferrer" href="https://afdian.com/a/rinnet">
             {t('ContributorsPage.SponsorMe')}
           </a>
         </div>
-        <h2 className="mb-3">{t('ContributorsPage.SpecialThanks')}</h2>
-        <div className="mb-4">
-          <div className="mb-3">{t('ContributorsPage.ThanksSamnyan')}</div>
-          <div className="mb-3" dangerouslySetInnerHTML={{ __html: t('ContributorsPage.ThanksJetbrain') }} />
+        <h2 className="mb-4">{t('ContributorsPage.SpecialThanks')}</h2>
+        <div className="mb-6">
+          <div className="mb-4">{t('ContributorsPage.ThanksSamnyan')}</div>
+          <div className="mb-4" dangerouslySetInnerHTML={{ __html: t('ContributorsPage.ThanksJetbrain') }} />
           <a href="https://www.jetbrains.com/webstorm/" target="_blank" rel="noreferrer">
             <img
               className="webstorm-logo bg-white"

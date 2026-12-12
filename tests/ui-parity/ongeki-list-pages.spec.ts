@@ -72,12 +72,12 @@ const pages: OngekiPageDefinition[] = [
     name: 'recent',
     path: '/ongeki/recent',
     apiPath: '/api/game/ongeki/recent',
-    readySelector: '.list-group .card:not(.placeholder-wave)',
+    readySelector: ':is(.list-group, .item-list) :is(.card, .panel):not(:is(.placeholder-wave, .skeleton-wave))',
   },
   {
     name: 'song',
     path: '/ongeki/song',
-    readySelector: '.card-btn.card',
+    readySelector: ':is(.card-btn.card, .interactive-panel.panel)',
   },
   {
     name: 'music-ranking',
@@ -256,9 +256,9 @@ async function contentSnapshot(page: Page) {
         src: image.currentSrc,
         width: image.naturalWidth,
       })),
-      placeholders: main.querySelectorAll('.placeholder').length,
+      placeholders: main.querySelectorAll(':is(.placeholder, .skeleton-block)').length,
       rows: main.querySelectorAll('tr.ranking-row').length,
-      songCards: main.querySelectorAll('.card-btn.card').length,
+      songCards: main.querySelectorAll(':is(.card-btn.card, .interactive-panel.panel)').length,
       text: (main.textContent ?? '').replace(/\s+/g, ' ').trim(),
       width: Math.round(rect.width * 100) / 100,
     };
@@ -291,8 +291,8 @@ async function captureRecentProbe(page: Page) {
       };
     };
 
-    const pagination = document.querySelector('.pagination');
-    const firstCard = document.querySelector('.list-group .card');
+    const pagination = document.querySelector(':is(.pagination, .pager)');
+    const firstCard = document.querySelector(':is(.list-group, .item-list) :is(.card, .panel)');
     return {
       battleArea: inspect(firstCard?.querySelector('.battle-area') ?? null),
       charaContainer: inspect(
@@ -312,19 +312,19 @@ async function captureRecentProbe(page: Page) {
       jacket: inspect(firstCard?.querySelector('.jacket') ?? null),
       jacketContainer: inspect(firstCard?.querySelector('.jacket-container') ?? null),
       pagination: inspect(pagination),
-      paginationLabels: Array.from(pagination?.querySelectorAll('.page-link') ?? [], (link) =>
+      paginationLabels: Array.from(pagination?.querySelectorAll(':is(.page-link, .pager-control)') ?? [], (link) =>
         (link.textContent ?? '').trim(),
       ),
       scoreArea: inspect(firstCard?.querySelector('.score-area') ?? null),
       songHeader: inspect(
-        firstCard?.querySelector('.song-info.card-header, .recent-song-info.card-header') ?? null,
+        firstCard?.querySelector('.song-info:is(.card-header, .panel-header), .recent-song-info:is(.card-header, .panel-header)') ?? null,
       ),
     };
   });
 }
 
 async function captureSongProbe(page: Page) {
-  return page.locator('.card-btn.card').first().evaluate((card) => {
+  return page.locator(':is(.card-btn.card, .interactive-panel.panel)').first().evaluate((card) => {
     const badgeRow = card.querySelector('.difficulty')?.parentElement;
     return {
       gap: badgeRow ? getComputedStyle(badgeRow).columnGap : null,
@@ -351,8 +351,8 @@ async function settlePage(page: Page, definition: OngekiPageDefinition) {
     state: 'visible',
     timeout: READY_TIMEOUT_MS,
   });
-  await expect(page.locator('main .placeholder')).toHaveCount(0, { timeout: READY_TIMEOUT_MS });
-  await expect(page.locator('.progress.fixed-top')).toHaveCount(0, { timeout: READY_TIMEOUT_MS });
+  await expect(page.locator('main :is(.placeholder, .skeleton-block)')).toHaveCount(0, { timeout: READY_TIMEOUT_MS });
+  await expect(page.locator(':is(.progress.fixed-top, .loading-line)')).toHaveCount(0, { timeout: READY_TIMEOUT_MS });
   await waitForImages(page);
 
   const before = await contentSnapshot(page);

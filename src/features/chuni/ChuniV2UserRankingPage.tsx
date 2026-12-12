@@ -63,10 +63,10 @@ export function ChuniV2UserRankingPage() {
   return (
     <div className="content chuni-v2-user-ranking-page">
       <h1 className="page-heading">{t('ChuniV2.UserRankingPage.Title')}</h1>
-      <div className="row mb-2 g-1">
-        <div className="col-12 col-sm">
-          <div className="row justify-content-start align-items-center g-1">
-            <div className="col-auto">
+      <div className="flow-row mb-2 [--gutter:0.25rem]">
+        <div className="w-full min-[36rem]:flex-1">
+          <div className="flow-row justify-start items-center [--gutter:0.25rem]">
+            <div className="w-auto">
               <button
                 type="button"
                 className={`tab-selector${type === RankingType.RATING ? ' tab-selector-active' : ''}`}
@@ -75,7 +75,7 @@ export function ChuniV2UserRankingPage() {
                 {t('ChuniV2.UserRankingPage.Rating')}
               </button>
             </div>
-            <div className="col-auto">
+            <div className="w-auto">
               <button
                 type="button"
                 className={`tab-selector${type === RankingType.ACTIVITY ? ' tab-selector-active' : ''}`}
@@ -89,7 +89,7 @@ export function ChuniV2UserRankingPage() {
       </div>
 
       {type === RankingType.RATING && (
-        <table className="table table-hover">
+        <table className="data-table highlight-rows">
           <colgroup>
             <col style={{ width: '2rem' }} />
             <col style={{ width: 'auto' }} />
@@ -101,13 +101,13 @@ export function ChuniV2UserRankingPage() {
                   {medal(index)}
                 </th>
                 <td>
-                  <div className="d-flex align-items-center">
+                  <div className="flex items-center">
                     {enableImages && <img className={characterClass(index)} src={characterSrc(item.characterId)} alt="" />}
                     <div>
-                      <div className={index <= 2 ? 'fw-bold' : ''}>{fullWidth(item.userName)}</div>
+                      <div className={index <= 2 ? 'font-bold' : ''}>{fullWidth(item.userName)}</div>
                       <div>
                         {(item.nowRating / 100).toFixed(2)}
-                        <span className="ms-1 text-secondary small">
+                        <span className="ms-1 text-subdued fine-print">
                           (Max: {(item.highestRating / 100).toFixed(2)})
                         </span>
                       </div>
@@ -122,8 +122,8 @@ export function ChuniV2UserRankingPage() {
 
       {type === RankingType.ACTIVITY && (
         <>
-          <p className="mt-3">Updated at 0:00 every day</p>
-          <table className="table table-hover">
+          <p className="mt-4">Updated at 0:00 every day</p>
+          <table className="data-table highlight-rows">
             <colgroup>
               <col style={{ width: '2rem' }} />
               <col style={{ width: 'auto' }} />
@@ -135,12 +135,12 @@ export function ChuniV2UserRankingPage() {
                     {medal(index)}
                   </th>
                   <td>
-                    <div className="d-flex justify-content-between align-items-center">
-                      <div className="d-flex align-items-center">
+                    <div className="flex justify-between items-center">
+                      <div className="flex items-center">
                         {enableImages && (
                           <img className={characterClass(index)} src={characterSrc(item.characterId)} alt="" />
                         )}
-                        <div className={index <= 2 ? 'fw-bold' : ''}>{fullWidth(item.username)}</div>
+                        <div className={index <= 2 ? 'font-bold' : ''}>{fullWidth(item.username)}</div>
                       </div>
                       <div>
                         <span>{item.pc}</span>

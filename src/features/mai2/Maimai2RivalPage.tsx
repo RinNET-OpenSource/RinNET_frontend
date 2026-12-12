@@ -1,3 +1,5 @@
+import { ActionButton } from '@/components/shared/Actions';
+import { Contact } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { api } from '@/lib/api/client';
@@ -74,50 +76,50 @@ export function Maimai2RivalPage() {
   return (
     <div className="content maimai2-rival-page">
       <h1 className="page-heading">{t('Maimai2.RivalPage.Title')}</h1>
-      <div className="card rival-id-card mb-3 p-1">
-        <div className="d-flex align-items-center">
-          <i className="bi bi-person-vcard me-2" />
+      <div className="panel rival-id-card mb-4 p-1">
+        <div className="flex items-center">
+          <Contact size="1em" className="me-2" />
           <div>
-            <div className="text-muted small">{t('Maimai2.RivalPage.YourRivalID')}</div>
-            <div className="h5 mb-0">{ownRivalId}</div>
+            <div className="text-muted-foreground fine-print">{t('Maimai2.RivalPage.YourRivalID')}</div>
+            <div className="text-xl mb-0">{ownRivalId}</div>
           </div>
         </div>
       </div>
-      <div className="input-group my-1">
+      <div className="field-group my-1">
         <input
           value={rivalInput}
           onChange={(event) => setRivalInput(event.target.value)}
           type="text"
-          className="form-control form-control mb-3"
+          className="field field mb-4"
           placeholder={t(rivals.length > 2 ? 'Maimai2.RivalPage.InputPlaceholder2' : 'Maimai2.RivalPage.InputPlaceholder')}
         />
-        <button
-          className="btn btn-primary mb-3"
+        <ActionButton
+          variant="primary" className="mb-4"
           type="button"
           disabled={loading || adding || rivals.length > 2}
           onClick={() => void addRival()}
         >
           {t('Maimai2.RivalPage.AddButton')}
-        </button>
+        </ActionButton>
       </div>
 
       {!loading && rivals.length === 0 && (
-        <div className="text-center py-3">
-          <span className="text-muted">{t('Maimai2.RivalPage.NoRivals')}</span>
+        <div className="text-center py-4">
+          <span className="text-muted-foreground">{t('Maimai2.RivalPage.NoRivals')}</span>
         </div>
       )}
 
       {rivals.map((item) => (
         <div key={item.rivalId}>
-          <div className="card mb-2">
-            <div className="card-header fw-bold d-flex align-items-center gap-2">
+          <div className="panel mb-2">
+            <div className="panel-header font-bold flex items-center gap-2">
               <svg width="1em" height="1em" fill="currentColor" viewBox="0 0 1024 1024">
                 <use href="/assets/mai2.svg#icon" />
               </svg>
               {fullWidth(item.rivalName)}
             </div>
-            <div className="card-body p-2">
-              <div className="hstack gap-2">
+            <div className="panel-body p-2">
+              <div className="inline-row gap-2">
                 {enableImages && (
                   <img
                     className="profile-icon"
@@ -135,11 +137,11 @@ export function Maimai2RivalPage() {
                 </table>
               </div>
             </div>
-            <div className="card-footer d-flex justify-content-between align-items-center">
-              <button className="btn btn-danger btn-sm" onClick={() => void removeRival(item.rivalId)}>
+            <div className="panel-footer flex justify-between items-center">
+              <ActionButton variant="danger" size="sm" onClick={() => void removeRival(item.rivalId)}>
                 {t('Maimai2.RivalPage.RemoveButton')}
-              </button>
-              <div className="fw-bold small">
+              </ActionButton>
+              <div className="font-bold fine-print">
                 {t('Maimai2.RivalPage.LastPlay')}{new Date(item.lastPlayDate).toLocaleString()}
               </div>
             </div>

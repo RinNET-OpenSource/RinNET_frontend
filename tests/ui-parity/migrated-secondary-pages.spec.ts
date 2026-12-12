@@ -261,7 +261,7 @@ const routes: readonly SecondaryRoute[] = [
   {
     name: 'cards',
     path: '/cards',
-    ready: { count: 2, selector: 'main .row.px-2.mb-3 .card' },
+    ready: { count: 2, selector: 'main :is(.row.px-2.mb-3, .flow-row.px-2.mb-4) :is(.card, .panel)' },
     responses: {},
   },
   {
@@ -285,7 +285,7 @@ const routes: readonly SecondaryRoute[] = [
   {
     name: 'announcements',
     path: '/announcements',
-    ready: { count: 2, selector: '.list-group-item.card-btn' },
+    ready: { count: 2, selector: ':is(.list-group-item.card-btn, .list-entry.interactive-panel)' },
     responses: {
       '/api/user/announcement/': {
         data: { content: announcements, page: 0, totalElements: 2, totalPages: 1 },
@@ -296,7 +296,7 @@ const routes: readonly SecondaryRoute[] = [
   {
     name: 'ongeki-rival',
     path: '/ongeki/rival',
-    ready: { count: 3, selector: 'main .card.mb-3' },
+    ready: { count: 3, selector: 'main :is(.card.mb-3, .panel.mb-4)' },
     responses: {
       '/api/game/ongeki/rival': ongekiRivals,
       '/api/game/ongeki/rival/10000001': ongekiSelf,
@@ -305,7 +305,7 @@ const routes: readonly SecondaryRoute[] = [
   {
     name: 'ongeki-setting',
     path: '/ongeki/settings',
-    ready: { count: 2, selector: 'main .card.mb-3' },
+    ready: { count: 2, selector: 'main :is(.card.mb-3, .panel.mb-4)' },
     responses: {
       '/api/game/ongeki/profile': ongekiProfile,
     },
@@ -313,7 +313,7 @@ const routes: readonly SecondaryRoute[] = [
   {
     name: 'maimai2-photos',
     path: '/mai2/photos',
-    ready: { count: 2, selector: '.container .card-img-top' },
+    ready: { count: 2, selector: ':is(.container, .page-width) :is(.card-img-top, .panel-cover)' },
     responses: {
       '/api/game/maimai2/recentPhoto': {
         content: [
@@ -343,7 +343,7 @@ const routes: readonly SecondaryRoute[] = [
   {
     name: 'maimai2-dxpass',
     path: '/mai2/dxpass',
-    ready: { count: 6, selector: '.container .card > img' },
+    ready: { count: 6, selector: ':is(.container, .page-width) :is(.card, .panel) > img' },
     responses: {
       '/api/game/maimai2/dxpass': {
         content: [
@@ -406,7 +406,7 @@ const routes: readonly SecondaryRoute[] = [
 async function settlePage(page: Page, route: SecondaryRoute) {
   await page.locator('h1.page-heading').waitFor({ state: 'visible', timeout: 30_000 });
   await expect(page.locator(route.ready.selector)).toHaveCount(route.ready.count, { timeout: 30_000 });
-  await expect(page.locator('.placeholder')).toHaveCount(0, { timeout: 30_000 });
+  await expect(page.locator(':is(.placeholder, .skeleton-block)')).toHaveCount(0, { timeout: 30_000 });
   await page.evaluate(async () => {
     await document.fonts.ready;
     await Promise.all(
@@ -581,15 +581,15 @@ test.describe('newly migrated secondary-page visual parity', () => {
         await saveComparison(oldBuffer, newBuffer, testInfo);
 
         if (route.name === 'maimai2-dxpass') {
-          const firstCard = newPage.locator('.container .card').first();
-          const details = firstCard.locator('.card-footer');
+          const firstCard = newPage.locator('.page-width .panel').first();
+          const details = firstCard.locator(':is(.card-footer, .panel-footer)');
           await firstCard.locator('> img').last().click();
           await expect(details).toBeVisible();
           await expect(details).toContainText('获得时间');
           await expect.poll(() => details.evaluate((element) => getComputedStyle(element).visibility)).toBe('visible');
         }
         if (route.name === 'chuni-rating') {
-          const firstRating = newPage.locator('.rating-card.card-btn').first();
+          const firstRating = newPage.locator('.rating-card.interactive-panel').first();
           await firstRating.click();
           const detail = newPage.locator('.chuni-v2-song-score-ranking-panel');
           await expect(detail).toBeVisible();

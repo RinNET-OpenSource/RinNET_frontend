@@ -2,7 +2,7 @@
   user-select: none;
 }
 
-/* Keep this page's disclosure independent from Bootstrap/Tailwind's global
+/* Keep this page's disclosure independent from Tailwind's global
    `.collapse` utility. The inner wrapper lets the grid row animate between a
    true zero-height state and the content's intrinsic height. */
 .chuni-v2-character-filter-collapse {
@@ -48,12 +48,12 @@
 
 .chuni-v2-character-page .character-card .character-message > span {
   color: white;
-  background: var(--bs-tertiary-color);
+  background: var(--ui-muted-foreground);
   border: 1px solid #381c47;
 }
 
 .chuni-v2-character-page .character-card .character-message > span:nth-child(2) {
-  background: var(--bs-primary-border-subtle);
+  background: var(--ui-primary-border);
 }
 
 .chuni-v2-character-page .image-switch {
@@ -150,16 +150,16 @@
   animation-name: chuni-v2-character-dialog-out;
 }
 
-.chuni-v2-character-dialog .modal-dialog {
+.chuni-v2-character-dialog .dialog-frame {
   pointer-events: none;
 }
 
-.chuni-v2-character-dialog .modal-content {
+.chuni-v2-character-dialog .dialog-panel {
   pointer-events: auto;
 }
 
 /* Ongeki's gallery has a legacy-global 50% cell-width rule using this shared
-   class name. Character details rely on Bootstrap's automatic table layout. */
+   class name. Character details rely on automatic table layout. */
 .chuni-v2-character-dialog .card-details-table td {
   width: auto;
 }

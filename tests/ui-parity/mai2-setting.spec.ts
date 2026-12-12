@@ -65,9 +65,9 @@ async function install(context: BrowserContext, theme: 'light' | 'dark') {
 
 async function settle(page: Page) {
   await page.locator('h1.page-heading').waitFor({ state: 'visible', timeout: 30_000 });
-  await expect(page.locator('.card.mb-3')).toHaveCount(4, { timeout: 30_000 });
+  await expect(page.locator(':is(.card.mb-3, .panel.mb-4)')).toHaveCount(4, { timeout: 30_000 });
   await expect(page.locator('#username')).toHaveValue(profile.userName);
-  await expect(page.locator('.progress.fixed-top')).toHaveCount(0, { timeout: 30_000 });
+  await expect(page.locator(':is(.progress.fixed-top, .loading-line)')).toHaveCount(0, { timeout: 30_000 });
   await page.evaluate(async () => { await document.fonts.ready; window.scrollTo(0, 0); });
 }
 

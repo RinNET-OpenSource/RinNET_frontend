@@ -33,7 +33,7 @@
   animation-name: admin-dialog-content-out;
 }
 
-.admin-dialog-content.compat-modal {
+.admin-dialog-content.app-dialog {
   padding: 0 !important;
   gap: 0 !important;
 }
@@ -46,14 +46,14 @@
   z-index: 1065;
 }
 
-.admin-dialog-content.compat-scrollable > main {
+.admin-dialog-content.scroll-dialog > main {
   display: block;
   flex: 1 1 auto;
   min-height: 0;
   overflow: auto;
 }
 
-.admin-dialog-content.compat-scrollable > main > .modal-body {
+.admin-dialog-content.scroll-dialog > main > .dialog-body {
   overflow: visible;
 }
 
@@ -65,15 +65,15 @@
   cursor: default;
 }
 
-.admin-pagination .page-link {
+.admin-pagination .pager-control {
   cursor: pointer;
 }
 
-.admin-pagination .page-item.disabled .page-link {
+.admin-pagination .pager-entry.disabled .pager-control {
   cursor: default;
 }
 
-.admin-impersonation-dialog .modal-body:has(> .impersonation-frame) {
+.admin-impersonation-dialog .dialog-body:has(> .impersonation-frame) {
   flex: 1 1 auto;
   min-height: 0;
   height: 100%;

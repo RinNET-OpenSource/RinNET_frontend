@@ -71,14 +71,14 @@ function DifficultyBadge({ song, difficulty }: { song: ChuniV2Song; difficulty: 
 
   if (difficulty === 5) {
     return (
-      <span className="col-auto difficulty difficulty-we badge rounded-pill">
+      <span className="w-auto difficulty difficulty-we tag rounded-full">
         <span className="color-we">World&apos;s End</span>
       </span>
     );
   }
 
   return (
-    <span className={`col-auto difficulty ${DIFFICULTY_CLASSES[difficulty]} badge rounded-pill`}>
+    <span className={`w-auto difficulty ${DIFFICULTY_CLASSES[difficulty]} tag rounded-full`}>
       {levelString(info)}
     </span>
   );
@@ -156,18 +156,18 @@ export function ChuniV2SongListPage() {
     <div className="chuni-v2-song-list-page">
       <h1 className="page-heading">{t('ChuniV2.MusicListPage.Title')}</h1>
 
-      <div className={`collapse${filterOpen ? ' show' : ''}`} id="filterCollapse">
-        <div className="row mb-2 g-1">
-          <div className="col-12 col-sm-auto pt-1 me-3">
+      <div hidden={!filterOpen} id="filterCollapse">
+        <div className="flow-row mb-2 [--gutter:0.25rem]">
+          <div className="w-full min-[36rem]:w-auto pt-1 me-4">
             {t('ChuniV2.MusicListPage.ReleaseVersion')}
           </div>
-          <div className="col-12 col-sm">
-            <div className="row justify-content-start align-items-center g-1">
+          <div className="w-full min-[36rem]:flex-1">
+            <div className="flow-row justify-start items-center [--gutter:0.25rem]">
               {RELEASES.map(([release, label], index) => (
-                <div className="col-auto" key={release}>
+                <div className="w-auto" key={release}>
                   <input
                     type="checkbox"
-                    className="form-check-input checkbox-btn"
+                    className="check-input checkbox-btn"
                     value={release}
                     id={`version${index}`}
                     checked={releaseChecked[index]}
@@ -188,15 +188,15 @@ export function ChuniV2SongListPage() {
           </div>
         </div>
 
-        <div className="row mb-2 g-1">
-          <div className="col-12 col-sm-auto pt-1 me-3">{t('ChuniV2.MusicListPage.Genre')}</div>
-          <div className="col-12 col-sm">
-            <div className="row justify-content-start align-items-center g-1">
+        <div className="flow-row mb-2 [--gutter:0.25rem]">
+          <div className="w-full min-[36rem]:w-auto pt-1 me-4">{t('ChuniV2.MusicListPage.Genre')}</div>
+          <div className="w-full min-[36rem]:flex-1">
+            <div className="flow-row justify-start items-center [--gutter:0.25rem]">
               {GENRES.map(([genre, label], index) => (
-                <div className="col-auto" key={genre}>
+                <div className="w-auto" key={genre}>
                   <input
                     type="checkbox"
-                    className="form-check-input checkbox-btn"
+                    className="check-input checkbox-btn"
                     value={genre}
                     id={`genre${index}`}
                     checked={genreChecked[index]}
@@ -217,11 +217,11 @@ export function ChuniV2SongListPage() {
           </div>
         </div>
 
-        <div className="row mb-2 g-1">
-          <div className="col-12 p-0">
+        <div className="flow-row mb-2 [--gutter:0.25rem]">
+          <div className="w-full p-0">
             <input
               type="text"
-              className="form-control form-control-sm"
+              className="field field-compact"
               placeholder={t('ChuniV2.MusicListPage.FilterPlaceholder')}
               value={searchTerm}
               onChange={(event) => setSearchTerm(event.target.value)}
@@ -232,7 +232,7 @@ export function ChuniV2SongListPage() {
 
       <div className="mb-2">
         <span>{t('ChuniV2.MusicListPage.TotalSongNum', { num: filteredSongs.length })}</span>
-        <a className="link-btn ms-3" onClick={() => setFilterOpen((value) => !value)}>
+        <a className="link-btn ms-4" onClick={() => setFilterOpen((value) => !value)}>
           {t(
             filterOpen
               ? 'ChuniV2.MusicListPage.HideFilter'
@@ -240,7 +240,7 @@ export function ChuniV2SongListPage() {
           )}
         </a>
         {!defaultFilter && (
-          <a className="link-btn ms-3" onClick={resetFilter}>
+          <a className="link-btn ms-4" onClick={resetFilter}>
             {t('ChuniV2.MusicListPage.ResetFilter')}
           </a>
         )}
@@ -248,7 +248,7 @@ export function ChuniV2SongListPage() {
 
       <ChuniV2Pagination
         current={currentPage}
-        listClassName="pagination pagination-sm justify-content-center mb-2 chuni-song-pagination"
+        listClassName="pager pager-compact justify-center mb-2 chuni-song-pagination"
         pageSize={PAGE_SIZE}
         totalItems={filteredSongs.length}
         onPageChange={changePage}
@@ -256,30 +256,30 @@ export function ChuniV2SongListPage() {
 
       {pageSongs.map((song) => (
         <div
-          className="card-btn card mb-2 text-start user-select-none"
+          className="interactive-panel panel mb-2 text-start select-none"
           key={song.musicId}
           onClick={() => setDetailMusic(song)}
         >
-          <div className="song-info card-body hstack gap-2 p-0">
-            <div className="jacket-container ratio ratio-1x1">
+          <div className="song-info panel-body inline-row gap-2 p-0">
+            <div className="jacket-container media-frame aspect-square">
               {enableImages && (
                 <img
-                  className="position-absolute rounded-start"
+                  className="absolute rounded-s-md"
                   src={`${assetsHost}assets/chuni/jacket/CHU_UI_Jacket_${padDigits(song.musicId, 4)}.webp`}
                   alt=""
                 />
               )}
             </div>
             <div className="overflow-hidden">
-              <div className="song-info-title text-truncate fw-bold">
+              <div className="song-info-title truncate font-bold">
                 <span>
                   {song.musicId}.「{song.name}」
                 </span>
               </div>
-              <div className="song-info-artist text-truncate mb-1">
+              <div className="song-info-artist truncate mb-1">
                 <span>{song.artistName}</span>
               </div>
-              <div className="row m-0 align-items-center gap-2">
+              <div className="flow-row m-0 items-center gap-2">
                 {[0, 1, 2, 3, 4, 5].map((difficulty) => (
                   <DifficultyBadge song={song} difficulty={difficulty} key={difficulty} />
                 ))}
@@ -291,7 +291,7 @@ export function ChuniV2SongListPage() {
 
       <ChuniV2Pagination
         current={currentPage}
-        listClassName="pagination pagination-sm justify-content-center mb-2 chuni-song-pagination"
+        listClassName="pager pager-compact justify-center mb-2 chuni-song-pagination"
         pageSize={PAGE_SIZE}
         totalItems={filteredSongs.length}
         onPageChange={changePage}

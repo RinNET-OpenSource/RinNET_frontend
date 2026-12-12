@@ -271,12 +271,12 @@ function pageRoot(page: Page) {
 async function settleCharacterPage(page: Page, expectedCards = 12) {
   const root = pageRoot(page);
   await page.locator('h1.page-heading').waitFor({ state: 'visible', timeout: 30_000 });
-  await expect(root.locator('.row.row-cols-2 > .col')).toHaveCount(expectedCards, {
+  await expect(root.locator(':is(.row.row-cols-2 > .col, .character-grid > *)')).toHaveCount(expectedCards, {
     timeout: 30_000,
   });
-  await expect(root.locator('.pagination').first().locator('.page-item.active')).toHaveText('2');
+  await expect(root.locator(':is(.pagination, .pager)').first().locator(':is(.page-item, .pager-entry).active')).toHaveText('2');
   await expect(root.locator('.character-title').first()).toContainText('Fixture Character 13');
-  await expect(page.locator('.progress.fixed-top')).toHaveCount(0, { timeout: 30_000 });
+  await expect(page.locator(':is(.progress.fixed-top, .loading-line)')).toHaveCount(0, { timeout: 30_000 });
   await page.evaluate(async () => {
     await document.fonts.ready;
     await Promise.all(
@@ -353,7 +353,7 @@ async function state(page: Page) {
       (title.textContent ?? '').replace(/\s+/g, ' ').trim(),
     ),
     filterVisible: !!element.querySelector('#filterCollapse.show'),
-    page: element.querySelector('.pagination .page-item.active')?.textContent?.trim(),
+    page: element.querySelector(':is(.pagination, .pager) :is(.page-item, .pager-entry).active')?.textContent?.trim(),
     resetVisible: Array.from(element.querySelectorAll('.link-btn')).some(
       (link) => link.textContent?.trim() === '重置过滤',
     ),
@@ -513,7 +513,7 @@ test.describe('Chunithm v2 character parity', () => {
       await pageRoot(page).getByText('重置过滤', { exact: true }).click();
       await expect(pageRoot(page).locator('#showAcquired')).toBeChecked();
       await expect(pageRoot(page).locator('#showUnacquired')).not.toBeChecked();
-      await pageRoot(page).locator('.pagination').first().getByText('1', { exact: true }).click();
+      await pageRoot(page).locator(':is(.pagination, .pager)').first().getByText('1', { exact: true }).click();
       await expect(page).toHaveURL(/\?page=1$/);
       await expect(pageRoot(page).locator('.character-title').first()).toContainText(
         'Fixture Character 01',
@@ -530,7 +530,7 @@ test.describe('Chunithm v2 character parity', () => {
         'src',
         /CHU_UI_Character_0010_01_00\.webp$/,
       );
-      await pageRoot(page).locator('.card.card-btn').first().click();
+      await pageRoot(page).locator(':is(.card, .panel):is(.card-btn, .interactive-panel)').first().click();
       const dialog = page.getByRole('dialog');
       await expect(dialog).toBeVisible();
       await expect(dialog.locator('tbody tr').first()).toContainText('101');
@@ -544,7 +544,7 @@ test.describe('Chunithm v2 character parity', () => {
     }
     const [legacyAcquiredModal, reactAcquiredModal] = await Promise.all([
       legacyPage.getByRole('dialog').locator('.modal-content').screenshot({ animations: 'disabled', caret: 'hide' }),
-      reactPage.getByRole('dialog').locator('.modal-content').screenshot({ animations: 'disabled', caret: 'hide' }),
+      reactPage.getByRole('dialog').locator('.dialog-panel').screenshot({ animations: 'disabled', caret: 'hide' }),
     ]);
     await saveComparison(
       legacyAcquiredModal,
@@ -553,14 +553,14 @@ test.describe('Chunithm v2 character parity', () => {
       'character-acquired-modal',
     );
     const reactDialog = reactPage.getByRole('dialog');
-    await reactDialog.locator('button.btn-close').click();
+    await reactDialog.locator('button:is(.btn-close, .dismiss-button)').click();
     const closedReactModal = reactPage.locator('.chuni-v2-character-dialog');
     await expect(closedReactModal).toHaveCount(1);
     await expect.poll(() =>
       closedReactModal.evaluate((element) => getComputedStyle(element).animationName),
     ).toMatch(/chuni-v2-character-dialog-out/);
     await expect(closedReactModal).toHaveCount(0);
-    await pageRoot(reactPage).locator('.card.card-btn').first().click();
+    await pageRoot(reactPage).locator(':is(.card, .panel):is(.card-btn, .interactive-panel)').first().click();
     await expect(reactPage.getByRole('dialog')).toBeVisible();
 
     for (const page of [legacyPage, reactPage]) {
@@ -573,7 +573,7 @@ test.describe('Chunithm v2 character parity', () => {
       await pageRoot(page).locator('label[for="showAcquired"]').click();
       await pageRoot(page).locator('label[for="showUnacquired"]').click();
       await expect(pageRoot(page).locator('.character-title')).toHaveCount(6);
-      await pageRoot(page).locator('.card.card-btn').first().click();
+      await pageRoot(page).locator(':is(.card, .panel):is(.card-btn, .interactive-panel)').first().click();
       const dialog = page.getByRole('dialog');
       await expect(dialog).toBeVisible();
       await expect(dialog).toContainText('Fixture Character 25');
@@ -581,7 +581,7 @@ test.describe('Chunithm v2 character parity', () => {
     }
     const [legacyUnacquiredModal, reactUnacquiredModal] = await Promise.all([
       legacyPage.getByRole('dialog').locator('.modal-content').screenshot({ animations: 'disabled', caret: 'hide' }),
-      reactPage.getByRole('dialog').locator('.modal-content').screenshot({ animations: 'disabled', caret: 'hide' }),
+      reactPage.getByRole('dialog').locator('.dialog-panel').screenshot({ animations: 'disabled', caret: 'hide' }),
     ]);
     await saveComparison(
       legacyUnacquiredModal,

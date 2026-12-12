@@ -1,6 +1,6 @@
+import { ActionButton, DismissButton } from '@/components/shared/Actions';
 import {
   useEffect,
-  useMemo,
   useRef,
   useState,
   type ReactNode,
@@ -8,7 +8,7 @@ import {
 import DOMPurify from 'dompurify';
 import { marked } from 'marked';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
-import { Pagination as ThemedPagination } from '@/components/shared/Pagination';
+import { PagerItems, Pagination as ThemedPagination } from '@/components/shared/Pagination';
 import { confirm } from '@/components/shell/ConfirmDialog';
 import { api } from '@/lib/api/client';
 import { notice } from '@/lib/message';
@@ -202,17 +202,10 @@ function Pagination({
 }) {
   const { family } = useTheme();
   const totalPages = Math.max(1, Math.ceil(totalElements / PAGE_SIZE));
-  const pages = useMemo(() => {
-    const visible = Math.min(7, totalPages);
-    const half = Math.floor(visible / 2);
-    let start = Math.max(1, currentPage - half);
-    start = Math.min(start, Math.max(1, totalPages - visible + 1));
-    return Array.from({ length: visible }, (_, index) => start + index);
-  }, [currentPage, totalPages]);
 
   if (family === 'animal-island') {
     return (
-      <div className="admin-pagination-host user-select-none">
+      <div className="admin-pagination-host select-none">
         <ThemedPagination
           current={currentPage}
           pageSize={PAGE_SIZE}
@@ -224,19 +217,9 @@ function Pagination({
   }
 
   return (
-    <div className="admin-pagination-host user-select-none">
-      <ul className="pagination pagination-sm justify-content-center my-2 admin-pagination">
-        <li className={`page-item${currentPage === 1 ? ' disabled' : ''}`}>
-          <a className="page-link" onClick={() => currentPage > 1 && onChange(currentPage - 1)}>&nbsp;&lt;&nbsp;</a>
-        </li>
-        {pages.map((page) => (
-          <li className={`page-item${currentPage === page ? ' active' : ''}`} key={page}>
-            <a className="page-link" onClick={() => currentPage !== page && onChange(page)}>{page}</a>
-          </li>
-        ))}
-        <li className={`page-item${currentPage === totalPages ? ' disabled' : ''}`}>
-          <a className="page-link" onClick={() => currentPage < totalPages && onChange(currentPage + 1)}>&nbsp;&gt;&nbsp;</a>
-        </li>
+    <div className="admin-pagination-host select-none">
+      <ul className="pager pager-compact justify-center my-2 admin-pagination">
+        <PagerItems current={currentPage} totalPages={totalPages} onPageChange={onChange} />
       </ul>
     </div>
   );
@@ -275,7 +258,7 @@ function AdminDialog({
 }) {
   const contentClass = [
     'admin-dialog-content',
-    'compat-modal',
+    'app-dialog',
     'fixed',
     'grid',
     'w-full',
@@ -298,8 +281,8 @@ function AdminDialog({
             'sm:max-w-[500px]',
           ]
     ),
-    scrollable ? 'compat-scrollable' : '',
-    size === 'lg' ? 'compat-lg' : '',
+    scrollable ? 'scroll-dialog' : '',
+    size === 'lg' ? 'wide-dialog' : '',
     nested ? 'admin-dialog-content-nested' : '',
     fullscreen ? 'admin-impersonation-dialog' : '',
   ].filter(Boolean).join(' ');
@@ -320,7 +303,7 @@ function AdminDialog({
           event.preventDefault();
           initialFocusRef?.current?.focus();
         }}
-        overlayClassName={`admin-dialog-overlay modal-backdrop fade show${nested ? ' admin-dialog-overlay-nested' : ''}`}
+        overlayClassName={`admin-dialog-overlay dialog-shade${nested ? ' admin-dialog-overlay-nested' : ''}`}
         overlayUnstyled
         showCloseButton={false}
         style={{ gap: 0, padding: 0 }}
@@ -330,15 +313,15 @@ function AdminDialog({
           className={`flex flex-col${fullscreen ? '' : ' space-y-4'}`}
           style={scrollable ? { display: 'block', overflow: 'auto' } : undefined}
         >
-          <div className={`modal-header${headerClassName ? ` ${headerClassName}` : ''}`}>
+          <div className={`dialog-heading${headerClassName ? ` ${headerClassName}` : ''}`}>
             <DialogTitle asChild unstyled>
-              <h5 className={`modal-title${titleClassName ? ` ${titleClassName}` : ''}`}>{title}</h5>
+              <h5 className={`dialog-caption${titleClassName ? ` ${titleClassName}` : ''}`}>{title}</h5>
             </DialogTitle>
             {headerAction ?? (
-              <button type="button" className="btn-close shadow-none" aria-label="Close" onClick={onClose} />
+              <DismissButton type="button" aria-label="Close" onClick={onClose} />
             )}
           </div>
-          <div className={`modal-body${bodyClassName ? ` ${bodyClassName}` : ''}`}>{children}</div>
+          <div className={`dialog-body${bodyClassName ? ` ${bodyClassName}` : ''}`}>{children}</div>
         </main>
       </DialogContent>
     </Dialog>
@@ -362,15 +345,15 @@ function GameBanRow({
 }) {
   const [status, setStatus] = useState(String(game === 'ONGEKI' ? data.banStatus ?? 0 : data.banState ?? 0));
   return (
-    <div className={`input-group input-group-sm${game === 'ONGEKI' ? '' : ' mb-1'}`}>
-      <span className="input-group-text">{label}</span>
-      <select className="form-select" value={status} onChange={(event) => setStatus(event.target.value)}>
+    <div className={`field-group field-group-compact${game === 'ONGEKI' ? '' : ' mb-1'}`}>
+      <span className="field-addon">{label}</span>
+      <select className="choice-field" value={status} onChange={(event) => setStatus(event.target.value)}>
         <option value="0">0</option>
         <option value="1">1</option>
         <option value="2">2</option>
       </select>
-      <button type="button" className="btn btn-outline-primary" onClick={() => onSave(game, extId, status)}>保存</button>
-      <button type="button" className="btn btn-outline-danger" onClick={() => onDelete(game, extId)}>删除存档</button>
+      <ActionButton type="button" variant="outline-primary" onClick={() => onSave(game, extId, status)}>保存</ActionButton>
+      <ActionButton type="button" variant="outline-danger" onClick={() => onDelete(game, extId)}>删除存档</ActionButton>
     </div>
   );
 }
@@ -920,20 +903,20 @@ export function AdminPage() {
     <div className="admin-page">
       <h1 className="page-heading">管理员</h1>
 
-      <div className="row justify-content-start align-items-center g-1 mb-2">
-        <div className="col-auto">
+      <div className="flow-row justify-start items-center [--gutter:0.25rem] mb-2">
+        <div className="w-auto">
           <button type="button" className={`tab-selector${tab === 'users' ? ' tab-selector-active' : ''}`} onClick={() => setTab('users')}>用户</button>
         </div>
-        <div className="col-auto">
+        <div className="w-auto">
           <button type="button" className={`tab-selector${tab === 'keychips' ? ' tab-selector-active' : ''}`} onClick={() => setTab('keychips')}>Keychip</button>
         </div>
-        <div className="col-auto">
+        <div className="w-auto">
           <button type="button" className={`tab-selector${tab === 'eula' ? ' tab-selector-active' : ''}`} onClick={() => void loadEula()}>EULA</button>
         </div>
-        <div className="col-auto">
+        <div className="w-auto">
           <button type="button" className={`tab-selector${tab === 'playlogs' ? ' tab-selector-active' : ''}`} onClick={() => setTab('playlogs')}>游玩记录</button>
         </div>
-        <div className="col-auto">
+        <div className="w-auto">
           <button type="button" className={`tab-selector${tab === 'ongeki-events' ? ' tab-selector-active' : ''}`} onClick={() => setTab('ongeki-events')}>音击活动</button>
         </div>
       </div>
@@ -944,10 +927,10 @@ export function AdminPage() {
 
       {tab === 'users' && (
         <div>
-          <div className="row mb-2 g-1">
-            <div className="col-12 p-0">
-              <div className="input-group input-group-sm">
-                <select className="form-select flex-grow-0 w-auto" value={field} onChange={(event) => setField(event.target.value)}>
+          <div className="flow-row mb-2 [--gutter:0.25rem]">
+            <div className="w-full p-0">
+              <div className="field-group field-group-compact">
+                <select className="choice-field grow-0 w-auto" value={field} onChange={(event) => setField(event.target.value)}>
                   <option value="all">全部</option>
                   <option value="username">登录名</option>
                   <option value="name">昵称</option>
@@ -959,7 +942,7 @@ export function AdminPage() {
                 </select>
                 <input
                   type="text"
-                  className="form-control"
+                  className="field"
                   placeholder="搜索内容"
                   value={pattern}
                   onChange={(event) => setPattern(event.target.value)}
@@ -968,26 +951,26 @@ export function AdminPage() {
               </div>
             </div>
           </div>
-          <div className="row mb-2 g-1">
-            <div className="col-12 p-0">
-              <button type="button" className="btn btn-primary btn-sm w-100" onClick={() => void loadUsers(0, pattern, field)}>搜索</button>
+          <div className="flow-row mb-2 [--gutter:0.25rem]">
+            <div className="w-full p-0">
+              <ActionButton type="button" variant="primary" size="sm" className="w-full" onClick={() => void loadUsers(0, pattern, field)}>搜索</ActionButton>
             </div>
           </div>
-          {field === 'keychipId' && <p className="small text-secondary">查询 Keychip 绑定的 Aqua 账户，不包含未绑定账户的游戏资料。</p>}
-          <div className="row mb-2 g-1">
-            <div className="col-12 p-0">
-              <button type="button" className="btn btn-outline-primary btn-sm w-100" onClick={() => setCreateUserOpen(true)}>创建用户</button>
+          {field === 'keychipId' && <p className="fine-print text-subdued">查询 Keychip 绑定的 Aqua 账户，不包含未绑定账户的游戏资料。</p>}
+          <div className="flow-row mb-2 [--gutter:0.25rem]">
+            <div className="w-full p-0">
+              <ActionButton type="button" variant="outline-primary" size="sm" className="w-full" onClick={() => setCreateUserOpen(true)}>创建用户</ActionButton>
             </div>
           </div>
           {!loading && <Pagination currentPage={currentPage} totalElements={totalElements} onChange={(page) => void loadUsers(page - 1, pattern, field)} />}
           {users && (
-            <div className="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-2">
+            <div className="admin-user-grid flow-row *:w-full md:*:w-1/2 min-[75rem]:*:w-1/3 [--gutter:0.5rem]">
               {users.map((item) => (
-                <div className="col" key={item.user.id}>
-                  <div className="card h-100 card-btn user-select-none" onClick={() => openUser(item)}>
-                    <div className="card-header fw-bold">{item.user.id}.{item.user.username}</div>
-                    <div className="card-body small">
-                      <span className={`badge mb-1 ${isBanned(item) ? 'bg-danger' : 'bg-success'}`}>
+                <div key={item.user.id}>
+                  <div className="panel h-full interactive-panel select-none" onClick={() => openUser(item)}>
+                    <div className="panel-header font-bold">{item.user.id}.{item.user.username}</div>
+                    <div className="panel-body fine-print">
+                      <span className={`tag mb-1 ${isBanned(item) ? 'bg-destructive' : 'bg-success'}`}>
                         {isBanned(item) ? '已封禁' : '正常'}
                       </span>
                       <div>{item.user.name}</div>
@@ -1011,23 +994,23 @@ export function AdminPage() {
       )}
 
       {tab === 'eula' && (
-        <div className="row g-3">
-          <div className="col-12 col-lg-6">
-            <div className="card"><div className="card-body">
+        <div className="flow-row [--gutter:1rem]">
+          <div className="w-full min-[62rem]:w-1/2">
+            <div className="panel"><div className="panel-body">
               <h5>当前已发布版本 {eulaCurrent?.version}</h5>
-              <p className="text-secondary">{eulaCurrent?.title}</p>
-              <label className="form-label">草稿标题</label>
-              <input className="form-control mb-2" value={eulaDraftTitle} onChange={(event) => setEulaDraftTitle(event.target.value)} />
-              <label className="form-label">Markdown 正文</label>
-              <textarea className="form-control font-monospace" rows={20} value={eulaDraftContent} onChange={(event) => updateEulaContent(event.target.value)} />
-              <div className="d-flex gap-2 mt-2">
-                <button type="button" className="btn btn-outline-primary" onClick={() => void saveEulaDraft()}>保存草稿</button>
-                <button type="button" className="btn btn-danger" onClick={() => void publishEula()}>发布新版本</button>
+              <p className="text-subdued">{eulaCurrent?.title}</p>
+              <label className="field-label">草稿标题</label>
+              <input className="field mb-2" value={eulaDraftTitle} onChange={(event) => setEulaDraftTitle(event.target.value)} />
+              <label className="field-label">Markdown 正文</label>
+              <textarea className="field font-mono" rows={20} value={eulaDraftContent} onChange={(event) => updateEulaContent(event.target.value)} />
+              <div className="flex gap-2 mt-2">
+                <ActionButton type="button" variant="outline-primary" onClick={() => void saveEulaDraft()}>保存草稿</ActionButton>
+                <ActionButton type="button" variant="danger" onClick={() => void publishEula()}>发布新版本</ActionButton>
               </div>
             </div></div>
           </div>
-          <div className="col-12 col-lg-6">
-            <div className="card"><div className="card-body">
+          <div className="w-full min-[62rem]:w-1/2">
+            <div className="panel"><div className="panel-body">
               <h5>安全预览</h5>
               <article dangerouslySetInnerHTML={{ __html: eulaPreview }} />
             </div></div>
@@ -1037,26 +1020,26 @@ export function AdminPage() {
 
       {tab === 'keychips' && (
         <div>
-          <div className="input-group input-group-sm mb-2">
+          <div className="field-group field-group-compact mb-2">
             <input
               type="text"
-              className="form-control"
+              className="field"
               placeholder="按 Keychip ID 搜索"
               value={keychipPattern}
               onChange={(event) => setKeychipPattern(event.target.value)}
               onKeyUp={(event) => event.key === 'Enter' && void loadKeychips(0, keychipPattern)}
             />
-            <button type="button" className="btn btn-primary" onClick={() => void loadKeychips(0, keychipPattern)}>搜索</button>
+            <ActionButton type="button" variant="primary" onClick={() => void loadKeychips(0, keychipPattern)}>搜索</ActionButton>
           </div>
-          <div className="input-group input-group-sm mb-2">
-            <input type="text" className="form-control" placeholder="Keychip ID" value={newKeychipId} onChange={(event) => setNewKeychipId(event.target.value)} />
-            <input type="text" className="form-control" placeholder="店铺名 (可选)" value={newKeychipPlace} onChange={(event) => setNewKeychipPlace(event.target.value)} />
-            <button type="button" className="btn btn-primary" onClick={() => void addKeychip()}>添加</button>
+          <div className="field-group field-group-compact mb-2">
+            <input type="text" className="field" placeholder="Keychip ID" value={newKeychipId} onChange={(event) => setNewKeychipId(event.target.value)} />
+            <input type="text" className="field" placeholder="店铺名 (可选)" value={newKeychipPlace} onChange={(event) => setNewKeychipPlace(event.target.value)} />
+            <ActionButton type="button" variant="primary" onClick={() => void addKeychip()}>添加</ActionButton>
           </div>
           {keychips && (
-            <div className="card mb-4">
-              <div className="table-responsive">
-                <table className="table table-sm table-hover small mb-0 align-middle">
+            <div className="panel mb-6">
+              <div className="table-scroll">
+                <table className="data-table dense-table highlight-rows fine-print mb-0 align-middle">
                   <thead><tr><th>ID</th><th>Keychip</th><th>用户</th><th>店铺名</th><th>白名单</th><th /></tr></thead>
                   <tbody>
                     {keychips.map((keychip) => (
@@ -1066,17 +1049,17 @@ export function AdminPage() {
                         <td>{keychip.user?.name ?? '-'}</td>
                         <td>{keychip.placeName}</td>
                         <td>
-                          <span className={`badge rounded-pill ${keychip.whiteListed ? 'bg-success' : 'bg-secondary'}`}>
+                          <span className={`tag rounded-full ${keychip.whiteListed ? 'bg-success' : 'bg-subdued'}`}>
                             {keychip.whiteListed ? '已加白' : '未加白'}
                           </span>
                         </td>
                         <td className="text-end">
-                          <button type="button" className="btn btn-outline-primary btn-sm me-1" onClick={() => void toggleWhiteList(keychip.keychipId)}>切换白名单</button>
-                          <button type="button" className="btn btn-outline-danger btn-sm" onClick={() => void deleteKeychip(keychip.id)}>删除</button>
+                          <ActionButton type="button" variant="outline-primary" size="sm" className="me-1" onClick={() => void toggleWhiteList(keychip.keychipId)}>切换白名单</ActionButton>
+                          <ActionButton type="button" variant="outline-danger" size="sm" onClick={() => void deleteKeychip(keychip.id)}>删除</ActionButton>
                         </td>
                       </tr>
                     ))}
-                    {keychips.length === 0 && <tr><td colSpan={6} className="text-center text-secondary">暂无数据</td></tr>}
+                    {keychips.length === 0 && <tr><td colSpan={6} className="text-center text-subdued">暂无数据</td></tr>}
                   </tbody>
                 </table>
               </div>
@@ -1087,104 +1070,104 @@ export function AdminPage() {
       )}
 
       <AdminDialog open={createUserOpen} onClose={() => setCreateUserOpen(false)} title="创建用户">
-        <div className="d-grid gap-2">
-          <input type="text" className="form-control form-control-sm" placeholder="登录名" value={createUsername} onChange={(event) => setCreateUsername(event.target.value)} />
-          <input type="text" className="form-control form-control-sm" placeholder="昵称" value={createName} onChange={(event) => setCreateName(event.target.value)} />
-          <input type="email" className="form-control form-control-sm" placeholder="电子邮箱" value={createEmail} onChange={(event) => setCreateEmail(event.target.value)} />
-          <input type="password" className="form-control form-control-sm" placeholder="密码" value={createPassword} onChange={(event) => setCreatePassword(event.target.value)} />
-          <button
+        <div className="grid gap-2">
+          <input type="text" className="field field-compact" placeholder="登录名" value={createUsername} onChange={(event) => setCreateUsername(event.target.value)} />
+          <input type="text" className="field field-compact" placeholder="昵称" value={createName} onChange={(event) => setCreateName(event.target.value)} />
+          <input type="email" className="field field-compact" placeholder="电子邮箱" value={createEmail} onChange={(event) => setCreateEmail(event.target.value)} />
+          <input type="password" className="field field-compact" placeholder="密码" value={createPassword} onChange={(event) => setCreatePassword(event.target.value)} />
+          <ActionButton
             type="button"
-            className={`btn btn-primary btn-sm${creatingUser ? ' disabled' : ''}`}
+            variant="primary" size="sm" disabled={creatingUser}
             onClick={() => {
               void createUser();
               setCreateUserOpen(false);
             }}
-          >创建</button>
+          >创建</ActionButton>
         </div>
       </AdminDialog>
 
       <AdminDialog open={selectedItem !== null} onClose={closeUser} title={selectedUsername} scrollable>
         {selectedItem && (
           <>
-            <div className="table-responsive mb-3">
-              <table className="table table-sm small mb-0 align-middle"><tbody>
+            <div className="table-scroll mb-4">
+              <table className="data-table dense-table fine-print mb-0 align-middle"><tbody>
                 <tr>
-                  <th className="text-nowrap text-secondary fw-normal">ID</th><td>{selectedItem.user.id}</td>
-                  <th className="text-nowrap text-secondary fw-normal">登录名</th><td>{selectedItem.user.username}</td>
+                  <th className="truncate text-subdued font-normal">ID</th><td>{selectedItem.user.id}</td>
+                  <th className="truncate text-subdued font-normal">登录名</th><td>{selectedItem.user.username}</td>
                 </tr>
                 <tr>
-                  <th className="text-nowrap text-secondary fw-normal">昵称</th><td>{selectedItem.user.name}</td>
-                  <th className="text-nowrap text-secondary fw-normal">邮箱</th><td className="text-break">{selectedItem.user.email}</td>
+                  <th className="truncate text-subdued font-normal">昵称</th><td>{selectedItem.user.name}</td>
+                  <th className="truncate text-subdued font-normal">邮箱</th><td className="wrap-anywhere">{selectedItem.user.email}</td>
                 </tr>
                 <tr>
-                  <th className="text-nowrap text-secondary fw-normal">注册时间</th><td>{formatJoinedAt(selectedProfile?.joinedAt)}</td>
-                  <th className="text-nowrap text-secondary fw-normal">两步验证</th>
-                  <td><span className={`badge rounded-pill ${selectedProfile?.totpEnabled ? 'bg-success' : 'bg-secondary'}`}>{selectedProfile?.totpEnabled ? '已启用' : '未启用'}</span></td>
+                  <th className="truncate text-subdued font-normal">注册时间</th><td>{formatJoinedAt(selectedProfile?.joinedAt)}</td>
+                  <th className="truncate text-subdued font-normal">两步验证</th>
+                  <td><span className={`tag rounded-full ${selectedProfile?.totpEnabled ? 'bg-success' : 'bg-subdued'}`}>{selectedProfile?.totpEnabled ? '已启用' : '未启用'}</span></td>
                 </tr>
                 <tr>
-                  <th className="text-nowrap text-secondary fw-normal">角色</th>
+                  <th className="truncate text-subdued font-normal">角色</th>
                   <td>{selectedItem.user.roles?.length ? selectedItem.user.roles.map((role) => role.name).join('、') : '—'}</td>
-                  <th className="text-nowrap text-secondary fw-normal">关联账户</th>
+                  <th className="truncate text-subdued font-normal">关联账户</th>
                   <td>
                     {selectedItem.user.oauth2s?.length
-                      ? selectedItem.user.oauth2s.map((oauth) => <div className="text-break" key={oauth.id}>{oauth.provider}：{oauth.email}</div>)
+                      ? selectedItem.user.oauth2s.map((oauth) => <div className="wrap-anywhere" key={oauth.id}>{oauth.provider}：{oauth.email}</div>)
                       : '—'}
                   </td>
                 </tr>
                 <tr>
-                  <th className="text-nowrap text-secondary fw-normal">EULA 当前版本</th><td>{selectedProfile?.eulaStatus?.currentVersion ?? '—'}</td>
-                  <th className="text-nowrap text-secondary fw-normal">用户同意版本</th>
+                  <th className="truncate text-subdued font-normal">EULA 当前版本</th><td>{selectedProfile?.eulaStatus?.currentVersion ?? '—'}</td>
+                  <th className="truncate text-subdued font-normal">用户同意版本</th>
                   <td>
                     {selectedProfile?.eulaStatus?.acceptedVersion ?? '未同意'}
-                    {selectedProfile?.eulaStatus?.required && <span className="badge bg-warning text-dark ms-1">需要重新同意</span>}
+                    {selectedProfile?.eulaStatus?.required && <span className="tag bg-warning text-dark ms-1">需要重新同意</span>}
                   </td>
                 </tr>
               </tbody></table>
             </div>
-            <div className="fw-bold small mb-1">卡片与游戏档案</div>
-            <div className="table-responsive mb-3">
-              <table className="table table-sm small mb-0 align-middle">
-                <thead><tr><th className="text-nowrap">ExtId</th><th className="text-nowrap">Access Code</th><th className="text-nowrap">关联 Access Code</th><th className="text-nowrap">默认</th><th className="text-nowrap">CHUNITHM</th><th className="text-nowrap">O.N.G.E.K.I.</th><th className="text-nowrap">maimai DX</th></tr></thead>
+            <div className="font-bold fine-print mb-1">卡片与游戏档案</div>
+            <div className="table-scroll mb-4">
+              <table className="data-table dense-table fine-print mb-0 align-middle">
+                <thead><tr><th className="truncate">ExtId</th><th className="truncate">Access Code</th><th className="truncate">关联 Access Code</th><th className="truncate">默认</th><th className="truncate">CHUNITHM</th><th className="truncate">O.N.G.E.K.I.</th><th className="truncate">maimai DX</th></tr></thead>
                 <tbody>
                   {selectedItem.gameProfiles.map((profile, index) => (
                     <tr key={`${profile.card?.extId ?? 'card'}-${index}`}>
-                      <td className="text-nowrap">{profile.card?.extId}</td>
-                      <td className="text-nowrap font-monospace">{profile.card?.luid}</td>
-                      <td className="font-monospace">
+                      <td className="truncate">{profile.card?.extId}</td>
+                      <td className="truncate font-mono">{profile.card?.luid}</td>
+                      <td className="font-mono">
                         {profile.card?.cardExternalList?.length
-                          ? profile.card.cardExternalList.map((external) => <div className="text-nowrap" key={external.id}>{external.luid}</div>)
-                          : <span className="text-secondary">—</span>}
+                          ? profile.card.cardExternalList.map((external) => <div className="truncate" key={external.id}>{external.luid}</div>)
+                          : <span className="text-subdued">—</span>}
                       </td>
                       <td>{profile.card?.default ? '✓' : ''}</td>
-                      <td>{profile.chusan ? <>{profile.chusan.userName} <span className="text-secondary">({formatRating(profile.chusan.playerRating)})</span></> : <span className="text-secondary">—</span>}</td>
-                      <td>{profile.ongeki ? <>{profile.ongeki.userName} <span className="text-secondary">({formatRating(profile.ongeki.playerRating)})</span></> : <span className="text-secondary">—</span>}</td>
-                      <td>{profile.maimai2 ? <>{profile.maimai2.userName} <span className="text-secondary">({profile.maimai2.playerRating})</span></> : <span className="text-secondary">—</span>}</td>
+                      <td>{profile.chusan ? <>{profile.chusan.userName} <span className="text-subdued">({formatRating(profile.chusan.playerRating)})</span></> : <span className="text-subdued">—</span>}</td>
+                      <td>{profile.ongeki ? <>{profile.ongeki.userName} <span className="text-subdued">({formatRating(profile.ongeki.playerRating)})</span></> : <span className="text-subdued">—</span>}</td>
+                      <td>{profile.maimai2 ? <>{profile.maimai2.userName} <span className="text-subdued">({profile.maimai2.playerRating})</span></> : <span className="text-subdued">—</span>}</td>
                     </tr>
                   ))}
-                  {!selectedItem.gameProfiles.length && <tr><td colSpan={7} className="text-center text-secondary">未绑定卡片</td></tr>}
+                  {!selectedItem.gameProfiles.length && <tr><td colSpan={7} className="text-center text-subdued">未绑定卡片</td></tr>}
                 </tbody>
               </table>
             </div>
-            <button
+            <ActionButton
               type="button"
-              className="btn btn-primary btn-sm mb-2 me-1"
+              variant="primary" size="sm" className="mb-2 me-1"
               disabled={loginAsPending || impersonation !== null}
               aria-busy={loginAsPending}
               onClick={() => loginAs(selectedUsername)}
-            >夺舍</button>
+            >夺舍</ActionButton>
             {!isAdminTarget(selectedItem) && (
-              <button type="button" className={`btn btn-sm mb-2 me-1 ${isBanned(selectedItem) ? 'btn-success' : 'btn-danger'}`} onClick={() => void setAccountBan(selectedItem, !isBanned(selectedItem))}>
+              <ActionButton type="button" size="sm" variant={isBanned(selectedItem) ? 'success' : 'danger'} className="mb-2 me-1" onClick={() => void setAccountBan(selectedItem, !isBanned(selectedItem))}>
                 {isBanned(selectedItem) ? '解除封禁' : '封禁账户'}
-              </button>
+              </ActionButton>
             )}
-            <button type="button" className="btn btn-outline-warning btn-sm mb-2 me-1" onClick={() => void revokeSessions(selectedUsername)}>撤销全部会话</button>
-            {selectedProfile?.totpEnabled && <button type="button" className="btn btn-outline-danger btn-sm mb-2 me-1" onClick={() => void resetTotp(selectedUsername)}>重置两步验证</button>}
-            <button type="button" className="btn btn-outline-secondary btn-sm mb-2" onClick={() => openRawJson(selectedItem)}>原始 JSON</button>
+            <ActionButton type="button" variant="outline-warning" size="sm" className="mb-2 me-1" onClick={() => void revokeSessions(selectedUsername)}>撤销全部会话</ActionButton>
+            {selectedProfile?.totpEnabled && <ActionButton type="button" variant="outline-danger" size="sm" className="mb-2 me-1" onClick={() => void resetTotp(selectedUsername)}>重置两步验证</ActionButton>}
+            <ActionButton type="button" variant="outline-secondary" size="sm" className="mb-2" onClick={() => openRawJson(selectedItem)}>原始 JSON</ActionButton>
             <hr className="my-2" />
-            <div className="fw-bold small mb-1">游戏封禁与删档</div>
+            <div className="font-bold fine-print mb-1">游戏封禁与删档</div>
             {selectedItem.gameProfiles.map((profile, index) => (
-              <div className="border rounded p-2 mb-2" key={`ops-${profile.card.extId}-${index}`}>
-                <div className="small fw-bold mb-1">ExtId {profile.card.extId}</div>
+              <div className="border rounded-md p-2 mb-2" key={`ops-${profile.card.extId}-${index}`}>
+                <div className="fine-print font-bold mb-1">ExtId {profile.card.extId}</div>
                 {profile.chusan && <GameBanRow data={profile.chusan} extId={profile.card.extId} game="CHUSAN" label="Chusan" onSave={(game, extId, status) => void setGameBan(selectedUsername, game, extId, status)} onDelete={(game, extId) => void deleteGameSave(selectedUsername, game, extId)} />}
                 {profile.maimai2 && <GameBanRow data={profile.maimai2} extId={profile.card.extId} game="MAIMAI2" label="Maimai2" onSave={(game, extId, status) => void setGameBan(selectedUsername, game, extId, status)} onDelete={(game, extId) => void deleteGameSave(selectedUsername, game, extId)} />}
                 {profile.ongeki && <GameBanRow data={profile.ongeki} extId={profile.card.extId} game="ONGEKI" label="Ongeki" onSave={(game, extId, status) => void setGameBan(selectedUsername, game, extId, status)} onDelete={(game, extId) => void deleteGameSave(selectedUsername, game, extId)} />}
@@ -1192,33 +1175,33 @@ export function AdminPage() {
             ))}
             {Boolean(selectedProfile?.passkeys?.length || selectedProfile?.oauthIdentities?.length) && (
               <>
-                <div className="fw-bold small mb-1">凭据恢复</div>
-                {selectedProfile?.passkeys?.map((passkey) => <button type="button" className="btn btn-outline-danger btn-sm me-1 mb-1" key={passkey.id} onClick={() => void deletePasskey(selectedUsername, passkey.id)}>删除 Passkey：{passkey.nick}</button>)}
-                {selectedProfile?.oauthIdentities?.map((oauth) => <button type="button" className="btn btn-outline-danger btn-sm me-1 mb-1" key={oauth.id} onClick={() => void deleteOauth(selectedUsername, oauth.id)}>解绑 {oauth.provider}：{oauth.email}</button>)}
+                <div className="font-bold fine-print mb-1">凭据恢复</div>
+                {selectedProfile?.passkeys?.map((passkey) => <ActionButton type="button" variant="outline-danger" size="sm" className="me-1 mb-1" key={passkey.id} onClick={() => void deletePasskey(selectedUsername, passkey.id)}>删除 Passkey：{passkey.nick}</ActionButton>)}
+                {selectedProfile?.oauthIdentities?.map((oauth) => <ActionButton type="button" variant="outline-danger" size="sm" className="me-1 mb-1" key={oauth.id} onClick={() => void deleteOauth(selectedUsername, oauth.id)}>解绑 {oauth.provider}：{oauth.email}</ActionButton>)}
               </>
             )}
             <hr className="my-2" />
-            <div className="fw-bold small mb-1">卡片操作</div>
-            <div className="input-group input-group-sm mb-2">
-              <input type="text" className="form-control" placeholder="卡号 (Access Code)" value={cardAccessCode} onChange={(event) => setCardAccessCode(event.target.value)} />
-              <button type="button" className="btn btn-outline-primary" onClick={() => void cardOperation('api/admin/bindCard', { userName: selectedUsername, accessCode: cardAccessCode })}>绑定</button>
-              <button type="button" className="btn btn-outline-danger" onClick={() => void cardOperation('api/admin/unbindCard', { userName: selectedUsername, accessCode: cardAccessCode })}>解绑</button>
+            <div className="font-bold fine-print mb-1">卡片操作</div>
+            <div className="field-group field-group-compact mb-2">
+              <input type="text" className="field" placeholder="卡号 (Access Code)" value={cardAccessCode} onChange={(event) => setCardAccessCode(event.target.value)} />
+              <ActionButton type="button" variant="outline-primary" onClick={() => void cardOperation('api/admin/bindCard', { userName: selectedUsername, accessCode: cardAccessCode })}>绑定</ActionButton>
+              <ActionButton type="button" variant="outline-danger" onClick={() => void cardOperation('api/admin/unbindCard', { userName: selectedUsername, accessCode: cardAccessCode })}>解绑</ActionButton>
             </div>
-            <div className="input-group input-group-sm mb-2">
-              <input type="text" className="form-control" placeholder="ExtId" value={cardExtId} onChange={(event) => setCardExtId(event.target.value)} />
-              <button type="button" className="btn btn-outline-primary" onClick={() => void bindCardViaExtId(selectedUsername)}>通过ExtId绑定</button>
+            <div className="field-group field-group-compact mb-2">
+              <input type="text" className="field" placeholder="ExtId" value={cardExtId} onChange={(event) => setCardExtId(event.target.value)} />
+              <ActionButton type="button" variant="outline-primary" onClick={() => void bindCardViaExtId(selectedUsername)}>通过ExtId绑定</ActionButton>
             </div>
-            <div className="input-group input-group-sm mb-2">
-              <input type="text" className="form-control" placeholder="旧卡号" value={oldAccessCode} onChange={(event) => setOldAccessCode(event.target.value)} />
-              <input type="text" className="form-control" placeholder="新卡号" value={newAccessCode} onChange={(event) => setNewAccessCode(event.target.value)} />
-              <button type="button" className="btn btn-outline-primary" onClick={() => void cardOperation('api/admin/changeAccessCode', { userName: selectedUsername, accessCode: oldAccessCode, newAccessCode })}>变更卡号</button>
+            <div className="field-group field-group-compact mb-2">
+              <input type="text" className="field" placeholder="旧卡号" value={oldAccessCode} onChange={(event) => setOldAccessCode(event.target.value)} />
+              <input type="text" className="field" placeholder="新卡号" value={newAccessCode} onChange={(event) => setNewAccessCode(event.target.value)} />
+              <ActionButton type="button" variant="outline-primary" onClick={() => void cardOperation('api/admin/changeAccessCode', { userName: selectedUsername, accessCode: oldAccessCode, newAccessCode })}>变更卡号</ActionButton>
             </div>
             {(selectedProfile?.cards ?? []).map((card) => (
-              <div className="border rounded p-2 mb-2 small" key={card.extId}>
-                <div className="fw-bold">ExtId {card.extId} {card.defaultCard ? '（默认）' : ''}</div>
-                <button type="button" className="btn btn-outline-primary btn-sm me-1" onClick={() => void setDefaultCard(selectedUsername, card.extId)}>设为默认</button>
-                <button type="button" className="btn btn-outline-danger btn-sm me-1" onClick={() => void unbindCardByExtId(selectedUsername, card.extId)}>按 ExtId 解绑</button>
-                {(card.externalLuids ?? []).map((luid) => <button type="button" className="btn btn-outline-danger btn-sm me-1" key={luid} onClick={() => void removeExternal(selectedUsername, card.extId, luid)}>删除 {luid}</button>)}
+              <div className="border rounded-md p-2 mb-2 fine-print" key={card.extId}>
+                <div className="font-bold">ExtId {card.extId} {card.defaultCard ? '（默认）' : ''}</div>
+                <ActionButton type="button" variant="outline-primary" size="sm" className="me-1" onClick={() => void setDefaultCard(selectedUsername, card.extId)}>设为默认</ActionButton>
+                <ActionButton type="button" variant="outline-danger" size="sm" className="me-1" onClick={() => void unbindCardByExtId(selectedUsername, card.extId)}>按 ExtId 解绑</ActionButton>
+                {(card.externalLuids ?? []).map((luid) => <ActionButton type="button" variant="outline-danger" size="sm" className="me-1" key={luid} onClick={() => void removeExternal(selectedUsername, card.extId, luid)}>删除 {luid}</ActionButton>)}
               </div>
             ))}
           </>
@@ -1236,21 +1219,21 @@ export function AdminPage() {
         size="lg"
         nested
       >
-        <pre className="json-view small mb-0" dangerouslySetInnerHTML={{ __html: rawJson ?? '' }} />
+        <pre className="json-view fine-print mb-0" dangerouslySetInnerHTML={{ __html: rawJson ?? '' }} />
       </AdminDialog>
 
       <AdminDialog
         bodyClassName="p-0"
         fullscreen
         headerAction={(
-          <button
+          <ActionButton
             ref={impersonationCloseButtonRef}
             type="button"
-            className="btn btn-sm btn-outline-danger"
+            size="sm" variant="outline-danger"
             onClick={closeImpersonation}
-          >返回管理员账户</button>
+          >返回管理员账户</ActionButton>
         )}
-        headerClassName="py-2 d-flex align-items-center"
+        headerClassName="py-2 flex items-center"
         initialFocusRef={impersonationCloseButtonRef}
         onClose={closeImpersonation}
         open={impersonation !== null}

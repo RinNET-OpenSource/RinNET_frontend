@@ -1,3 +1,5 @@
+import { ActionButton, DismissButton } from '@/components/shared/Actions';
+import { Inbox, ListFilter, LockKeyhole, Package, Search, TriangleAlert, X } from 'lucide-react';
 import { useEffect, useMemo, useState, type KeyboardEvent } from 'react';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 import { api } from '@/lib/api/client';
@@ -101,39 +103,37 @@ function ExchangeConfirmDialog({
     <Dialog open={item !== null} onOpenChange={(open) => !open && onCancel()}>
       <DialogContent
         aria-describedby={undefined}
-        className="maimai2-point-exchange-confirm-dialog d-block modal fade show"
+        className="maimai2-point-exchange-confirm-dialog block dialog-viewport"
         onOpenAutoFocus={(event) => event.preventDefault()}
         onInteractOutside={(event) => event.preventDefault()}
-        overlayClassName="maimai2-point-exchange-confirm-overlay modal-backdrop fade show"
+        overlayClassName="maimai2-point-exchange-confirm-overlay dialog-shade"
         overlayUnstyled
         showCloseButton={false}
         unstyled
       >
-        <div className="modal-dialog modal-lg modal-dialog-centered">
-          <div className="modal-content">
-            <div className="modal-header bg-dark text-light border-secondary">
+        <div className="dialog-frame wide-frame centered-frame">
+          <div className="dialog-panel">
+            <div className="dialog-heading bg-dark text-light border-subdued">
               <DialogTitle asChild unstyled>
-                <h5 className="modal-title">确认兑换</h5>
+                <h5 className="dialog-caption">确认兑换</h5>
               </DialogTitle>
-              <button
-                type="button"
-                className="btn-close btn-close-white"
+              <DismissButton
                 aria-label="Close"
                 onClick={onCancel}
               />
             </div>
-            <div className="modal-body bg-dark text-light">
+            <div className="dialog-body bg-dark text-light">
               {item && (
                 <div className="exchange-confirm">
-                  <div className="d-flex align-items-center mb-4">
-                    <div className="flex-shrink-0 me-3">
-                      <div className="placeholder-image d-flex justify-content-center align-items-center bg-dark border-secondary rounded">
-                        <i className="bi bi-box-seam fs-2 text-secondary" />
+                  <div className="flex items-center mb-6">
+                    <div className="shrink-0 me-4">
+                      <div className="placeholder-image flex justify-center items-center bg-dark border-subdued rounded-md">
+                        <Package size="1em" className="text-[2rem] text-subdued" />
                       </div>
                     </div>
-                    <div className="flex-grow-1">
+                    <div className="grow">
                       <h5 className="mb-1">{item.name}</h5>
-                      <p className="small text-secondary mb-0">
+                      <p className="fine-print text-subdued mb-0">
                         {item.description.split('\n').map((line, index, lines) => (
                           <span key={`${line}-${index}`}>
                             {line}
@@ -143,39 +143,39 @@ function ExchangeConfirmDialog({
                       </p>
                     </div>
                   </div>
-                  <div className="info-row d-flex justify-content-between mb-2 p-2 bg-dark border-secondary rounded">
+                  <div className="info-row flex justify-between mb-2 p-2 bg-dark border-subdued rounded-md">
                     <span>兑换数量:</span>
-                    <span className="fw-bold">{item.itemCount} 个</span>
+                    <span className="font-bold">{item.itemCount} 个</span>
                   </div>
-                  <div className="info-row d-flex justify-content-between mb-2 p-2 bg-dark border-secondary rounded">
+                  <div className="info-row flex justify-between mb-2 p-2 bg-dark border-subdued rounded-md">
                     <span>需要点数:</span>
-                    <span className="fw-bold text-warning">{item.costPoints} 点</span>
+                    <span className="font-bold text-warning">{item.costPoints} 点</span>
                   </div>
                   {item.stockCount >= 0 && (
-                    <div className="info-row d-flex justify-content-between mb-2 p-2 bg-dark border-secondary rounded">
+                    <div className="info-row flex justify-between mb-2 p-2 bg-dark border-subdued rounded-md">
                       <span>库存:</span>
-                      <span className="fw-bold">{item.exchangedCount} / {item.stockCount}</span>
+                      <span className="font-bold">{item.exchangedCount} / {item.stockCount}</span>
                     </div>
                   )}
-                  <div className="info-row d-flex justify-content-between p-2 bg-dark border-secondary rounded">
+                  <div className="info-row flex justify-between p-2 bg-dark border-subdued rounded-md">
                     <span>兑换后剩余:</span>
-                    <span className="fw-bold text-danger">{points - item.costPoints} 点</span>
+                    <span className="font-bold text-destructive">{points - item.costPoints} 点</span>
                   </div>
-                  <div className="alert alert-warning mt-3 mb-0" role="alert">
-                    <i className="bi bi-exclamation-triangle-fill me-2" />
+                  <div className="notice notice-warning mt-4 mb-0" role="alert">
+                    <TriangleAlert size="1em" className="me-2" />
                     确认使用 {item.costPoints} 任务点数兑换此物品吗？
                   </div>
                 </div>
               )}
             </div>
-            <div className="modal-footer bg-dark border-secondary">
-              <button type="button" className="btn btn-outline-secondary" onClick={onCancel}>
+            <div className="dialog-actions bg-dark border-subdued">
+              <ActionButton type="button" variant="outline-secondary" onClick={onCancel}>
                 取消
-              </button>
+              </ActionButton>
               {item && (
-                <button type="button" className="btn btn-success" onClick={onConfirm}>
+                <ActionButton type="button" variant="success" onClick={onConfirm}>
                   确认兑换
-                </button>
+                </ActionButton>
               )}
             </div>
           </div>
@@ -334,26 +334,26 @@ export function Maimai2PointExchangesPanel({ onClose }: { onClose?: () => void }
   }
 
   return (
-    <div className="maimai2-point-exchanges-page container-fluid mt-3">
-      <div className="row mb-3">
-        <div className="col-12">
-          <div className="card bg-dark border-secondary">
-            <div className="card-header bg-dark text-light border-secondary d-flex justify-content-between align-items-center">
+    <div className="maimai2-point-exchanges-page w-full px-3 mt-4">
+      <div className="flow-row mb-4">
+        <div className="w-full">
+          <div className="panel bg-dark border-subdued">
+            <div className="panel-header bg-dark text-light border-subdued flex justify-between items-center">
               <h4 className="mb-0">任务点数兑换 - 舞萌DX</h4>
-              <button
+              <ActionButton
                 type="button"
-                className="btn btn-sm btn-outline-danger btn-outline-secondary"
+                size="sm" variant="outline-danger"
                 onClick={() => onClose?.()}
               >
-                <i className="bi bi-x-lg" /> 关闭
-              </button>
+                <X size="1em" /> 关闭
+              </ActionButton>
             </div>
-            <div className="card-body">
-              <div className="row align-items-end">
-                <div className="col-md-6">
-                  <label className="form-label text-light fw-bold">物品类型筛选</label>
+            <div className="panel-body">
+              <div className="flow-row items-end">
+                <div className="md:w-1/2">
+                  <label className="field-label text-light font-bold">物品类型筛选</label>
                   <select
-                    className="form-select bg-dark text-light border-secondary"
+                    className="choice-field bg-dark text-light border-subdued"
                     value={filterItemType ?? ''}
                     onChange={(event) => {
                       const type = event.target.value === '' ? null : Number(event.target.value);
@@ -367,18 +367,18 @@ export function Maimai2PointExchangesPanel({ onClose }: { onClose?: () => void }
                     ))}
                   </select>
                 </div>
-                <div className="col-md-6 text-end text-light">
-                  <span className="me-3">我的可用任务点数: <span>{points.availablePoints}</span></span>
+                <div className="md:w-1/2 text-end text-light">
+                  <span className="me-4">我的可用任务点数: <span>{points.availablePoints}</span></span>
                 </div>
               </div>
-              <div className="row align-items-end mt-2">
-                <div className="col-md-8">
-                  <label className="form-label text-light fw-bold">物品名称/描述搜索</label>
-                  <div className="input-group">
-                    <span className="input-group-text bg-dark text-light border-secondary"><i className="bi bi-search" /></span>
+              <div className="flow-row items-end mt-2">
+                <div className="md:w-2/3">
+                  <label className="field-label text-light font-bold">物品名称/描述搜索</label>
+                  <div className="field-group">
+                    <span className="field-addon bg-dark text-light border-subdued"><Search size="1em" /></span>
                     <input
                       type="text"
-                      className="form-control bg-dark text-light border-secondary"
+                      className="field bg-dark text-light border-subdued"
                       placeholder="输入物品名称或描述关键字..."
                       value={searchKeyword}
                       onChange={(event) => setSearchKeyword(event.target.value)}
@@ -386,21 +386,21 @@ export function Maimai2PointExchangesPanel({ onClose }: { onClose?: () => void }
                     />
                   </div>
                 </div>
-                <div className="col-md-4 d-flex align-items-end">
-                  <div className="form-check form-switch hide-completed-toggle">
+                <div className="md:w-1/3 flex items-end">
+                  <div className="check-row switch-row hide-completed-toggle">
                     <input
-                      className="form-check-input"
+                      className="check-input"
                       type="checkbox"
                       role="switch"
                       id="onlyEnable"
                       checked={onlyEnable}
                       onChange={(event) => setOnlyEnable(event.target.checked)}
                     />
-                    <label className="form-check-label" htmlFor="onlyEnable">只显示允许兑换的</label>
+                    <label className="check-label" htmlFor="onlyEnable">只显示允许兑换的</label>
                   </div>
-                  <button className="btn btn-outline-primary w-50" onClick={applyFilter}>
-                    <i className="bi bi-filter" /> 应用筛选
-                  </button>
+                  <ActionButton variant="outline-primary" className="w-1/2" onClick={applyFilter}>
+                    <ListFilter size="1em" /> 应用筛选
+                  </ActionButton>
                 </div>
               </div>
             </div>
@@ -408,56 +408,56 @@ export function Maimai2PointExchangesPanel({ onClose }: { onClose?: () => void }
         </div>
       </div>
 
-      <div className="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 row-cols-xl-5 g-4 mb-3">
+      <div className="flow-row *:w-full min-[36rem]:*:w-1/2 md:*:w-1/3 min-[62rem]:*:w-1/4 min-[75rem]:*:w-1/5 [--gutter:1.5rem] mb-4">
         {items.map((item) => (
-          <div className={`col ${cardSizeClass(item)}`} key={item.id}>
-            <div className="card h-100 bg-dark text-light border-secondary exchange-card">
+          <div className={cardSizeClass(item)} key={item.id}>
+            <div className="panel h-full bg-dark text-light border-subdued exchange-card">
               <div
-                className="card-img-top d-flex justify-content-center align-items-center p-3 bg-dark"
+                className="panel-cover flex justify-center items-center p-4 bg-dark"
                 style={{ minHeight: 120, height: 140 }}
               >
                 {enableImages ? (
                   <img
                     src={exchangeImage(item)}
-                    className="img-fluid exchange-item-img"
+                    className="max-w-full h-auto exchange-item-img"
                     style={{ maxWidth: '100%', maxHeight: '100%', width: 'auto', height: 'auto', objectFit: 'contain' }}
                     alt={item.name}
                   />
                 ) : (
                   <div
-                    className="placeholder-image d-flex justify-content-center align-items-center"
+                    className="placeholder-image flex justify-center items-center"
                     style={{ maxWidth: '100%', maxHeight: '100%', width: 80, height: 80 }}
                   >
-                    <i className="bi bi-box-seam fs-1 text-secondary" />
+                    <Package size="1em" className="text-[clamp(1.75rem,3.4vw,2.5rem)] text-subdued" />
                   </div>
                 )}
               </div>
-              <div className="card-body">
-                <div className="d-flex justify-content-between align-items-start mb-2">
-                  <h5 className="card-title text-truncate mb-0" title={item.name}>{item.name}</h5>
-                  <span className={`badge ${itemTypeClass(item)}`}>{exchangeTypeLabel(item.itemType)}</span>
+              <div className="panel-body">
+                <div className="flex justify-between items-start mb-2">
+                  <h5 className="panel-title truncate mb-0" title={item.name}>{item.name}</h5>
+                  <span className={`tag ${itemTypeClass(item)}`}>{exchangeTypeLabel(item.itemType)}</span>
                 </div>
-                <p className="card-text small text-secondary-emphasis text-truncate-2 mb-2" title={item.description}>
+                <p className="panel-text fine-print text-subdued-strong text-truncate-2 mb-2" title={item.description}>
                   {item.description || '暂无描述'}
                 </p>
-                <div className="item-details small">
-                  <div className="d-flex justify-content-between mb-1"><span>兑换获得:</span><span className="fw-bold">{item.itemCount} 个</span></div>
-                  <div className="d-flex justify-content-between mb-1"><span>所需点数:</span><span className="fw-bold text-warning">{item.costPoints} 点</span></div>
+                <div className="item-details fine-print">
+                  <div className="flex justify-between mb-1"><span>兑换获得:</span><span className="font-bold">{item.itemCount} 个</span></div>
+                  <div className="flex justify-between mb-1"><span>所需点数:</span><span className="font-bold text-warning">{item.costPoints} 点</span></div>
                   {item.limitCount >= 0 && (
-                    <div className="d-flex justify-content-between mb-1">
+                    <div className="flex justify-between mb-1">
                       <span>个人已换:</span>
-                      <span className="fw-bold">{userExchangeCount(item.id)} / {item.limitCount === -1 ? '∞' : item.limitCount}</span>
+                      <span className="font-bold">{userExchangeCount(item.id)} / {item.limitCount === -1 ? '∞' : item.limitCount}</span>
                     </div>
                   )}
                 </div>
               </div>
-              <div className="card-footer bg-transparent border-secondary">
+              <div className="panel-footer bg-transparent border-subdued">
                 {canExchange(item) ? (
-                  <button className="btn btn-outline-success w-100 fw-bold" onClick={() => setSelectedItem(item)}>兑换</button>
+                  <ActionButton variant="outline-success" className="w-full font-bold" onClick={() => setSelectedItem(item)}>兑换</ActionButton>
                 ) : (
-                  <button className="btn btn-secondary w-100" disabled>
-                    <i className="bi bi-lock-fill me-2" />{cannotExchangeReason(item)}
-                  </button>
+                  <ActionButton variant="secondary" className="w-full" disabled>
+                    <LockKeyhole size="1em" className="me-2" />{cannotExchangeReason(item)}
+                  </ActionButton>
                 )}
               </div>
             </div>
@@ -466,39 +466,41 @@ export function Maimai2PointExchangesPanel({ onClose }: { onClose?: () => void }
       </div>
 
       {items.length === 0 && (
-        <div className="row mt-5">
-          <div className="col-12 text-center text-light py-5">
-            <i className="bi bi-inbox fs-1 d-block mb-3" />
+        <div className="flow-row mt-12">
+          <div className="w-full text-center text-light py-12">
+            <Inbox size="1em" className="text-[clamp(1.75rem,3.4vw,2.5rem)] block mb-4" />
             <h5>暂无兑换物品</h5>
-            <p className="text-secondary">当前筛选条件下没有可兑换的物品</p>
+            <p className="text-subdued">当前筛选条件下没有可兑换的物品</p>
           </div>
         </div>
       )}
 
       {totalCount > PAGE_SIZE && (
-        <div className="row mt-4">
-          <div className="col-12">
+        <div className="flow-row mt-6">
+          <div className="w-full">
             <nav aria-label="兑换物品分页">
-              <ul className="pagination justify-content-center">
-                <li className={`page-item${page === 0 ? ' disabled' : ''}`}>
-                  <a className="page-link bg-dark text-light border-secondary" onClick={() => page > 0 && void loadItems(aimeId, page - 1)}>
+              <ul className="pager justify-center">
+                <li className={`pager-entry${page === 0 ? ' disabled' : ''}`}>
+                  <button type="button" className="pager-control bg-dark text-light border-subdued" aria-label="上一页" disabled={page === 0} onClick={() => void loadItems(aimeId, page - 1)}>
                     <span aria-hidden="true">«</span>
-                  </a>
+                  </button>
                 </li>
                 {pageNumbers.map((number) => (
-                  <li className={`page-item${number === page ? ' active' : ''}`} key={number}>
-                    <a
-                      className={`page-link ${number === page ? 'bg-primary text-white' : 'bg-dark text-light border-secondary'}`}
+                  <li className={`pager-entry${number === page ? ' active' : ''}`} key={number}>
+                    <button
+                      type="button"
+                      aria-current={number === page ? 'page' : undefined}
+                      className={`pager-control ${number === page ? 'bg-primary text-white' : 'bg-dark text-light border-subdued'}`}
                       onClick={() => void loadItems(aimeId, number)}
                     >
                       {number + 1}
-                    </a>
+                    </button>
                   </li>
                 ))}
-                <li className={`page-item${page >= maxPage ? ' disabled' : ''}`}>
-                  <a className="page-link bg-dark text-light border-secondary" onClick={() => page < maxPage && void loadItems(aimeId, page + 1)}>
+                <li className={`pager-entry${page >= maxPage ? ' disabled' : ''}`}>
+                  <button type="button" className="pager-control bg-dark text-light border-subdued" aria-label="下一页" disabled={page >= maxPage} onClick={() => void loadItems(aimeId, page + 1)}>
                     <span aria-hidden="true">»</span>
-                  </a>
+                  </button>
                 </li>
               </ul>
             </nav>
@@ -527,16 +529,16 @@ export function Maimai2PointExchangesDialog({
     <Dialog open={open} onOpenChange={(value) => !value && onClose()}>
       <DialogContent
         aria-describedby={undefined}
-        className="maimai2-point-exchange-outer-dialog d-block modal fade show"
+        className="maimai2-point-exchange-outer-dialog block dialog-viewport"
         onInteractOutside={(event) => event.preventDefault()}
-        overlayClassName="maimai2-point-exchange-outer-overlay modal-backdrop fade show"
+        overlayClassName="maimai2-point-exchange-outer-overlay dialog-shade"
         overlayUnstyled
         showCloseButton={false}
         unstyled
       >
-        <DialogTitle className="visually-hidden">任务点数兑换 - 舞萌DX</DialogTitle>
-        <div className="modal-dialog modal-xl modal-dialog-centered">
-          <div className="modal-content">
+        <DialogTitle className="sr-only">任务点数兑换 - 舞萌DX</DialogTitle>
+        <div className="dialog-frame extra-wide-frame centered-frame">
+          <div className="dialog-panel">
             <Maimai2PointExchangesPanel onClose={onClose} />
           </div>
         </div>

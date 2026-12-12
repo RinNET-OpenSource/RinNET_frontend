@@ -74,8 +74,6 @@ function applyDocumentTheme(next: ThemeSnapshot) {
   // Animal Island UI ships the themed hand cursor as a global utility class.
   // Keep it on the document root so portal-rendered menus and dialogs inherit it too.
   document.documentElement.classList.toggle('animal-cursor--force', next.family === 'animal-island');
-  // Compatibility output only. RinNET, Tailwind and themes consume data-color-scheme.
-  document.documentElement.dataset.bsTheme = next.resolvedColorTheme;
 
   const statusBar = getThemeFamily(next.family).statusBar[next.resolvedColorTheme];
   updateMetaTag('theme-color', statusBar);

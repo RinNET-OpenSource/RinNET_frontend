@@ -1,3 +1,4 @@
+import { ActionButton } from '@/components/shared/Actions';
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { api } from '@/lib/api/client';
@@ -113,69 +114,69 @@ export function Maimai2DxPassPage() {
       />
 
       {loaded && passes.length === 0 && (
-        <div className="alert alert-info">{t('Maimai2.DxpassPage.NotOwned')}</div>
+        <div className="notice notice-info">{t('Maimai2.DxpassPage.NotOwned')}</div>
       )}
       {passes.length > 0 && (
-        <div className="alert alert-info">
+        <div className="notice notice-info">
           {t('Maimai2.DxpassPage.DefaultInfo')} : {passName(defaultCardType)}
         </div>
       )}
 
-      <div className="container">
-        <div className="row mb-4 g-2">
+      <div className="page-width">
+        <div className="flow-row mb-6 [--gutter:0.5rem]">
           {passes.map((item, index) => {
             const remaining = remainingTime(item.endDate);
             const badge = passBadge(item.cardTypeId);
             return (
-              <div className="col-12 col-xl-3 col-md-4 col-sm-6" key={item.cardId}>
-                <div className="card position-relative">
+              <div className="w-full min-[75rem]:w-1/4 md:w-1/3 min-[36rem]:w-1/2" key={item.cardId}>
+                <div className="panel relative">
                   <img
                     src={`${assetsHost}assets/mai2/dxpass/base/UI_CardBase_000000${item.cardTypeId}_${sixDigits(item.mapId)}_S.webp`}
-                    className="card-img-top img-fluid"
+                    className="panel-cover max-w-full h-auto"
                     alt=""
                     onClick={() => setDetails((value) => ({ ...value, [index]: !value[index] }))}
                   />
                   <img
                     src={`${assetsHost}assets/mai2/dxpass/chara/UI_CardChara_${sixDigits(item.charaId)}_S.webp`}
-                    className="card-img-top img-fluid maimai2-dxpass-overlay"
+                    className="panel-cover max-w-full h-auto maimai2-dxpass-overlay"
                     alt=""
                     onClick={() => setDetails((value) => ({ ...value, [index]: !value[index] }))}
                   />
                   <img
                     src={`${assetsHost}assets/mai2/dxpass/frame/UI_CardFrame_000000${item.cardTypeId}_S.webp`}
-                    className="card-img-top img-fluid maimai2-dxpass-overlay"
+                    className="panel-cover max-w-full h-auto maimai2-dxpass-overlay"
                     alt=""
                     onClick={() => setDetails((value) => ({ ...value, [index]: !value[index] }))}
                   />
-                  <div className="card-body overflow-hidden py-0 px-2 mt-2 mb-2">
-                    <div className="d-flex justify-content-between">
-                      <span className={`${badge.className} badge rounded-pill`}>{badge.label}</span>
-                      <span className="maimai2-dxpass-expired badge rounded-pill">
+                  <div className="panel-body overflow-hidden py-0 px-2 mt-2 mb-2">
+                    <div className="flex justify-between">
+                      <span className={`${badge.className} tag rounded-full`}>{badge.label}</span>
+                      <span className="maimai2-dxpass-expired tag rounded-full">
                         {remaining.expired
                           ? t('Maimai2.DxpassPage.Expired')
                           : `${t('Maimai2.DxpassPage.Remaining')}${remaining.value}`}
                       </span>
                     </div>
                   </div>
-                  <div className={'card-footer p-2 small collapse' + (details[index] ? ' show' : '')}>
-                    <ul className="list-group profile-list">
-                      <li className="list-group-item">
+                  <div className="panel-footer p-2 fine-print" hidden={!details[index]}>
+                    <ul className="item-list profile-list">
+                      <li className="list-entry">
                         <strong className="me-2">{t('Maimai2.DxpassPage.BuyDate')}:</strong>
                         <span>{formatDate(item.startDate)}</span>
                       </li>
-                      <li className="list-group-item">
+                      <li className="list-entry">
                         <strong className="me-2">{t('Maimai2.DxpassPage.ExpireDate')}:</strong>
-                        <span className="text-danger">{formatDate(item.endDate)}</span>
+                        <span className="text-destructive">{formatDate(item.endDate)}</span>
                       </li>
                     </ul>
                     {(item.cardTypeId === 4 || item.cardTypeId === 6) && (
-                      <button
+                      <ActionButton
                         type="button"
                         onClick={() => void chooseDefault(item.cardTypeId)}
-                        className="btn btn-primary btn-sm mt-2"
+                        variant="primary" size="sm" className="mt-2"
                       >
                         {t('Maimai2.DxpassPage.SetDefault')}
-                      </button>
+                      </ActionButton>
                     )}
                   </div>
                 </div>

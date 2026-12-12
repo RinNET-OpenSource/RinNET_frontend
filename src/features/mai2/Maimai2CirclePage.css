@@ -1,4 +1,4 @@
-.maimai2-circle-page .card { position: relative; }
+.maimai2-circle-page .panel { position: relative; }
 .maimai2-circle-page .horizon-margin { margin-left: 5px; margin-right: 5px; }
 .maimai2-circle-page .multi-line-ellipsis { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; text-overflow: ellipsis; }
 .maimai2-circle-page .user-table { width: 100%; border-collapse: collapse; }
@@ -10,8 +10,8 @@
 .maimai2-circle-page .challenge-cell { min-width: 10rem; }
 .maimai2-circle-page .challenge-progress { margin-top: auto; }
 .maimai2-circle-page .challenge-progress-bar { height: 0.75rem; background-color: #e9ecef; }
-.maimai2-circle-page .challenge-progress-bar .progress-bar { background: #1d976c; }
-.maimai2-circle-page .pagination { margin-top: 10px; }
+.maimai2-circle-page .challenge-progress-bar .meter-fill { background: #1d976c; }
+.maimai2-circle-page .pager { margin-top: 10px; }
 .maimai2-circle-page .comment-text { white-space: pre-wrap; word-break: break-word; overflow-wrap: break-word; max-height: 100px; overflow: auto; }
 
 .maimai2-circle-dialog-overlay { z-index: 1050; }

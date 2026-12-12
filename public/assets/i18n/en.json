@@ -219,7 +219,7 @@
     "Unlink": "Unlink",
     "UnlinkTip": "Are you sure you want to unlink?",
     "Link": "Link",
-    "LinkTip": "Do you want to link to <span class=\"fw-bold small\">{{type}}</span> account <span class=\"fw-bold small\">{{email}}</span>?",
+    "LinkTip": "Do you want to link to <span class=\"font-bold fine-print\">{{type}}</span> account <span class=\"font-bold fine-print\">{{email}}</span>?",
     "Passkeys": "Passkeys",
     "NoPasskeys": "No passkeys yet. Add one to sign in without a password.",
     "AddPasskey": "Add Passkey",

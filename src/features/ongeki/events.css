@@ -23,9 +23,9 @@
 }
 
 .ongeki-events-page .difficulty-lunatic {
-  background: var(--bs-white);
-  border: 1px solid var(--bs-danger);
-  color: var(--bs-danger);
+  background: #fff;
+  border: 1px solid var(--ui-destructive);
+  color: var(--ui-destructive);
 }
 
 /* A wrapping event title must not stretch the badge that sits on its right. */
@@ -33,7 +33,7 @@
   align-items: flex-start;
 }
 
-.ongeki-events-page .event-heading > .badge {
+.ongeki-events-page .event-heading > .tag {
   flex: 0 0 auto;
 }
 
@@ -58,8 +58,7 @@
 
 .ongeki-events-page .song-info .difficulty {
   font-size: 12px;
-  /* The Angular build loads bootstrap-grid again after bootstrap.css, so its
-     later .row > * gutter padding wins over .badge's inline padding. */
-  padding-right: calc(var(--bs-gutter-x) * .5);
-  padding-left: calc(var(--bs-gutter-x) * .5);
+  /* Align difficulty tags with the row gutters. */
+  padding-right: calc(var(--column-gap, var(--gutter, 1.5rem)) * .5);
+  padding-left: calc(var(--column-gap, var(--gutter, 1.5rem)) * .5);
 }

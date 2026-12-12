@@ -70,13 +70,13 @@ function FilterBadge({ level }: { level: number }) {
   const labels = ['Basic', 'Advanced', 'Expert', 'Master', 'Ultima'];
   if (level === 5) {
     return (
-      <span className="col-auto filter-text difficulty-we badge rounded-pill">
+      <span className="w-auto filter-text difficulty-we tag rounded-full">
         <span className="color-we">World&apos;s End</span>
       </span>
     );
   }
   return (
-    <span className={`col-auto filter-text difficulty-${labels[level]?.toLowerCase()} badge rounded-pill`}>
+    <span className={`w-auto filter-text difficulty-${labels[level]?.toLowerCase()} tag rounded-full`}>
       {labels[level]}
     </span>
   );
@@ -169,13 +169,13 @@ export function ChuniV2RecentPage() {
       <h1 className="page-heading">{t('ChuniV2.RecentPage.Title')}</h1>
 
       {musicName && level !== null && (
-        <div className="d-flex align-items-center gap-2 mb-2">
+        <div className="flex items-center gap-2 mb-2">
           <FilterBadge level={level} />
           <span>{musicName}</span>
         </div>
       )}
 
-      <div className="d-flex align-items-center gap-2 mb-3">
+      <div className="flex items-center gap-2 mb-4">
         <span>{t('ChuniV2.RecentPage.TotalPlayLogNum', { num: totalElements })}</span>
         {musicName && (
           <a className="link-btn" onClick={() => setSearchParams({})}>
@@ -193,15 +193,15 @@ export function ChuniV2RecentPage() {
         />
       )}
 
-      <div className="d-flex flex-column gap-2 my-3 this-page">
+      <div className="flex flex-col gap-2 my-4 this-page">
         {recent.map((item, index) => {
           const levelInfo = item.songInfo?.levels?.[item.level];
           const rank = rankName(item.rank);
           return (
-            <div className="card" key={`${item.musicId}-${String(item.userPlayDate)}-${index}`}>
-              <div className="card-header p-0">
-                <div className="position-relative">
-                  <div className="d-flex rounded-top g-0 flex-nowrap">
+            <div className="panel" key={`${item.musicId}-${String(item.userPlayDate)}-${index}`}>
+              <div className="panel-header p-0">
+                <div className="relative">
+                  <div className="flex rounded-t-md [--gutter:0px] flex-nowrap">
                     <div>
                       {enableImages && (
                         <img
@@ -211,9 +211,9 @@ export function ChuniV2RecentPage() {
                         />
                       )}
                     </div>
-                    <div className="flex-grow-1 overflow-hidden">
+                    <div className="grow overflow-hidden">
                       <div className="info-container">
-                        <div className={`ps-2 py-1 user-select-none difficulty-${item.level}`}>
+                        <div className={`ps-2 py-1 select-none difficulty-${item.level}`}>
                           <div className="track">
                             <span className={item.level === 5 ? 'color-we' : ''}>Track.{item.track}</span>
                           </div>
@@ -224,11 +224,11 @@ export function ChuniV2RecentPage() {
                           </div>
                         </div>
                         <div className="info-second">
-                          <div className="w-100">
+                          <div className="w-full">
                             <div className="title ps-2">
                               {item.songInfo?.name ?? `musicId:${item.musicId}`}
                             </div>
-                            <hr className="w-100 my-1" />
+                            <hr className="w-full my-1" />
                             <div className="artist ps-2">
                               {item.songInfo?.artistName ?? 'Unknown Artist'}
                             </div>
@@ -248,10 +248,10 @@ export function ChuniV2RecentPage() {
                 </div>
               </div>
 
-              <div className="card-body">
-                <div className="row g-3 flex-column-reverse flex-sm-row">
-                  <div className="col-12 col-sm-6">
-                    <table className="table table-striped table-sm m-0">
+              <div className="panel-body">
+                <div className="flow-row [--gutter:1rem] flex-col-reverse min-[36rem]:flex-row">
+                  <div className="w-full min-[36rem]:w-1/2">
+                    <table className="data-table striped-rows dense-table m-0">
                       <tbody>
                         <tr>
                           <th className="judge-justice-critical">JUSTICE C.</th>
@@ -286,13 +286,13 @@ export function ChuniV2RecentPage() {
                       </tbody>
                     </table>
                   </div>
-                  <div className="col-12 col-sm-6">
-                    <div className="row h-100 align-items-center">
-                      <div className="col-6">
-                        <div className="h-100 d-flex align-items-center">
+                  <div className="w-full min-[36rem]:w-1/2">
+                    <div className="flow-row h-full items-center">
+                      <div className="w-1/2">
+                        <div className="h-full flex items-center">
                           <div>
                             <div>
-                              <div className={`new-record-badge rounded-pill badge${item.isNewRecord ? ' new-record' : ''}`}>
+                              <div className={`new-record-badge rounded-full tag${item.isNewRecord ? ' new-record' : ''}`}>
                                 NEW RECORD
                               </div>
                               <div className="score-label">Score</div>
@@ -318,9 +318,9 @@ export function ChuniV2RecentPage() {
                           </div>
                         </div>
                       </div>
-                      <div className="col-6">
-                        <div className="h-100 d-flex align-items-center justify-content-center display-4">
-                          <div className="d-flex flex-nowrap align-items-start">
+                      <div className="w-1/2">
+                        <div className="h-full flex items-center justify-center page-display">
+                          <div className="flex flex-nowrap items-start">
                             {Array.from(rank).map((char, charIndex) =>
                               char === '+' ? (
                                 <img
@@ -346,7 +346,7 @@ export function ChuniV2RecentPage() {
                 </div>
               </div>
 
-              <div className="card-footer fw-bold">
+              <div className="panel-footer font-bold">
                 {item.songInfo && (
                   <div className="float-start">
                     <a
@@ -372,7 +372,7 @@ export function ChuniV2RecentPage() {
           onPageChange={changePage}
         />
       )}
-      <div className="mb-3" />
+      <div className="mb-4" />
       <ChuniV2SongScoreRanking
         music={detailMusic}
         open={detailMusic !== null}

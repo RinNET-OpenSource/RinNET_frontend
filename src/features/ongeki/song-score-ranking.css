@@ -1,50 +1,4 @@
-/* 等价旧版 ongeki-song-score-ranking.component.css + card-level 样式 */
-.ongeki-song-score-ranking-sheet {
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-}
-
-.ongeki-song-score-ranking-sheet > .offcanvas-body {
-  flex-grow: 1;
-  overflow-y: auto;
-}
-
-/* Bootstrap's offcanvas header normally contributes a 1rem inset.  The
-   header is absolutely positioned here so it can sit over the jacket while
-   keeping the close control away from the panel's top/right edges. */
-.ongeki-song-score-ranking .offcanvas-header {
-  top: 0;
-  right: 0;
-  width: auto;
-  height: auto;
-  padding: 1rem;
-}
-
-.ongeki-song-score-ranking .offcanvas-header .btn-close {
-  margin: 0;
-}
-
-.ongeki-song-score-ranking-overlay {
-  z-index: 1040;
-}
-
-.ongeki-song-score-ranking .music-img {
-  max-width: 12em;
-}
-
-.ongeki-song-score-ranking .music-info {
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  overflow: hidden;
-}
-
-.ongeki-song-score-ranking .music-title {
-  font-weight: bold;
-}
-
+/* O.N.G.E.K.I. difficulty accents, honor badges, and opponent card level styles */
 .ongeki-song-score-ranking .honor-badge {
   aspect-ratio: 1;
   width: 32px;
@@ -54,83 +8,45 @@
   height: 32px;
 }
 
-.ongeki-song-score-ranking .difficulty-detail-body {
-  min-height: 2.5em;
-}
-
 .ongeki-song-score-ranking .color-basic {
-  color: var(--bs-green);
+  color: #198754;
 }
 
 .ongeki-song-score-ranking .color-advanced {
-  color: var(--bs-yellow);
+  color: #ffc107;
 }
 
 .ongeki-song-score-ranking .color-expert {
-  color: var(--bs-red);
+  color: #dc3545;
 }
 
 .ongeki-song-score-ranking .color-master {
-  color: var(--bs-purple);
+  color: #6f42c1;
 }
 
-.ongeki-song-score-ranking .bg-lunatic {
-  background: var(--bs-white);
-}
-
-.ongeki-song-score-ranking .medal {
-  width: 1rem;
+.ongeki-song-score-ranking .panel-header.bg-lunatic {
+  background: #fff;
+  color: var(--ui-destructive);
+  border-color: var(--ui-destructive);
+  border-top-left-radius: inherit;
+  border-top-right-radius: inherit;
 }
 
 .ongeki-song-score-ranking .boss-img {
-  right: 0;
-  height: 3em;
+  height: 2.625rem;
   min-width: 0;
   aspect-ratio: 1.8;
   object-fit: cover;
+  border-radius: var(--ui-radius-sm);
 }
 
 .ongeki-song-score-ranking .boss-level {
-  width: 4em;
-}
-
-.ongeki-song-score-ranking .music-info-container {
-  position: relative;
-  background-size: cover;
-  background-position: center;
-  overflow: hidden;
-}
-
-[data-color-scheme='light'] .ongeki-song-score-ranking .music-info-container {
-  --color-from: rgba(255, 255, 255, 0.3);
-  --color-to: rgba(255, 255, 255, 1);
-}
-
-[data-color-scheme='dark'] .ongeki-song-score-ranking .music-info-container {
-  --color-from: rgba(33, 37, 41, 0.3);
-  --color-to: rgba(33, 37, 41, 1);
-}
-
-.ongeki-song-score-ranking .music-info-container::before {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 120%;
-  height: 120%;
-  background-image: linear-gradient(to bottom, var(--color-from) 0%, var(--color-to) 100%),
-    var(--jacket-img);
-  background-size: cover;
-  background-position: center;
-  overflow: hidden;
-  transform: translate(-50%, -50%);
-  filter: blur(10px);
-  z-index: -1;
+  width: 3.5rem;
 }
 
 .ongeki-song-score-ranking .level-container {
   bottom: 0;
-  --bs-aspect-ratio: 40.2985074626866%;
+  aspect-ratio: 134 / 54;
   background-size: 100% 100%;
   background-position: left bottom;
   background-repeat: no-repeat;

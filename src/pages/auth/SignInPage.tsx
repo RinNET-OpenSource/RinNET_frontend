@@ -1,3 +1,4 @@
+import { ActionButton } from '@/components/shared/Actions';
 import { useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -180,31 +181,31 @@ export function SignInPage() {
   }
 
   return (
-    <div className="d-flex justify-content-center">
-      <div className="card authorization-card col-12 mb-5">
-        <div className="pt-2 pt-lg-4 px-3 px-sm-5 mb-3">
-          <div className="mb-4">
-            <div className="fs-1 fw-bold">RinNET</div>
-            <div className="fs-5 fw-bold">{t('SignInPage.Title')}</div>
+    <div className="flex justify-center">
+      <div className="panel authorization-card w-full mb-12">
+        <div className="pt-2 min-[62rem]:pt-6 px-4 min-[36rem]:px-12 mb-4">
+          <div className="mb-6">
+            <div className="text-[clamp(1.75rem,3.4vw,2.5rem)] font-bold">RinNET</div>
+            <div className="text-xl font-bold">{t('SignInPage.Title')}</div>
           </div>
           {type && token && (
-            <div className="callout callout-info py-3" role="alert">
+            <div className="callout callout-info py-4" role="alert">
               {t('SignInPage.BindTip', { type: tokenTypes.get(type) })}
             </div>
           )}
           {totpToken ? (
             <form onSubmit={(e) => void onSubmitTotp(e)}>
-              <div className="d-grid gap-1 small fw-bold">
-                <p className="fw-normal">{t('SignInPage.TotpTip')}</p>
-                <div className="position-relative">
-                  <label htmlFor="totpCode" className="form-label small">
+              <div className="grid gap-1 fine-print font-bold">
+                <p className="font-normal">{t('SignInPage.TotpTip')}</p>
+                <div className="relative">
+                  <label htmlFor="totpCode" className="field-label fine-print">
                     {t('SignInPage.TotpCode')}
                   </label>
                   <input
                     type="text"
                     className={
-                      'form-control form-control-sm' +
-                      (touched.code && !TOTP_PATTERN.test(totpCode) ? ' is-invalid' : '')
+                      'field field-compact' +
+                      (touched.code && !TOTP_PATTERN.test(totpCode) ? ' has-error' : '')
                     }
                     id="totpCode"
                     autoComplete="one-time-code"
@@ -215,33 +216,33 @@ export function SignInPage() {
                     onBlur={() => setTouched((t) => ({ ...t, code: true }))}
                   />
                 </div>
-                <button type="submit" className="btn btn-primary btn-sm mb-2" disabled={submitting}>
+                <ActionButton type="submit" variant="primary" size="sm" className="mb-2" disabled={submitting}>
                   {t('SignInPage.SignIn')}
-                </button>
-                <button
+                </ActionButton>
+                <ActionButton
                   type="button"
-                  className="btn btn-link btn-sm text-decoration-none"
+                  variant="link" size="sm" className="no-underline"
                   onClick={() => {
                     setTotpToken(null);
                     setTotpCode('');
                   }}
                 >
                   {t('SignInPage.TotpBack')}
-                </button>
+                </ActionButton>
               </div>
             </form>
           ) : (
             <form onSubmit={(e) => void onSubmit(e)}>
-              <div className="d-grid gap-1 small fw-bold">
-                <div className="position-relative">
-                  <label htmlFor="usernameOrEmail" className="form-label small">
+              <div className="grid gap-1 fine-print font-bold">
+                <div className="relative">
+                  <label htmlFor="usernameOrEmail" className="field-label fine-print">
                     {t('SignInPage.UsernameOrEmail')}
                   </label>
                   <input
                     type="text"
                     className={
-                      'form-control form-control-sm' +
-                      (touched.usernameOrEmail && !usernameOrEmail ? ' is-invalid' : '')
+                      'field field-compact' +
+                      (touched.usernameOrEmail && !usernameOrEmail ? ' has-error' : '')
                     }
                     id="usernameOrEmail"
                     value={usernameOrEmail}
@@ -249,14 +250,14 @@ export function SignInPage() {
                     onBlur={() => setTouched((t) => ({ ...t, usernameOrEmail: true }))}
                   />
                 </div>
-                <div className="position-relative">
-                  <label htmlFor="password" className="form-label small">
+                <div className="relative">
+                  <label htmlFor="password" className="field-label fine-print">
                     {t('SignInPage.Password')}
                   </label>
                   <input
                     type="password"
                     className={
-                      'form-control form-control-sm' + (touched.password && !password ? ' is-invalid' : '')
+                      'field field-compact' + (touched.password && !password ? ' has-error' : '')
                     }
                     id="password"
                     value={password}
@@ -265,38 +266,38 @@ export function SignInPage() {
                   />
                 </div>
                 <div className="text-end">
-                  <button
+                  <ActionButton
                     type="button"
-                    className="btn btn-link text-decoration-none btn-sm"
+                    variant="link" size="sm" className="no-underline"
                     onClick={navigateToPasswordReset}
                   >
                     {t('SignInPage.ResetPasswordTip')}
-                  </button>
+                  </ActionButton>
                 </div>
-                <button type="submit" className="btn btn-primary btn-sm mb-2" disabled={submitting}>
+                <ActionButton type="submit" variant="primary" size="sm" className="mb-2" disabled={submitting}>
                   {t('SignInPage.SignIn')}
-                </button>
-                <div className="fw-normal d-flex align-items-center justify-content-center">
+                </ActionButton>
+                <div className="font-normal flex items-center justify-center">
                   {t('SignInPage.SignUpTip')}
-                  <button
+                  <ActionButton
                     type="button"
-                    className="btn btn-link btn-sm text-decoration-none p-0"
+                    variant="link" size="sm" className="no-underline p-0"
                     onClick={navigateToSignUp}
                   >
                     {t('SignInPage.SignUp')}
-                  </button>
+                  </ActionButton>
                 </div>
                 {(!type || !token) && (
                   <>
-                    <div className="row justify-content-center align-items-center m-0 mb-2">
-                      <hr className="col m-0" />
-                      <div className="col-auto">{t('SignInPage.Or')}</div>
-                      <hr className="col m-0" />
+                    <div className="flow-row justify-center items-center m-0 mb-2">
+                      <hr className="min-w-0 flex-1 m-0" />
+                      <div className="w-auto">{t('SignInPage.Or')}</div>
+                      <hr className="min-w-0 flex-1 m-0" />
                     </div>
                     {webAuthnSupported && (
-                      <button
+                      <ActionButton
                         type="button"
-                        className="btn btn-theme"
+                        variant="neutral"
                         onClick={() => void signInWithPasskey()}
                         disabled={passkeySigningIn}
                       >
@@ -304,20 +305,20 @@ export function SignInPage() {
                           <use href="assets/passkey.svg#icon" />
                         </svg>
                         {t('SignInPage.SignInWithPasskey')}
-                      </button>
+                      </ActionButton>
                     )}
                     {providers.map((provider) => (
-                      <button
+                      <ActionButton
                         type="button"
                         key={provider}
-                        className="btn btn-theme"
+                        variant="neutral"
                         onClick={() => getSignInUrl(provider)}
                       >
                         <svg className="oauth-icon" viewBox="0 0 16 16">
                           <use href={`assets/${provider}.svg#icon`} />
                         </svg>
                         {t('OAuth.ContinueWith', { type: tokenTypes.get(provider) })}
-                      </button>
+                      </ActionButton>
                     ))}
                   </>
                 )}

@@ -1,19 +1,19 @@
 /* 音击活动管理（管理页 → 音击活动 tab）
    表格保持自然宽度、由容器横向滚动拖动；日期/时间弹层需要下方留白。 */
 
-.ongeki-event-admin .table-responsive {
+.ongeki-event-admin .table-scroll {
   max-width: 100%;
   overflow-x: auto;
 }
 
-/* 覆盖 Bootstrap .table 的 width: 100%，让列宽由内容决定，而不是被压缩成逐字换行 */
-.ongeki-event-admin .table-responsive > table {
+/* 覆盖共享表格的 width: 100%，让列宽由内容决定，而不是被压缩成逐字换行 */
+.ongeki-event-admin .table-scroll > table {
   width: max-content;
   min-width: 100%;
 }
 
-.ongeki-event-admin .table-responsive > table th,
-.ongeki-event-admin .table-responsive > table td {
+.ongeki-event-admin .table-scroll > table th,
+.ongeki-event-admin .table-scroll > table td {
   white-space: nowrap;
 }
 
@@ -30,7 +30,7 @@
   height: 15rem;
 }
 
-.ongeki-music-editor .table-responsive {
+.ongeki-music-editor .table-scroll {
   max-height: 24rem;
   overflow-y: auto;
 }

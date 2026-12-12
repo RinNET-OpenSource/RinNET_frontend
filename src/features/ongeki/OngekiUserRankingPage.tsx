@@ -1,7 +1,8 @@
+import { Info } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { InfoCircleFill } from 'react-bootstrap-icons';
+
 import { api } from '@/lib/api/client';
 import { assetsHost, enableImages } from '@/lib/utils';
 import { fullWidth } from '@/lib/format';
@@ -53,10 +54,10 @@ export function OngekiUserRankingPage() {
   return (
     <div className="content">
       <h1 className="page-heading">{t('Ongeki.UserRankingPage.Title')}</h1>
-      <div className="row mb-2 g-1">
-        <div className="col-12 col-sm">
-          <div className="row justify-content-start align-items-center g-1">
-            <div className="col-auto">
+      <div className="flow-row mb-2 [--gutter:0.25rem]">
+        <div className="w-full min-[36rem]:flex-1">
+          <div className="flow-row justify-start items-center [--gutter:0.25rem]">
+            <div className="w-auto">
               <button
                 className={'tab-selector' + (type === RankingType.RATING ? ' tab-selector-active' : '')}
                 onClick={() => setTypeFilter(RankingType.RATING)}
@@ -64,7 +65,7 @@ export function OngekiUserRankingPage() {
                 {t('Ongeki.UserRankingPage.Rating')}
               </button>
             </div>
-            <div className="col-auto">
+            <div className="w-auto">
               <button
                 className={'tab-selector' + (type === RankingType.ACTIVITY ? ' tab-selector-active' : '')}
                 onClick={() => setTypeFilter(RankingType.ACTIVITY)}
@@ -77,7 +78,7 @@ export function OngekiUserRankingPage() {
       </div>
 
       {type === RankingType.RATING && (
-        <table className="table table-hover">
+        <table className="data-table highlight-rows">
           <colgroup>
             <col style={{ width: '2rem' }} />
             <col style={{ width: 'auto' }} />
@@ -90,7 +91,7 @@ export function OngekiUserRankingPage() {
                   {i > 2 && <span className="ranking-text">{item.ranking}.</span>}
                 </th>
                 <td>
-                  <div className="d-flex align-items-center">
+                  <div className="flex items-center">
                     {enableImages && (
                       <img
                         className={
@@ -105,10 +106,10 @@ export function OngekiUserRankingPage() {
                       />
                     )}
                     <div>
-                      <div className={i <= 2 ? 'fw-bold' : ''}>{fullWidth(item.userName)}</div>
+                      <div className={i <= 2 ? 'font-bold' : ''}>{fullWidth(item.userName)}</div>
                       <div>
                         <span>{item.nowRating.toFixed(3)}</span>
-                        <span className="ms-1 text-secondary small">(Max: {item.highestRating.toFixed(3)})</span>
+                        <span className="ms-1 text-subdued fine-print">(Max: {item.highestRating.toFixed(3)})</span>
                       </div>
                     </div>
                   </div>
@@ -121,11 +122,11 @@ export function OngekiUserRankingPage() {
 
       {type === RankingType.ACTIVITY && (
         <>
-          <div className="hstack alert alert-info" role="alert">
-            <InfoCircleFill className="me-2" />
+          <div className="inline-row notice notice-info" role="alert">
+            <Info size="1em" className="me-2" />
             每天24:00统计当天游玩乐曲数。
           </div>
-          <table className="table table-hover">
+          <table className="data-table highlight-rows">
             <colgroup>
               <col style={{ width: '2rem' }} />
               <col style={{ width: 'auto' }} />
@@ -138,8 +139,8 @@ export function OngekiUserRankingPage() {
                     {i > 2 && <span className="ranking-text">{i + 1}.</span>}
                   </th>
                   <td>
-                    <div className="d-flex justify-content-between align-items-center">
-                      <div className="d-flex align-items-center">
+                    <div className="flex justify-between items-center">
+                      <div className="flex items-center">
                         {enableImages && (
                           <img
                             className={
@@ -152,7 +153,7 @@ export function OngekiUserRankingPage() {
                             alt=""
                           />
                         )}
-                        <div className={i <= 2 ? 'fw-bold' : ''}>{fullWidth(item.username)}</div>
+                        <div className={i <= 2 ? 'font-bold' : ''}>{fullWidth(item.username)}</div>
                       </div>
                       <div>
                         <span>{item.pc}</span>

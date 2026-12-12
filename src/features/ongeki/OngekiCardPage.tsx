@@ -1,8 +1,9 @@
+import { PagerItems } from '@/components/shared/Pagination';
+import { TriangleAlert } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useSearchParams } from 'react-router-dom';
-import { ExclamationTriangleFill } from 'react-bootstrap-icons';
-import { BModal } from '@/components/shared/BModal';
+import { AppDialog } from '@/components/shared/AppDialog';
 import { api } from '@/lib/api/client';
 import { preloadStates } from '@/lib/db/preload';
 import { notice } from '@/lib/message';
@@ -97,36 +98,6 @@ function shufflePicker<T>(arr: T[]): T[] {
   return copy;
 }
 
-function createPickerPageArray(currentPage: number, totalPages: number, paginationRange = 7) {
-  const pages: Array<{ label: number | string; value: number }> = [];
-  const halfWay = Math.ceil(paginationRange / 2);
-  const isStart = currentPage <= halfWay;
-  const isEnd = totalPages - halfWay < currentPage;
-  const isMiddle = !isStart && !isEnd;
-  const ellipsesNeeded = paginationRange < totalPages;
-
-  for (let i = 1; i <= totalPages && i <= paginationRange; i += 1) {
-    let pageNumber: number;
-    if (i === paginationRange) pageNumber = totalPages;
-    else if (i === 1) pageNumber = 1;
-    else if (paginationRange < totalPages && totalPages - halfWay < currentPage) {
-      pageNumber = totalPages - paginationRange + i;
-    } else if (paginationRange < totalPages && halfWay < currentPage) {
-      pageNumber = currentPage - halfWay + i;
-    } else {
-      pageNumber = i;
-    }
-
-    const openingEllipsesNeeded = i === 2 && (isMiddle || isEnd);
-    const closingEllipsesNeeded = i === paginationRange - 1 && (isMiddle || isStart);
-    pages.push({
-      label: ellipsesNeeded && (openingEllipsesNeeded || closingEllipsesNeeded) ? '...' : pageNumber,
-      value: pageNumber,
-    });
-  }
-  return pages;
-}
-
 function PickerPagination({
   current,
   totalItems,
@@ -137,34 +108,11 @@ function PickerPagination({
   onPageChange: (page: number) => void;
 }) {
   const totalPages = Math.max(Math.ceil(totalItems / PICKER_PAGE_SIZE), 1);
-  const pages = useMemo(
-    () => createPickerPageArray(current, totalPages),
-    [current, totalPages],
-  );
 
   return (
-    <div className="ongeki-card-picker-pagination user-select-none">
-      <ul className="pagination pagination-sm justify-content-center my-2">
-        <li className={'page-item' + (current <= 1 ? ' disabled' : '')}>
-          <a className="page-link" onClick={() => current > 1 && onPageChange(current - 1)}>
-            &nbsp;&lt;&nbsp;
-          </a>
-        </li>
-        {pages.map((page, index) => (
-          <li
-            key={`${page.label}-${page.value}-${index}`}
-            className={'page-item' + (current === page.value ? ' active' : '')}
-          >
-            <a className="page-link" onClick={() => current !== page.value && onPageChange(page.value)}>
-              {page.label}
-            </a>
-          </li>
-        ))}
-        <li className={'page-item' + (current >= totalPages ? ' disabled' : '')}>
-          <a className="page-link" onClick={() => current < totalPages && onPageChange(current + 1)}>
-            &nbsp;&gt;&nbsp;
-          </a>
-        </li>
+    <div className="ongeki-card-picker-pagination select-none">
+      <ul className="pager pager-compact justify-center my-2">
+        <PagerItems current={current} totalPages={totalPages} onPageChange={onPageChange} mode="jump" />
       </ul>
     </div>
   );
@@ -595,11 +543,11 @@ export function OngekiCardPage() {
   return (
     <div className="content">
       <h1 className="page-heading">{t('Ongeki.Card.Title')}</h1>
-      <div className="row mb-2 g-1">
-        <div className="col-12 col-sm-auto pt-1 me-3">{t('Ongeki.Card.EditFor')}</div>
-        <div className="col-12 col-sm">
-          <div className="row justify-content-start align-items-center g-1">
-            <div className="col-auto">
+      <div className="flow-row mb-2 [--gutter:0.25rem]">
+        <div className="w-full min-[36rem]:w-auto pt-1 me-4">{t('Ongeki.Card.EditFor')}</div>
+        <div className="w-full min-[36rem]:flex-1">
+          <div className="flow-row justify-start items-center [--gutter:0.25rem]">
+            <div className="w-auto">
               <button
                 className={'tab-selector' + (type === CardType.SKILL ? ' tab-selector-active' : '')}
                 onClick={() => setSearchParams((p) => { const n = new URLSearchParams(p); n.set('type', 'skill'); return n; })}
@@ -607,7 +555,7 @@ export function OngekiCardPage() {
                 {t('Ongeki.Card.Deck')}
               </button>
             </div>
-            <div className="col-auto">
+            <div className="w-auto">
               <button
                 className={'tab-selector' + (type === CardType.SKIN ? ' tab-selector-active' : '')}
                 onClick={() => setSearchParams((p) => { const n = new URLSearchParams(p); n.set('type', 'skin'); return n; })}
@@ -618,12 +566,12 @@ export function OngekiCardPage() {
           </div>
         </div>
       </div>
-      <div className="row mb-2 g-1">
-        <div className="col-12 col-sm-auto pt-1 me-3">{t('Ongeki.Card.DeckID')}</div>
-        <div className="col-12 col-sm">
-          <div className="row justify-content-start align-items-center g-1">
+      <div className="flow-row mb-2 [--gutter:0.25rem]">
+        <div className="w-full min-[36rem]:w-auto pt-1 me-4">{t('Ongeki.Card.DeckID')}</div>
+        <div className="w-full min-[36rem]:flex-1">
+          <div className="flow-row justify-start items-center [--gutter:0.25rem]">
             {deckIDs.map((id) => (
-              <div className="col-auto" key={id}>
+              <div className="w-auto" key={id}>
                 <button
                   className={'tab-selector' + (currentDeckID === id ? ' tab-selector-active' : '')}
                   onClick={() => setCurrentDeckID(id)}
@@ -636,20 +584,20 @@ export function OngekiCardPage() {
         </div>
       </div>
       <div className="mb-2">
-        <Link className="btn btn-primary btn-sm" to="./gallery">
+        <Link className="action action-primary action-compact" to="./gallery">
           {t('Ongeki.Card.CardGallery')}
         </Link>
       </div>
-      <div className="hstack alert alert-warning mb-1" role="alert">
-        <ExclamationTriangleFill className="me-2" />
+      <div className="inline-row notice notice-warning mb-1" role="alert">
+        <TriangleAlert size="1em" className="me-2" />
         <div>{t('Ongeki.Card.Warning1')}</div>
       </div>
 
       {currentDeck.length > 0 && (
         <>
-          <div className="deck-row row row-cols-3">
+          <div className="deck-row flow-row *:w-1/3">
             {currentDeck.map((item, i) => (
-              <div className="col" key={i}>
+              <div key={i}>
                 <OngekiCardSurface
                   item={getCard(item)}
                   showHolo={false}
@@ -661,9 +609,9 @@ export function OngekiCardPage() {
             ))}
           </div>
           {type === CardType.SKIN && (
-            <div className="form-check form-check-inline form-switch">
+            <div className="check-row check-inline switch-row">
               <input
-                className="form-check-input"
+                className="check-input"
                 type="checkbox"
                 role="switch"
                 id="showAllItemsSwitch"
@@ -675,7 +623,7 @@ export function OngekiCardPage() {
                   void changeCardSkin(currentDeckID, -1, 0);
                 }}
               />
-              <label className="form-check-label user-select-none" htmlFor="showAllItemsSwitch">
+              <label className="check-label select-none" htmlFor="showAllItemsSwitch">
                 {t('Ongeki.Card.Valid')}
               </label>
             </div>
@@ -683,18 +631,18 @@ export function OngekiCardPage() {
         </>
       )}
 
-      <BModal
+      <AppDialog
         open={!!selecting}
         onClose={() => setSelecting(null)}
         title={t('Ongeki.Card.SelectCard')}
         wide
         scrollable
       >
-        <div className="row mb-2 g-1 ongeki-card-picker-display">
-          <div className="col-12 col-sm-auto pt-1 me-3">{t('Ongeki.CardGallery.Display')}</div>
-          <div className="col-12 col-sm">
-            <div className="row justify-content-start align-items-center g-1">
-              <div className="col-auto">
+        <div className="flow-row mb-2 [--gutter:0.25rem] ongeki-card-picker-display">
+          <div className="w-full min-[36rem]:w-auto pt-1 me-4">{t('Ongeki.CardGallery.Display')}</div>
+          <div className="w-full min-[36rem]:flex-1">
+            <div className="flow-row justify-start items-center [--gutter:0.25rem]">
+              <div className="w-auto">
                 <input
                   className="checkbox checkbox-btn"
                   type="checkbox"
@@ -707,7 +655,7 @@ export function OngekiCardPage() {
                   {t('Ongeki.CardGallery.Holo')}
                 </label>
               </div>
-              <div className="col-auto">
+              <div className="w-auto">
                 <input
                   className="checkbox checkbox-btn"
                   type="checkbox"
@@ -756,14 +704,14 @@ export function OngekiCardPage() {
                 idPrefix: 'skill',
               },
             ].map((group) => (
-              <div className="row mb-2 g-1" key={group.label}>
-                <div className="col-12 col-sm-auto pt-1 me-3">{group.label}</div>
-                <div className="col-12 col-sm">
-                  <div className="row justify-content-start align-items-center g-1">
+              <div className="flow-row mb-2 [--gutter:0.25rem]" key={group.label}>
+                <div className="w-full min-[36rem]:w-auto pt-1 me-4">{group.label}</div>
+                <div className="w-full min-[36rem]:flex-1">
+                  <div className="flow-row justify-start items-center [--gutter:0.25rem]">
                     {group.items.map((item, index) => {
                       const inputId = `ongekiPicker-${group.idPrefix}-${index}`;
                       return (
-                        <div className="col-auto" key={item}>
+                        <div className="w-auto" key={item}>
                           <input
                             className="checkbox checkbox-btn"
                             type="checkbox"
@@ -787,11 +735,11 @@ export function OngekiCardPage() {
               </div>
             ))}
 
-            <div className="row mb-2 g-1">
-              <div className="col-12 col-sm-auto pt-1 me-3">{t('Ongeki.CardGallery.SortBy')}</div>
-              <div className="col-12 col-sm">
+            <div className="flow-row mb-2 [--gutter:0.25rem]">
+              <div className="w-full min-[36rem]:w-auto pt-1 me-4">{t('Ongeki.CardGallery.SortBy')}</div>
+              <div className="w-full min-[36rem]:flex-1">
                 <select
-                  className="form-select form-select-sm"
+                  className="choice-field field-compact"
                   value={gallerySort}
                   onChange={(event) => setGallerySort(event.target.value)}
                 >
@@ -801,11 +749,11 @@ export function OngekiCardPage() {
               </div>
             </div>
 
-            <div className="row mb-2 g-1">
-              <div className="col-12 p-0">
+            <div className="flow-row mb-2 [--gutter:0.25rem]">
+              <div className="w-full p-0">
                 <input
                   type="text"
-                  className="form-control form-control-sm"
+                  className="field field-compact"
                   placeholder={t('Ongeki.CardGallery.FilterPlaceholder')}
                   value={gallerySearch}
                   onChange={(event) => setGallerySearch(event.target.value)}
@@ -818,7 +766,7 @@ export function OngekiCardPage() {
         <div className="mb-2 ongeki-card-picker-toolbar">
           <span>{t('Ongeki.CardGallery.TotalCardNum', { num: galleryFilteredIds.length })}</span>
           <a
-            className="link-btn ms-3"
+            className="link-btn ms-4"
             onClick={() => setGalleryFilterCollapsed((value) => !value)}
           >
             {galleryFilterCollapsed
@@ -826,7 +774,7 @@ export function OngekiCardPage() {
               : t('Ongeki.CardGallery.HideFilter')}
           </a>
           {!galleryIsDefaultFilter && (
-            <a className="link-btn ms-3" onClick={resetGalleryFilter}>
+            <a className="link-btn ms-4" onClick={resetGalleryFilter}>
               {t('Ongeki.CardGallery.ResetFilter')}
             </a>
           )}
@@ -846,10 +794,10 @@ export function OngekiCardPage() {
         />
 
         <div className="text-center px-1 ongeki-card-picker-grid-wrap">
-          <div className="row row-cols-2 row-cols-sm-3 row-cols-lg-4">
+          <div className="flow-row *:w-1/2 min-[36rem]:*:w-1/3 min-[62rem]:*:w-1/4">
             {galleryCards.map((card, index) => (
-              <div className="col p-2" key={`${card.cardId}-${index}`}>
-                <div className="w-100">
+              <div className="p-2" key={`${card.cardId}-${index}`}>
+                <div className="w-full">
                   <OngekiCardSurface
                     item={card}
                     showHolo={galleryShowHolo}
@@ -876,7 +824,7 @@ export function OngekiCardPage() {
             void loadGalleryPage(page, galleryFilteredIds);
           }}
         />
-      </BModal>
+      </AppDialog>
     </div>
   );
 }

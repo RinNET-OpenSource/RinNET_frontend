@@ -152,7 +152,7 @@ test('changing game resets the Maimai-only filter; paging uses the submitted con
   await expect(page.getByRole('button', { name: '查看详情 8123' })).toBeVisible();
   await page.getByLabel('游戏', { exact: true }).selectOption('ongeki');
   await page.getByLabel('查询值', { exact: true }).fill('999');
-  await page.locator('section[aria-label="游玩记录查询"] .pagination').getByText('2', { exact: true }).click();
+  await page.locator('section[aria-label="游玩记录查询"] .pager').getByText('2', { exact: true }).click();
   await expect(page.getByRole('button', { name: '查看详情 8122' })).toBeVisible();
   const last = audit.requests.filter((url) => url.pathname.includes('/playlogs/')).at(-1)!;
   expect(last.pathname).toBe('/api/admin/playlogs/chunithmV2');
@@ -260,7 +260,7 @@ test('an unsafe JSON numeric ID cannot issue an imprecise detail request', async
   expect(audit.requests.filter((url) => /\/playlogs\/maimai2\/\d+$/.test(url.pathname))).toEqual([]);
 });
 
-for (const theme of ['legacy', 'liquefy', 'animal-island']) {
+for (const theme of ['legacy', 'liquefy', 'animal-island', 'ba']) {
   test(`${theme}: desktop and mobile retain usable tables and scrollable detail`, async ({ page }, testInfo) => {
     const audit = await setup(page, theme);
     await openPlaylogs(page);
@@ -280,7 +280,7 @@ for (const theme of ['legacy', 'liquefy', 'animal-island']) {
     const bounds = await dialog.boundingBox();
     expect(bounds!.y).toBeGreaterThanOrEqual(0);
     expect(bounds!.y + bounds!.height).toBeLessThanOrEqual(845);
-    const scrollable = await dialog.locator('.modal-body').evaluate((element) => {
+    const scrollable = await dialog.locator('.dialog-body').evaluate((element) => {
       element.scrollTop = element.scrollHeight;
       return element.scrollTop > 0;
     });

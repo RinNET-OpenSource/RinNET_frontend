@@ -208,32 +208,32 @@ export function Maimai2KopRankingPage() {
     <div className="content kop-ranking-page">
       <h1 className="page-heading">{heading}</h1>
 
-      {loadingInitial && <p className="text-secondary">{t('Maimai2.KopPage.Loading')}</p>}
+      {loadingInitial && <p className="text-subdued">{t('Maimai2.KopPage.Loading')}</p>}
 
       {!loadingInitial && error && (
-        <div className="alert alert-danger" role="alert">
+        <div className="notice notice-danger" role="alert">
           {error}
         </div>
       )}
 
       {!loadingInitial && tournaments.length === 0 && (
-        <div className="card p-1" style={{ maxWidth: '100%' }}>
+        <div className="panel p-1" style={{ maxWidth: '100%' }}>
           {t('Maimai2.KopPage.NoTournament')}
         </div>
       )}
 
       {selected && (
-        <div className="row align-items-center mb-2 g-2">
-          <div className="col-12 col-md-auto">
+        <div className="flow-row items-center mb-2 [--gutter:0.5rem]">
+          <div className="w-full md:w-auto">
             {status && (
-              <span className={`badge ${status === 'Maimai2.KopPage.StatusOpen' ? 'text-bg-success' : 'text-bg-secondary'}`}>
+              <span className={`tag ${status === 'Maimai2.KopPage.StatusOpen' ? 'tone-success' : 'tone-secondary'}`}>
                 {t(status)}
               </span>
             )}
             <span className="ms-2">{selected.name}</span>
           </div>
-          <div className="col-12 col-md-auto">
-            <span className="text-body-secondary">
+          <div className="w-full md:w-auto">
+            <span className="text-muted-foreground">
               {t('Maimai2.KopPage.Period')}: {formatDateTime(selected.startDate)} ~ {formatDateTime(selected.endDate)}
             </span>
           </div>
@@ -241,14 +241,14 @@ export function Maimai2KopRankingPage() {
       )}
 
       {tournaments.length > 1 && (
-        <div className="row mb-3 align-items-center g-2">
-          <label className="col-auto col-form-label" htmlFor="kop-tournament-select">
+        <div className="flow-row mb-4 items-center [--gutter:0.5rem]">
+          <label className="w-auto field-caption" htmlFor="kop-tournament-select">
             {t('Maimai2.KopPage.Edition')}
           </label>
-          <div className="col-md-4">
+          <div className="md:w-1/3">
             <select
               id="kop-tournament-select"
-              className="form-select"
+              className="choice-field"
               value={selectedId ?? ''}
               onChange={(event) => setSelectedId(Number(event.target.value))}
             >
@@ -265,17 +265,17 @@ export function Maimai2KopRankingPage() {
 
       {!loadingInitial && selected && (
         <>
-          {loadingRanking && <p className="text-secondary small">{t('Maimai2.KopPage.Loading')}</p>}
+          {loadingRanking && <p className="text-subdued fine-print">{t('Maimai2.KopPage.Loading')}</p>}
 
           {!loadingRanking && rankings.length === 0 && (
-            <div className="card p-1" style={{ maxWidth: '100%' }}>
+            <div className="panel p-1" style={{ maxWidth: '100%' }}>
               {t('Maimai2.KopPage.NoRanking')}
             </div>
           )}
 
           {rankings.length > 0 && (
-            <div className="table-responsive">
-              <table className="table table-hover align-middle mb-0">
+            <div className="table-scroll">
+              <table className="data-table highlight-rows align-middle mb-0">
                 <thead>
                   <tr>
                     <th scope="col">{t('Maimai2.KopPage.Rank')}</th>
@@ -294,9 +294,9 @@ export function Maimai2KopRankingPage() {
                           <span>{item.rank || index + 1}</span>
                         )}
                       </td>
-                      <td className={index < MEDALS.length ? 'fw-bold' : undefined}>{item.userName}</td>
-                      <td className="text-end font-monospace">{(item.score / 10000).toFixed(4)}%</td>
-                      <td className="text-nowrap">{formatRankDate(item.rankingDate)}</td>
+                      <td className={index < MEDALS.length ? 'font-bold' : undefined}>{item.userName}</td>
+                      <td className="text-end font-mono">{(item.score / 10000).toFixed(4)}%</td>
+                      <td className="truncate">{formatRankDate(item.rankingDate)}</td>
                     </tr>
                   ))}
                 </tbody>

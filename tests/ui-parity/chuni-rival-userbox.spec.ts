@@ -306,7 +306,7 @@ async function waitForCatalogs(page: Page) {
 }
 
 async function settleImages(page: Page) {
-  await expect(page.locator('.progress.fixed-top')).toHaveCount(0, { timeout: 30_000 });
+  await expect(page.locator(':is(.progress.fixed-top, .loading-line)')).toHaveCount(0, { timeout: 30_000 });
   await page.evaluate(async () => {
     await document.fonts.ready;
     await Promise.all(
@@ -330,8 +330,8 @@ async function settleImages(page: Page) {
 
 async function settleRival(page: Page) {
   await page.locator('h1.page-heading').waitFor({ state: 'visible', timeout: 30_000 });
-  await expect(page.locator('main .card:not(.placeholder-wave)')).toHaveCount(3, { timeout: 30_000 });
-  await expect(page.locator('.placeholder')).toHaveCount(0, { timeout: 30_000 });
+  await expect(page.locator('main :is(.card, .panel):not(:is(.placeholder-wave, .skeleton-wave))')).toHaveCount(3, { timeout: 30_000 });
+  await expect(page.locator(':is(.placeholder, .skeleton-block)')).toHaveCount(0, { timeout: 30_000 });
   await settleImages(page);
   await page.evaluate(() => window.scrollTo(0, 0));
 }
@@ -508,7 +508,7 @@ test.describe('Chunithm v2 rival and user-box visual parity', () => {
 
       await Promise.all([
         oldPage.locator('.modal.show .btn-close').click(),
-        newPage.locator('.chuni-v2-userbox-item-dialog .btn-close').click(),
+        newPage.locator('.chuni-v2-userbox-item-dialog .dismiss-button').click(),
       ]);
       await Promise.all([
         oldPage.locator('.modal.show').waitFor({ state: 'hidden' }),

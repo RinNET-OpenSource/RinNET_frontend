@@ -77,7 +77,7 @@ function ConfirmDialogRoot({
           className="liquefy-confirm-dialog"
         >
           <p>{opts.message}</p>
-          <div className="mt-5 flex justify-end gap-2">
+          <div className="mt-12 flex justify-end gap-2">
             <LiquidButton onClick={() => finish(false)}>{opts.noText ?? '取消'}</LiquidButton>
             <LiquidButton tint={tint} onClick={() => finish(true)}>
               {opts.yesText ?? '确定'}
@@ -98,7 +98,7 @@ function ConfirmDialogRoot({
         typewriter={false}
         className="animal-island-confirm-dialog"
         footer={
-          <div className="flex justify-end gap-3">
+          <div className="flex justify-end gap-4">
             <AnimalButton type="default" onClick={() => finish(false)}>
               {opts.noText ?? '取消'}
             </AnimalButton>
@@ -122,7 +122,7 @@ function ConfirmDialogRoot({
     >
       <DialogContent className="max-w-md" aria-describedby={undefined}>
         <DialogTitle>{opts.title ?? '确认'}</DialogTitle>
-        <p className="text-[var(--bs-body-color)]">{opts.message}</p>
+        <p className="text-[var(--ui-foreground)]">{opts.message}</p>
         <DialogFooter>
           <Button variant="outline" onClick={() => finish(false)}>
             {opts.noText ?? '取消'}

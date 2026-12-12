@@ -1,3 +1,4 @@
+import { ActionButton } from '@/components/shared/Actions';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { dbGetAll } from '@/lib/db/db';
@@ -167,11 +168,11 @@ export function Maimai2SongListPage() {
         onPageChange={setCurrentPage}
       />
 
-      <div className="accordion mb-2" id="Filter">
-        <div className="accordion-item">
-          <h2 className="accordion-header" id="headingOne">
+      <div className="filter-sections mb-2" id="Filter">
+        <div className="filter-section">
+          <h2 className="filter-heading" id="headingOne">
             <button
-              className={`accordion-button${genreOpen ? '' : ' collapsed'}`}
+              className="filter-toggle"
               type="button"
               aria-expanded={genreOpen}
               aria-controls="collapseOne"
@@ -182,16 +183,16 @@ export function Maimai2SongListPage() {
           </h2>
           <div
             id="collapseOne"
-            className={`accordion-collapse collapse${genreOpen ? ' show' : ''}`}
+            hidden={!genreOpen}
             aria-labelledby="headingOne"
           >
-            <div className="accordion-body">
-              <div className="row justify-content-start mb-2 g-2">
+            <div className="filter-options">
+              <div className="flow-row justify-start mb-2 [--gutter:0.5rem]">
                 {GENRES.map((genre, index) => (
-                  <div className="col-auto" key={genre.id}>
+                  <div className="w-auto" key={genre.id}>
                     <input
                       type="checkbox"
-                      className="form-check-input checkbox-btn"
+                      className="check-input checkbox-btn"
                       id={`genre${index}`}
                       checked={genreChecked[index]}
                       onChange={() =>
@@ -210,10 +211,10 @@ export function Maimai2SongListPage() {
           </div>
         </div>
 
-        <div className="accordion-item">
-          <h2 className="accordion-header" id="headingTwo">
+        <div className="filter-section">
+          <h2 className="filter-heading" id="headingTwo">
             <button
-              className={`accordion-button${versionOpen ? '' : ' collapsed'}`}
+              className="filter-toggle"
               type="button"
               aria-expanded={versionOpen}
               aria-controls="collapseTwo"
@@ -224,16 +225,16 @@ export function Maimai2SongListPage() {
           </h2>
           <div
             id="collapseTwo"
-            className={`accordion-collapse collapse${versionOpen ? ' show' : ''}`}
+            hidden={!versionOpen}
             aria-labelledby="headingTwo"
           >
-            <div className="accordion-body">
-              <div className="row justify-content-start mb-2 g-2">
+            <div className="filter-options">
+              <div className="flow-row justify-start mb-2 [--gutter:0.5rem]">
                 {VERSIONS.map((version, index) => (
-                  <div className="col-auto" key={version}>
+                  <div className="w-auto" key={version}>
                     <input
                       type="checkbox"
-                      className="form-check-input checkbox-btn"
+                      className="check-input checkbox-btn"
                       id={`version${index}`}
                       checked={versionChecked[index]}
                       onChange={() =>
@@ -254,15 +255,15 @@ export function Maimai2SongListPage() {
       </div>
 
       <form
-        className="gy-2 gx-3 align-items-center my-2 d-grid d-sm-flex gap-2"
+        className="items-center my-2 grid min-[36rem]:flex gap-2"
         onSubmit={(event) => event.preventDefault()}
       >
-        <div className="w-100 flex-grow-1 flex-md-grow-0 mt-0">
-          <div className="form-control input-container form-select-sm">
-            <div className="row g-2">
-              <div className="col">
+        <div className="w-full grow md:grow-0 mt-0">
+          <div className="field input-container field-compact">
+            <div className="flow-row [--gutter:0.5rem]">
+              <div className="min-w-0 flex-1">
                 <input
-                  className="form-control-plaintext p-0"
+                  className="plain-field p-0"
                   placeholder={t('Maimai2.SongList.Filter')}
                   value={searchTerm}
                   onChange={(event) => setSearchTerm(event.target.value)}
@@ -272,10 +273,10 @@ export function Maimai2SongListPage() {
           </div>
         </div>
 
-        <div className="ms-auto flex-shrink-0 d-flex gap-2 mt-0">
+        <div className="ms-auto shrink-0 flex gap-2 mt-0">
           <div>
             <select
-              className="form-select form-select-sm"
+              className="choice-field field-compact"
               value={sortOption}
               onChange={(event) => setSortOption(Number(event.target.value))}
             >
@@ -287,21 +288,21 @@ export function Maimai2SongListPage() {
             </select>
           </div>
           <div>
-            <button
-              className="btn btn-primary btn-sm"
+            <ActionButton
+              variant="primary" size="sm"
               type="button"
               title={t('Maimai2.SongList.Sort')}
               onClick={() => setDescending((value) => !value)}
             >
               {t(descending ? 'Maimai2.SongList.SortByIDDown' : 'Maimai2.SongList.SortByIDUp')}
-            </button>
+            </ActionButton>
           </div>
         </div>
       </form>
 
-      <div className="my-2 justify-content-end d-flex">
-        <div className="text-nowrap d-flex" style={{ fontSize: '0.9rem' }}>
-          <span className="text-muted">{t('Maimai2.SongList.MatchingSongs')}：</span>
+      <div className="my-2 justify-end flex">
+        <div className="truncate flex" style={{ fontSize: '0.9rem' }}>
+          <span className="text-muted-foreground">{t('Maimai2.SongList.MatchingSongs')}：</span>
           <strong>{filteredSongs.length}</strong>
         </div>
       </div>
@@ -310,13 +311,13 @@ export function Maimai2SongListPage() {
         const type = badgeType(song.musicId);
         return (
           <div
-            className="card-btn card mb-2 text-start user-select-none"
+            className="interactive-panel panel mb-2 text-start select-none"
             key={song.musicId}
             onClick={() => setDetailMusic(song)}
           >
-            <div className="song-info card-body hstack p-0">
+            <div className="song-info panel-body inline-row p-0">
               <div
-                className="jacket-container ratio ratio-1x1 position-relative"
+                className="jacket-container media-frame aspect-square relative"
                 onContextMenu={(event) => {
                   event.preventDefault();
                   copySongName(song.name);
@@ -331,20 +332,20 @@ export function Maimai2SongListPage() {
               >
                 {enableImages && (
                   <img
-                    className="position-absolute rounded-start"
+                    className="absolute rounded-s-md"
                     src={`${assetsHost}assets/mai2/jacket/UI_Jacket_${jacketId(song.musicId)}.webp`}
                     onError={imageFallback}
                     alt={song.name}
                   />
                 )}
               </div>
-              <div className="h-100 w-100 position-relative">
+              <div className="h-full w-full relative">
                 <div
-                  className="position-absolute h-100 d-flex align-items-center px-3 py-1"
+                  className="absolute h-full flex items-center px-4 py-1"
                   style={{ left: 0, right: 0 }}
                 >
-                  <div className="w-100 overflow-hidden">
-                    <div className="song-info-title text-truncate fw-bold">
+                  <div className="w-full overflow-hidden">
+                    <div className="song-info-title truncate font-bold">
                       <div
                         className="overflow-hidden"
                         style={{ marginRight: '0.5rem', whiteSpace: 'nowrap', textOverflow: 'ellipsis' }}
@@ -352,18 +353,18 @@ export function Maimai2SongListPage() {
                         <span style={{ fontSize: '0.75rem' }}>{song.musicId}. </span>
                         <span>{song.name}</span>
                       </div>
-                      <div className={`badge rounded-pill badge-${type.toUpperCase()}`}>
+                      <div className={`tag rounded-full badge-${type.toUpperCase()}`}>
                         {type === 'utage' ? song.name.substring(1, 2) || '宴' : type.toUpperCase()}
                       </div>
                     </div>
-                    <div className="song-info-artist text-truncate mb-1">
+                    <div className="song-info-artist truncate mb-1">
                       <span>{song.artistName}</span>
                     </div>
-                    <div className="row m-0 align-items-center gap-2 flex-nowrap overflow-x-auto scrollbar-hidden">
+                    <div className="flow-row m-0 items-center gap-2 flex-nowrap overflow-x-auto scrollbar-hidden">
                       {song.details.map((detail, index) =>
                         detail ? (
                           <span
-                            className={`col-auto difficulty badge rounded-pill ${
+                            className={`w-auto difficulty tag rounded-full ${
                               index === 0 && type === 'utage'
                                 ? 'difficulty-utage'
                                 : [

@@ -328,7 +328,7 @@ async function installStorage(
 }
 
 async function settleImages(page: Page) {
-  await expect(page.locator('.progress.fixed-top')).toHaveCount(0, { timeout: 30_000 });
+  await expect(page.locator(':is(.progress.fixed-top, .loading-line)')).toHaveCount(0, { timeout: 30_000 });
   await page.evaluate(async () => {
     await document.fonts.ready;
     await Promise.all(
@@ -478,8 +478,8 @@ test.describe('Mai2 server missions and point exchanges parity', () => {
       await settleImages(page);
     }
     const [legacyOuter, reactOuter] = await Promise.all([
-      serverPages.legacy.getByRole('dialog').first().locator('.modal-content').screenshot({ animations: 'disabled', caret: 'hide' }),
-      serverPages.react.getByRole('dialog').first().locator('.modal-content').screenshot({ animations: 'disabled', caret: 'hide' }),
+      serverPages.legacy.getByRole('dialog').first().locator(':is(.modal-content, .dialog-panel)').screenshot({ animations: 'disabled', caret: 'hide' }),
+      serverPages.react.getByRole('dialog').first().locator(':is(.modal-content, .dialog-panel)').screenshot({ animations: 'disabled', caret: 'hide' }),
     ]);
     await compare(legacyOuter, reactOuter, testInfo, 'server-exchange-modal');
     for (const page of [serverPages.legacy, serverPages.react]) {
@@ -499,17 +499,17 @@ test.describe('Mai2 server missions and point exchanges parity', () => {
       await page.locator('input[placeholder]').fill('');
       await page.locator('select').selectOption({ label: '全部类型' });
       await expect(page.locator('.exchange-card')).toHaveCount(20);
-      await page.locator('.pagination').getByText('2', { exact: true }).click();
+      await page.locator(':is(.pagination, .pager)').getByText('2', { exact: true }).click();
       await expect(page.locator('.exchange-card')).toHaveCount(2);
-      await page.locator('.pagination').getByText('1', { exact: true }).click();
+      await page.locator(':is(.pagination, .pager)').getByText('1', { exact: true }).click();
       await expect(page.locator('.exchange-card').first()).toContainText('可兑换头像');
       await page.locator('.exchange-card').first().getByRole('button', { name: '兑换', exact: true }).click();
       await expect(page.getByRole('dialog')).toBeVisible();
       await expect(page.getByRole('dialog')).toContainText('确认使用 100 任务点数兑换此物品吗？');
     }
     const [legacyConfirm, reactConfirm] = await Promise.all([
-      exchangePages.legacy.getByRole('dialog').locator('.modal-content').screenshot({ animations: 'disabled', caret: 'hide' }),
-      exchangePages.react.getByRole('dialog').locator('.modal-content').screenshot({ animations: 'disabled', caret: 'hide' }),
+      exchangePages.legacy.getByRole('dialog').locator(':is(.modal-content, .dialog-panel)').screenshot({ animations: 'disabled', caret: 'hide' }),
+      exchangePages.react.getByRole('dialog').locator(':is(.modal-content, .dialog-panel)').screenshot({ animations: 'disabled', caret: 'hide' }),
     ]);
     await compare(legacyConfirm, reactConfirm, testInfo, 'exchange-confirm-modal');
     for (const page of [exchangePages.legacy, exchangePages.react]) {

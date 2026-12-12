@@ -1,5 +1,5 @@
 import { expect, test, type BrowserContext, type Page } from '@playwright/test';
-import { verifyModernSongDetails } from './song-detail-surface';
+import { verifyClassicAndBaSongDetails, verifyModernSongDetails } from './song-detail-surface';
 
 const LEGACY_ORIGIN = process.env.LEGACY_ORIGIN ?? 'https://portal.naominet.live:4201';
 const REACT_ORIGIN = process.env.REACT_ORIGIN ?? 'https://portal.naominet.live:5173';
@@ -194,11 +194,11 @@ async function waitForCatalog(page: Page) {
 async function openSongDetail(page: Page, origin: string, legacy: boolean) {
   await page.goto(`${origin}/ongeki/song`, { waitUntil: 'domcontentloaded' });
   await page.locator('h1.page-heading').waitFor({ state: 'visible', timeout: 30_000 });
-  await page.locator('.card-btn.card').first().waitFor({ state: 'visible', timeout: 30_000 });
-  await page.locator('.card-btn.card').first().click();
+  await page.locator(':is(.card-btn.card, .interactive-panel.panel)').first().waitFor({ state: 'visible', timeout: 30_000 });
+  await page.locator(':is(.card-btn.card, .interactive-panel.panel)').first().click();
   const root = page.locator(legacy ? '.compat-offcanvas' : '.ongeki-song-score-ranking');
   await root.waitFor({ state: 'visible', timeout: 30_000 });
-  await root.locator('.btn-close:visible').waitFor({ state: 'visible', timeout: 30_000 });
+  await root.locator(':is(.btn-close, .dismiss-button):visible').waitFor({ state: 'visible', timeout: 30_000 });
   return root;
 }
 
@@ -207,7 +207,7 @@ async function sheetGeometry(page: Page, legacy: boolean) {
     const content = document.querySelector(
       isLegacy ? '.compat-offcanvas' : '.ongeki-song-score-ranking',
     );
-    const close = content?.querySelector('.btn-close');
+    const close = content?.querySelector(':is(.btn-close, .dismiss-button)');
     if (!(content instanceof HTMLElement) || !(close instanceof HTMLElement)) return null;
     const contentRect = content.getBoundingClientRect();
     const closeRect = close.getBoundingClientRect();
@@ -235,6 +235,25 @@ test.describe('Ongeki song detail Sheet lifecycle', () => {
       await waitForCatalog(page);
       await page.reload({ waitUntil: 'domcontentloaded' });
       await verifyModernSongDetails(page);
+      expect(blockedWrites).toEqual([]);
+    } finally {
+      await context.close();
+    }
+  });
+
+  test('legacy and Blue Archive song details match the Maimai layout while keeping the opponent row', async ({ browser }) => {
+    const context = await browser.newContext({
+      ignoreHTTPSErrors: true, serviceWorkers: 'block',
+      viewport: { width: 1280, height: 844 },
+    });
+    try {
+      const blockedWrites = await installFixtureApi(context);
+      await installFixtureStorage(context);
+      const page = await context.newPage();
+      await page.goto(`${REACT_ORIGIN}/ongeki/song`, { waitUntil: 'domcontentloaded' });
+      await waitForCatalog(page);
+      await page.reload({ waitUntil: 'domcontentloaded' });
+      await verifyClassicAndBaSongDetails(page, { expectBossRow: true, labelPrefix: 'ongeki' });
       expect(blockedWrites).toEqual([]);
     } finally {
       await context.close();
@@ -280,7 +299,7 @@ test.describe('Ongeki song detail Sheet lifecycle', () => {
       expect(newGeometry!.rightInset).toBeGreaterThanOrEqual(15);
       expect(newGeometry!.topInset).toBeGreaterThanOrEqual(15);
 
-      await newRoot.locator('.btn-close:visible').click();
+      await newRoot.locator('.dismiss-button:visible').click();
       await expect(newRoot).toHaveCount(1);
       await newPage.waitForTimeout(100);
       await expect(newRoot).toHaveCount(1);

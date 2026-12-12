@@ -1,3 +1,4 @@
+import { ActionButton } from '@/components/shared/Actions';
 import { useEffect, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Dialog, DialogContent } from '@/components/ui/dialog';
@@ -30,7 +31,7 @@ function LegacySettingModal({
         showCloseButton={false}
         className="chuni-v2-setting-dialog max-w-lg gap-0 border-0 bg-transparent p-0 shadow-none"
       >
-        <div className="modal-content">{children}</div>
+        <div className="dialog-panel">{children}</div>
       </DialogContent>
     </Dialog>
   );
@@ -125,10 +126,10 @@ export function ChuniV2SettingPage() {
 
       {profile && (
         <>
-          <h2 className="mb-3">{t('ChuniV2.SettingsPage.Profile')}</h2>
-          <div className="card mb-3">
-            <div className="card-body">
-              <div className="d-flex justify-content-between">
+          <h2 className="mb-4">{t('ChuniV2.SettingsPage.Profile')}</h2>
+          <div className="panel mb-4">
+            <div className="panel-body">
+              <div className="flex justify-between">
                 <div>
                   <span>{t('ChuniV2.SettingsPage.UserName')}{t('Common.Colon')}</span>
                   <span>{profile.userName}</span>
@@ -140,54 +141,54 @@ export function ChuniV2SettingPage() {
             </div>
           </div>
 
-          <h2 className="mb-3">{t('ChuniV2.SettingsPage.Versionfile')}</h2>
+          <h2 className="mb-4">{t('ChuniV2.SettingsPage.Versionfile')}</h2>
           <div className="version-box">
-            <div className="card">
-              <div className="card-header">{t('ChuniV2.SettingsPage.DataVersion')}</div>
-              <div className="card-body">
-                <h5 className="card-title version font-monospace">{profile.lastDataVersion}</h5>
-                <div className="d-flex justify-content-between align-items-center">
-                  <div className="text-muted small align-text-bottom">
+            <div className="panel">
+              <div className="panel-header">{t('ChuniV2.SettingsPage.DataVersion')}</div>
+              <div className="panel-body">
+                <h5 className="panel-title version font-mono">{profile.lastDataVersion}</h5>
+                <div className="flex justify-between items-center">
+                  <div className="text-muted-foreground fine-print align-text-bottom">
                     ※ {t('ChuniV2.SettingsPage.MessageDataVersion')}
                   </div>
-                  <button type="button" className="btn btn-primary" onClick={() => openVersion('data')}>
+                  <ActionButton type="button" variant="primary" onClick={() => openVersion('data')}>
                     {t('ChuniV2.SettingsPage.Change')}
-                  </button>
+                  </ActionButton>
                 </div>
               </div>
             </div>
-            <div className="card">
-              <div className="card-header">{t('ChuniV2.SettingsPage.RomVersion')}</div>
-              <div className="card-body">
-                <h5 className="card-title version font-monospace">{profile.lastRomVersion}</h5>
-                <div className="d-flex justify-content-between align-items-center">
-                  <div className="text-muted small align-text-bottom">
+            <div className="panel">
+              <div className="panel-header">{t('ChuniV2.SettingsPage.RomVersion')}</div>
+              <div className="panel-body">
+                <h5 className="panel-title version font-mono">{profile.lastRomVersion}</h5>
+                <div className="flex justify-between items-center">
+                  <div className="text-muted-foreground fine-print align-text-bottom">
                     ※ {t('ChuniV2.SettingsPage.MessageRomVersion')}
                   </div>
-                  <button type="button" className="btn btn-primary" onClick={() => openVersion('rom')}>
+                  <ActionButton type="button" variant="primary" onClick={() => openVersion('rom')}>
                     {t('ChuniV2.SettingsPage.Change')}
-                  </button>
+                  </ActionButton>
                 </div>
               </div>
             </div>
           </div>
-          <button className="mt-3 btn btn-primary w-100" onClick={() => void downloadFile()}>
+          <ActionButton variant="primary" className="mt-4 w-full" onClick={() => void downloadFile()}>
             {t('ChuniV2.SettingsPage.Export')}
-          </button>
+          </ActionButton>
         </>
       )}
 
       <LegacySettingModal open={nameOpen} onClose={() => setNameOpen(false)}>
-        <div className="modal-body">
+        <div className="dialog-body">
           <h2>{t('ChuniV2.SettingsPage.ChangeUserName')}</h2>
           <hr />
-          <div className="input-group mb-3">
-            <span className="input-group-text">{t('ChuniV2.SettingsPage.UserName')}</span>
+          <div className="field-group mb-4">
+            <span className="field-addon">{t('ChuniV2.SettingsPage.UserName')}</span>
             <input
               value={nameInput}
               onChange={(event) => setNameInput(event.target.value)}
               type="text"
-              className="form-control"
+              className="field"
               placeholder="Username"
               aria-label="Username"
             />
@@ -196,25 +197,25 @@ export function ChuniV2SettingPage() {
           <div>※ {t('ChuniV2.SettingsPage.MessageChangeUserName2')}</div>
           <div className="btns">
             {USER_NAME_SYMBOLS.map((symbol) => (
-              <button
+              <ActionButton
                 type="button"
-                className="mt-2 btn btn-outline-secondary btn-sm"
+                variant="outline-secondary" size="sm" className="mt-2"
                 onClick={() => setNameInput((value) => value + symbol)}
                 key={symbol}
               >
                 {symbol}
-              </button>
+              </ActionButton>
             ))}
           </div>
         </div>
-        <div className="modal-footer">
-          <button type="button" className="btn btn-secondary" onClick={() => setNameOpen(false)}>Cancel</button>
-          <button type="button" className="btn btn-primary" onClick={() => void applyName()}>Apply</button>
+        <div className="dialog-actions">
+          <ActionButton type="button" variant="secondary" onClick={() => setNameOpen(false)}>Cancel</ActionButton>
+          <ActionButton type="button" variant="primary" onClick={() => void applyName()}>Apply</ActionButton>
         </div>
       </LegacySettingModal>
 
       <LegacySettingModal open={versionKind !== null} onClose={() => setVersionKind(null)}>
-        <div className="modal-body">
+        <div className="dialog-body">
           <h2>
             {t(versionKind === 'data'
               ? 'ChuniV2.SettingsPage.ModifyDataVersion'
@@ -222,30 +223,30 @@ export function ChuniV2SettingPage() {
           </h2>
           <p
             style={{
-              color: versionTouched && !versionValid ? 'var(--bs-form-invalid-border-color)' : 'inherit',
+              color: versionTouched && !versionValid ? 'var(--ui-invalid)' : 'inherit',
               fontWeight: versionTouched && !versionValid ? 'bold' : 'normal',
               transition: 'all 0.5s',
             }}
           >
             Version format is x.xx.xx
           </p>
-          <div className="input-group mb-3">
-            <span className="input-group-text">Version</span>
+          <div className="field-group mb-4">
+            <span className="field-addon">Version</span>
             <input
               value={versionInput}
               onBlur={() => setVersionTouched(true)}
               onChange={(event) => setVersionInput(event.target.value)}
               type="text"
-              className="form-control"
+              className="field"
               placeholder="x.xx.xx"
-              style={{ borderColor: versionTouched && !versionValid ? 'var(--bs-form-invalid-border-color)' : 'var(--bs-border-color)' }}
+              style={{ borderColor: versionTouched && !versionValid ? 'var(--ui-invalid)' : 'var(--ui-border)' }}
               required
             />
           </div>
         </div>
-        <div className="modal-footer">
-          <button type="button" className="btn btn-secondary" onClick={() => setVersionKind(null)}>Cancel</button>
-          <button type="button" className="btn btn-primary" disabled={!versionValid} onClick={() => void applyVersion()}>Apply</button>
+        <div className="dialog-actions">
+          <ActionButton type="button" variant="secondary" onClick={() => setVersionKind(null)}>Cancel</ActionButton>
+          <ActionButton type="button" variant="primary" disabled={!versionValid} onClick={() => void applyVersion()}>Apply</ActionButton>
         </div>
       </LegacySettingModal>
     </div>

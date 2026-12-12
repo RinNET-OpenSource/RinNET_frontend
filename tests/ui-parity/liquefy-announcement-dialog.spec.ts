@@ -113,7 +113,7 @@ test('Liquefy announcement detail close button receives clicks above its scrolla
   await page.goto(`${REACT_ORIGIN}/announcements`, { waitUntil: 'domcontentloaded' });
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'liquefy');
 
-  await page.locator('.list-group-item.card-btn').click();
+  await page.locator('.list-entry.interactive-panel').click();
   const dialog = page.getByRole('dialog');
   await expect(dialog).toBeVisible();
 

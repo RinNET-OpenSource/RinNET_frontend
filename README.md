@@ -26,14 +26,14 @@ RinNET 门户前端重写版：**React 19 + Vite + TypeScript + Tailwind v4 + sh
 - `localStorage`：`currentAccount`、`currentUser`、`colorTheme`、`lang`、`dbVersion`、`oauth_state`、`chusanMusicDb`
 - `sessionStorage`（iframe 夺舍）：`impersonatedAccount`
 - `IndexedDB`：库 `Aqua` v6，16 个 object store（游戏静态数据缓存）
-- 主题属性：`<html data-theme="legacy|liquefy|animal-island|ba" data-color-scheme="dark|light">`。`data-bs-theme` 仅作为 Bootstrap 兼容输出。各主题共用自动、浅色和深色偏好 `colorTheme`。
+- 主题属性：`<html data-theme="legacy|liquefy|animal-island|ba" data-color-scheme="dark|light">`。页面和控件直接使用 `--ui-*` 主题变量。各主题共用自动、浅色和深色偏好 `colorTheme`。
 
 ## 目录
 
 ```
 src/
   app.tsx            # 应用入口（providers + 路由）
-  styles/globals.css # 主题令牌（--bs-* 重建 + shadcn 桥接）+ 旧版全局样式移植
+  styles/            # 主题变量、Tailwind 适配、共享控件和布局
   lib/               # api / auth / db / i18n / theme 等基础设施
   components/        # ui（shadcn）+ shell（外壳）+ shared（共享组件）
   features/          # 按功能域：ongeki / chuni / mai2 / admin ...

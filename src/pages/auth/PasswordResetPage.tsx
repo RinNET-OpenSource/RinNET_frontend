@@ -1,3 +1,4 @@
+import { ActionButton } from '@/components/shared/Actions';
 import { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -128,24 +129,24 @@ export function PasswordResetPage() {
   }
 
   return (
-    <div className="d-flex justify-content-center">
-      <div className="card authorization-card col-12 mb-5">
-        <div className="pt-2 pt-lg-4 px-3 px-sm-5 mb-3">
-          <div className="mb-4">
-            <div className="fs-1 fw-bold">RinNET</div>
-            <div className="fs-5 fw-bold">{t('ResetPasswordPage.Title')}</div>
+    <div className="flex justify-center">
+      <div className="panel authorization-card w-full mb-12">
+        <div className="pt-2 min-[62rem]:pt-6 px-4 min-[36rem]:px-12 mb-4">
+          <div className="mb-6">
+            <div className="text-[clamp(1.75rem,3.4vw,2.5rem)] font-bold">RinNET</div>
+            <div className="text-xl font-bold">{t('ResetPasswordPage.Title')}</div>
           </div>
           <form onSubmit={(e) => void onSubmit(e)}>
-            <div className="d-grid gap-1 small fw-bold mb-3">
+            <div className="grid gap-1 fine-print font-bold mb-4">
               <div>
-                <label htmlFor="email" className="form-label small">
+                <label htmlFor="email" className="field-label fine-print">
                   {t('ResetPasswordPage.EmailAddress')}
                 </label>
-                <div className="input-group input-group-sm has-validation">
+                <div className="field-group field-group-compact">
                   <input
                     type="email"
                     className={
-                      'form-control form-control-sm' + (touched.email && !emailValid ? ' is-invalid' : '')
+                      'field field-compact' + (touched.email && !emailValid ? ' has-error' : '')
                     }
                     id="email"
                     value={email}
@@ -153,7 +154,7 @@ export function PasswordResetPage() {
                     onBlur={() => setTouched((s) => ({ ...s, email: true }))}
                   />
                   {touched.email && !emailValid && (
-                    <div className="invalid-tooltip d-block">
+                    <div className="field-error-popup block">
                       {!email ? (
                         <div>{t('ResetPasswordPage.EmailErrors.Required')}</div>
                       ) : email.length > 40 ? (
@@ -167,14 +168,14 @@ export function PasswordResetPage() {
               </div>
 
               <div>
-                <label htmlFor="verifyCode" className="form-label small">
+                <label htmlFor="verifyCode" className="field-label fine-print">
                   {t('ResetPasswordPage.VerificationCode')}
                 </label>
-                <div className="input-group input-group-sm has-validation">
+                <div className="field-group field-group-compact">
                   <input
                     type="text"
                     className={
-                      'form-control form-control-sm' + (touched.verifyCode && !codeValid ? ' is-invalid' : '')
+                      'field field-compact' + (touched.verifyCode && !codeValid ? ' has-error' : '')
                     }
                     id="verifyCode"
                     value={verifyCode}
@@ -183,30 +184,30 @@ export function PasswordResetPage() {
                     onBlur={() => setTouched((s) => ({ ...s, verifyCode: true }))}
                   />
                   {touched.verifyCode && !codeValid && (
-                    <div className="invalid-tooltip d-block">
+                    <div className="field-error-popup block">
                       <div>{t('ResetPasswordPage.VerificationCodeErrors.Length')}</div>
                     </div>
                   )}
-                  <button
-                    className="btn btn-primary"
+                  <ActionButton
+                    variant="primary"
                     type="button"
                     onClick={() => void sendCode()}
                     disabled={cooldown > 0}
                   >
                     {cooldown > 0 ? cooldown : t('ResetPasswordPage.Send')}
-                  </button>
+                  </ActionButton>
                 </div>
               </div>
 
               <div>
-                <label htmlFor="password" className="form-label small">
+                <label htmlFor="password" className="field-label fine-print">
                   {t('ResetPasswordPage.Password')}
                 </label>
-                <div className="input-group input-group-sm has-validation">
+                <div className="field-group field-group-compact">
                   <input
                     type="password"
                     className={
-                      'form-control form-control-sm' + (touched.password && !passwordValid ? ' is-invalid' : '')
+                      'field field-compact' + (touched.password && !passwordValid ? ' has-error' : '')
                     }
                     id="password"
                     value={password}
@@ -214,7 +215,7 @@ export function PasswordResetPage() {
                     onBlur={() => setTouched((s) => ({ ...s, password: true }))}
                   />
                   {touched.password && !passwordValid && (
-                    <div className="invalid-tooltip d-block">
+                    <div className="field-error-popup block">
                       {!password ? (
                         <div>{t('ResetPasswordPage.PasswordErrors.Required')}</div>
                       ) : password.length < 8 ? (
@@ -226,13 +227,13 @@ export function PasswordResetPage() {
                   )}
                 </div>
               </div>
-              <button type="submit" className="btn btn-primary btn-sm mt-4 mb-2" disabled={submitting}>
+              <ActionButton type="submit" variant="primary" size="sm" className="mt-6 mb-2" disabled={submitting}>
                 {t('ResetPasswordPage.Reset')}
-              </button>
-              <div className="fw-normal d-flex align-items-center justify-content-center">
-                <button type="button" className="btn btn-link btn-sm text-decoration-none p-0" onClick={navigateToSignIn}>
+              </ActionButton>
+              <div className="font-normal flex items-center justify-center">
+                <ActionButton type="button" variant="link" size="sm" className="no-underline p-0" onClick={navigateToSignIn}>
                   {t('ResetPasswordPage.Back')}
-                </button>
+                </ActionButton>
               </div>
             </div>
           </form>

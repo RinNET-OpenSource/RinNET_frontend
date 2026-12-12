@@ -104,7 +104,7 @@ async function captureContributorsLayout(page: Page) {
       ),
       heading1: inspect(document.querySelector('h1')),
       heading2: inspect(document.querySelector('h2')),
-      firstStack: inspect(firstAvatar?.closest('.hstack') ?? null),
+      firstStack: inspect(firstAvatar?.closest(':is(.hstack, .inline-row)') ?? null),
     };
   });
 }

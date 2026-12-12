@@ -1,3 +1,4 @@
+import { DismissButton } from '@/components/shared/Actions';
 import { useId, useLayoutEffect, type ReactNode } from 'react';
 import { LiquidDialog } from '@liquefy-ui/react';
 import { Modal as AnimalModal } from 'animal-island-ui';
@@ -5,8 +6,8 @@ import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 import { useTheme } from '@/lib/theme';
 import { useTranslation } from 'react-i18next';
 
-/** Bootstrap 观感的模态框（modal-header/title/body 结构，等价旧版 NgbModal） */
-export function BModal({
+/** Choose the dialog surface for the current theme. */
+export function AppDialog({
   open,
   onClose,
   title,
@@ -34,7 +35,7 @@ export function BModal({
   useLayoutEffect(() => {
     if (family !== 'liquefy' || !open || overlayClasses.length === 0) return;
 
-    const dialog = document.querySelector<HTMLElement>(`[data-bmodal-id="${dialogId}"]`);
+    const dialog = document.querySelector<HTMLElement>(`[data-app-dialog-id="${dialogId}"]`);
     const backdrop = dialog?.previousElementSibling;
     if (!backdrop) return;
 
@@ -50,7 +51,7 @@ export function BModal({
           if (!nextOpen) onClose();
         }}
         closeLabel={t('Common.Close')}
-        data-bmodal-id={dialogId}
+        data-app-dialog-id={dialogId}
         title={resolvedTitle}
         className={
           'liquefy-modal' +
@@ -94,24 +95,22 @@ export function BModal({
         overlayClassName={overlayClassName}
         aria-describedby={undefined}
         className={
-          'compat-modal bg-popover border border-border rounded-[0.5rem] shadow-md p-0 gap-0 text-popover-foreground text-sm sm:max-w-[500px]' +
-          (wide ? ' compat-lg' : '') +
-          (scrollable ? ' compat-scrollable' : '') +
+          'app-dialog bg-popover border border-border rounded-[0.5rem] shadow-md p-0 gap-0 text-popover-foreground text-sm sm:max-w-[500px]' +
+          (wide ? ' wide-dialog' : '') +
+          (scrollable ? ' scroll-dialog' : '') +
           (className ? ` ${className}` : '')
         }
       >
-        <div className="modal-header">
+        <div className="dialog-heading">
           <DialogTitle asChild unstyled>
-            <h4 className="modal-title">{resolvedTitle}</h4>
+            <h4 className="dialog-caption">{resolvedTitle}</h4>
           </DialogTitle>
-          <button
-            type="button"
-            className="btn-close shadow-none"
+          <DismissButton
             aria-label={family === 'ba' ? t('Common.Close') : 'Close'}
             onClick={onClose}
           />
         </div>
-        <div className={'modal-body small' + (scrollable ? ' overflow-y-auto' : '')}>{children}</div>
+        <div className={'dialog-body fine-print' + (scrollable ? ' overflow-y-auto' : '')}>{children}</div>
       </DialogContent>
     </Dialog>
   );

@@ -140,7 +140,7 @@
   justify-content: center;
   text-align: center;
   font-size: 5cqw;
-  color: var(--bs-dark);
+  color: var(--ui-dark);
 }
 
 .ongeki-profile-page .rating{
@@ -251,7 +251,7 @@
   top: 0;
   font-weight: 500;
   box-shadow: 0 -.4rem .4rem rgba(.5, .5, .5, .1);
-  --bs-table-bg: rgba(var(--bs-body-bg-rgb), 0.9);
+  --ui-table-background: rgba(var(--ui-background-rgb), 0.9);
 }
 
 .ongeki-profile-page .profile-table th{

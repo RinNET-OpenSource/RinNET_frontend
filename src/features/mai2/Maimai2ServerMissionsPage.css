@@ -114,14 +114,14 @@
 .maimai2-server-missions-page .progress-container { display: flex; align-items: flex-start; gap: 10px; }
 .maimai2-server-missions-page .progress-wrapper { flex: 1; display: flex; flex-direction: column; }
 
-.maimai2-server-missions-page .progress {
+.maimai2-server-missions-page .meter-track {
   height: 8px;
   border-radius: 4px;
   background-color: #e9ecef;
   width: 100%;
 }
 
-.maimai2-server-missions-page .progress-bar {
+.maimai2-server-missions-page .meter-fill {
   border-radius: 4px;
   font-size: 0;
   line-height: 8px;
@@ -194,19 +194,19 @@
 .maimai2-server-missions-page .changelog-controls { display: flex; align-items: center; gap: 15px; }
 .maimai2-server-missions-page .total-count { color: #6c757d; font-size: 0.9rem; }
 .maimai2-server-missions-page .changelog-table-container { margin-top: 20px; overflow-x: auto; }
-.maimai2-server-missions-page .table { margin-bottom: 0; }
-.maimai2-server-missions-page .table th { border-bottom: 2px solid #dee2e6; font-weight: 600; }
-.maimai2-server-missions-page .table td { vertical-align: middle; }
+.maimai2-server-missions-page .data-table { margin-bottom: 0; }
+.maimai2-server-missions-page .data-table th { border-bottom: 2px solid #dee2e6; font-weight: 600; }
+.maimai2-server-missions-page .data-table td { vertical-align: middle; }
 .maimai2-server-missions-page .text-success { color: #28a745 !important; font-weight: 600; }
-.maimai2-server-missions-page .text-danger { color: #dc3545 !important; font-weight: 600; }
+.maimai2-server-missions-page .text-destructive { color: #dc3545 !important; font-weight: 600; }
 
 .maimai2-server-missions-page .empty-state { text-align: center; padding: 60px 20px; color: #6c757d; }
 .maimai2-server-missions-page .empty-state i { font-size: 3rem; margin-bottom: 16px; color: #dee2e6; }
 .maimai2-server-missions-page .empty-state p { margin: 0; font-size: 1rem; }
 .maimai2-server-missions-page .pagination-container { margin-top: 20px; padding-top: 20px; border-top: 1px solid #e9ecef; }
-.maimai2-server-missions-page .pagination { margin-bottom: 0; }
-.maimai2-server-missions-page .page-link { cursor: pointer; }
-.maimai2-server-missions-page .page-item.disabled .page-link { color: #6c757d; pointer-events: none; }
+.maimai2-server-missions-page .pager { margin-bottom: 0; }
+.maimai2-server-missions-page .pager-control { cursor: pointer; }
+.maimai2-server-missions-page .pager-entry.disabled .pager-control { color: #6c757d; pointer-events: none; }
 
 .maimai2-server-missions-page .points-card {
   border-radius: 16px;
@@ -226,7 +226,7 @@
 .maimai2-server-missions-page .points-divider { width: 2px; height: 40px; background-color: rgba(255, 255, 255, 0.3); margin: 0 8px; }
 .maimai2-server-missions-page .points-actions { display: flex; align-items: center; }
 
-.maimai2-server-missions-page .points-actions .btn-primary:hover {
+.maimai2-server-missions-page .points-actions .action-primary:hover {
   transform: translateY(-2px);
   box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
   color: #764ba2;
@@ -269,11 +269,11 @@
   color: var(--ui-info-text);
 }
 
-[data-theme='ba'] .maimai2-server-missions-page .points-actions .btn-primary:hover {
+[data-theme='ba'] .maimai2-server-missions-page .points-actions .action-primary:hover {
   color: var(--ui-primary-foreground);
 }
 
-[data-theme='ba'][data-color-scheme='dark'] .maimai2-server-missions-page .progress {
+[data-theme='ba'][data-color-scheme='dark'] .maimai2-server-missions-page .meter-track {
   background-color: var(--ui-secondary-surface);
 }
 
@@ -299,7 +299,7 @@
   .maimai2-server-missions-page .points-info { width: 100%; justify-content: space-between; }
   .maimai2-server-missions-page .points-value { font-size: 1.6rem; }
   .maimai2-server-missions-page .points-actions { width: 100%; }
-  .maimai2-server-missions-page .points-actions .btn-primary { width: 100%; justify-content: center; }
+  .maimai2-server-missions-page .points-actions .action-primary { width: 100%; justify-content: center; }
 }
 
 @media (max-width: 480px) {

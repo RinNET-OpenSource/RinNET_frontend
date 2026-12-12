@@ -22,7 +22,7 @@ function difficulty(level: number): { className: string; label: string } | null 
     ['difficulty-advanced', 'Advanced'],
     ['difficulty-expert', 'Expert'],
     ['difficulty-master', 'Master'],
-    ['difficulty-ultima text-danger border border-danger', 'Ultima'],
+    ['difficulty-ultima text-destructive border border-destructive', 'Ultima'],
   ] as const;
   const value = values[level];
   return value ? { className: value[0], label: value[1] } : null;
@@ -39,9 +39,9 @@ function RatingRecord({
 }) {
   const level = difficulty(item.level);
   return (
-    <div className="col-12 col-md-6 col-xxl-4">
+    <div className="w-full md:w-1/2 min-[87.5rem]:w-1/3">
       <div
-        className={`card rating-card${item.musicId !== 0 ? ' card-btn' : ''}`}
+        className={`panel rating-card${item.musicId !== 0 ? ' interactive-panel' : ''}`}
         onClick={() => item.musicId !== 0 && onOpen(item)}
         onKeyDown={(event) => {
           if (item.musicId !== 0 && (event.key === 'Enter' || event.key === ' ')) {
@@ -52,23 +52,23 @@ function RatingRecord({
         role={item.musicId !== 0 ? 'button' : undefined}
         tabIndex={item.musicId !== 0 ? 0 : undefined}
       >
-        <div className="hstack">
+        <div className="inline-row">
           {enableImages && (
             <img
-              className="jacket rounded-start"
+              className="jacket rounded-s-md"
               src={`${assetsHost}assets/chuni/jacket/CHU_UI_Jacket_${padDigits(item.musicId, 4)}.webp`}
               alt=""
             />
           )}
           {item.musicId !== 0 ? (
-            <div className="card-body overflow-hidden py-0 px-2">
-              <div className="text-truncate fw-bold m-0">
+            <div className="panel-body overflow-hidden py-0 px-2">
+              <div className="truncate font-bold m-0">
                 <span>#{index + 1}</span> {item.musicName}
               </div>
-              <div className="text-truncate">{item.score}</div>
-              <div className="text-truncate small rating-score">
+              <div className="truncate">{item.score}</div>
+              <div className="truncate fine-print rating-score">
                 {level && (
-                  <span className={`${level.className} badge rounded-pill`}>
+                  <span className={`${level.className} tag rounded-full`}>
                     {level.label} {rating(item.ratingBase, 1)}
                   </span>
                 )}
@@ -77,7 +77,7 @@ function RatingRecord({
               </div>
             </div>
           ) : (
-            <div className="card-body overflow-hidden py-0 px-4 text-truncate">No Record</div>
+            <div className="panel-body overflow-hidden py-0 px-6 truncate">No Record</div>
           )}
         </div>
       </div>
@@ -87,26 +87,26 @@ function RatingRecord({
 
 function LoadingRating({ label }: { label: string }) {
   return (
-    <div className="placeholder-wave">
-      <div className="mb-3 d-flex align-items-center">
+    <div className="skeleton-wave">
+      <div className="mb-4 flex items-center">
         <h2 className="mb-0">
-          <span className="placeholder">{label}</span>
+          <span className="skeleton-block">{label}</span>
         </h2>
       </div>
-      <div className="row mb-4 g-2">
-        <div className="col-12 col-md-6 col-xxl-4">
-          <div className="card rating-card">
-            <div className="hstack">
-              <div className="jacket rounded-start placeholder" />
-              <div className="card-body overflow-hidden user-select-none py-0 px-2">
-                <div className="fw-bold m-0 mb-1 placeholder">
-                  <span className="placeholder">#0 Music Title</span>
+      <div className="flow-row mb-6 [--gutter:0.5rem]">
+        <div className="w-full md:w-1/2 min-[87.5rem]:w-1/3">
+          <div className="panel rating-card">
+            <div className="inline-row">
+              <div className="jacket rounded-s-md skeleton-block" />
+              <div className="panel-body overflow-hidden select-none py-0 px-2">
+                <div className="font-bold m-0 mb-1 skeleton-block">
+                  <span className="skeleton-block">#0 Music Title</span>
                 </div>
-                <div className="text-truncate mb-1">
-                  <span className="placeholder">1010000</span>
+                <div className="truncate mb-1">
+                  <span className="skeleton-block">1010000</span>
                 </div>
-                <div className="text-truncate small rating-score">
-                  <span className="score-value placeholder">Master 10.0 ➛ 12.15</span>
+                <div className="truncate fine-print rating-score">
+                  <span className="score-value skeleton-block">Master 10.0 ➛ 12.15</span>
                 </div>
               </div>
             </div>
@@ -191,18 +191,18 @@ export function ChuniV2RatingPage() {
 
       {profile?.playerRating ? (
         <>
-          <div className="mb-3 d-flex align-items-center">
+          <div className="mb-4 flex items-center">
             <h2 className="mb-0">{t('ChuniV2.RatingPage.Overview')}</h2>
           </div>
-          <div className="mb-4">
-            <div className="card user-select-none mb-2">
-              <ul className="list-group list-group-flush my-1">
-                <li className="list-group-item">
+          <div className="mb-6">
+            <div className="panel select-none mb-2">
+              <ul className="item-list inset-list my-1">
+                <li className="list-entry">
                   <div>
                     {t('ChuniV2.RatingPage.PlayerRating')} {t('Common.Colon')} {rating(profile.playerRating)}
                   </div>
                 </li>
-                <li className="list-group-item">
+                <li className="list-entry">
                   <div>
                     {t('ChuniV2.RatingPage.HighestRating')} {t('Common.Colon')} {rating(profile.highestRating)}
                   </div>
@@ -210,7 +210,7 @@ export function ChuniV2RatingPage() {
               </ul>
             </div>
             {!loadingRating && profile.playerRating !== calculatedRating && (
-              <div className="alert alert-warning" role="alert">
+              <div className="notice notice-warning" role="alert">
                 {t('ChuniV2.RatingPage.DataVersionWarning')}
               </div>
             )}
@@ -223,11 +223,11 @@ export function ChuniV2RatingPage() {
 
       {!loadingRating && newRating && (
         <>
-          <div className="mb-3 d-flex align-items-center">
+          <div className="mb-4 flex items-center">
             <h2 className="mb-0">{t('ChuniV2.RatingPage.New')}</h2>
-            <span className="badge bg-primary rounded-pill ms-2">{rating(newTotal / 20)}</span>
+            <span className="tag bg-primary rounded-full ms-2">{rating(newTotal / 20)}</span>
           </div>
-          <div className="row mb-4 g-2">
+          <div className="flow-row mb-6 [--gutter:0.5rem]">
             {newRating.map((item, index) => (
               <RatingRecord
                 item={item}
@@ -242,11 +242,11 @@ export function ChuniV2RatingPage() {
 
       {!loadingRating && top && (
         <>
-          <div className="mb-3 d-flex align-items-center">
+          <div className="mb-4 flex items-center">
             <h2 className="mb-0">{t('ChuniV2.RatingPage.Best')}</h2>
-            <span className="badge bg-primary rounded-pill ms-2">{rating(topTotal / 30)}</span>
+            <span className="tag bg-primary rounded-full ms-2">{rating(topTotal / 30)}</span>
           </div>
-          <div className="row mb-4 g-2">
+          <div className="flow-row mb-6 [--gutter:0.5rem]">
             {top.map((item, index) => (
               <RatingRecord
                 item={item}
@@ -261,11 +261,11 @@ export function ChuniV2RatingPage() {
 
       {!loadingRecent && recent && (
         <>
-          <div className="mb-3 d-flex align-items-center">
+          <div className="mb-4 flex items-center">
             <h2 className="mb-0">{t('ChuniV2.RatingPage.Recent')}</h2>
-            <span className="badge bg-primary rounded-pill ms-2">{rating(recentTotal / 10)}</span>
+            <span className="tag bg-primary rounded-full ms-2">{rating(recentTotal / 10)}</span>
           </div>
-          <div className="row mb-4 g-2">
+          <div className="flow-row mb-6 [--gutter:0.5rem]">
             {recent.map((item, index) => (
               <RatingRecord
                 item={item}

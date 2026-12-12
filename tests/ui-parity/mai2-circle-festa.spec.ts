@@ -370,8 +370,8 @@ async function installStorage(context: BrowserContext, theme: 'light' | 'dark', 
 async function settle(page: Page, marker: string) {
   await page.locator('h1.page-heading').waitFor({ state: 'visible', timeout: 30_000 });
   await page.getByText(marker, { exact: false }).first().waitFor({ state: 'visible', timeout: 30_000 });
-  await expect(page.locator('.placeholder')).toHaveCount(0);
-  await expect(page.locator('.progress.fixed-top')).toHaveCount(0, { timeout: 30_000 });
+  await expect(page.locator(':is(.placeholder, .skeleton-block)')).toHaveCount(0);
+  await expect(page.locator(':is(.progress.fixed-top, .loading-line)')).toHaveCount(0, { timeout: 30_000 });
   await page.waitForFunction(
     () => Array.from(document.images).every((image) => image.complete && image.naturalWidth > 0),
     undefined,
@@ -464,8 +464,8 @@ test.describe('Maimai2 Circle and Festa parity', () => {
       const oldManagement = oldPage.getByRole('heading', { name: '管理圈子' }).locator('..');
       const newManagement = newPage.getByRole('heading', { name: '管理圈子' }).locator('..');
       await Promise.all([
-        oldManagement.locator('.pagination').first().locator('.page-item').last().locator('a').click(),
-        newManagement.locator('.pagination').first().locator('.page-item').last().locator('a').click(),
+        oldManagement.locator(':is(.pagination, .pager)').first().locator(':is(.page-item, .pager-entry)').last().locator('a').click(),
+        newManagement.locator('.pager').first().getByRole('button', { name: '下一页' }).click(),
       ]);
       await Promise.all([
         oldPage.getByText('Fixture Member 11').waitFor(),

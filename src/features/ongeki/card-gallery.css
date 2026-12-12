@@ -1,5 +1,5 @@
 /* 等价旧版 ongeki-card-gallery.component.css */
-.btn-top {
+.gallery-top-action {
   width: 5em;
 }
 
@@ -9,7 +9,7 @@
 }
 
 /*
- * Bootstrap's Collapse plugin animates the filter panel's height while keeping
+ * A collapsible disclosure animates the filter panel's height while keeping
  * its contents mounted. React used to remove the panel when collapsed, which
  * made the Show/Hide links jump the page instead of animating. The grid track
  * gives us the same auto-height transition without hard-coding the panel's

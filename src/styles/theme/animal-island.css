@@ -360,8 +360,8 @@
 [data-theme='animal-island'] h5,
 [data-theme='animal-island'] h6,
 [data-theme='animal-island'] strong,
-[data-theme='animal-island'] .fw-bold,
-[data-theme='animal-island'] .fw-semibold {
+[data-theme='animal-island'] .font-bold,
+[data-theme='animal-island'] .font-semibold {
   color: var(--ui-emphasis);
   font-weight: 700 !important;
   letter-spacing: 0.02em;
@@ -387,7 +387,7 @@
 }
 
 /* Buttons: rounded, warm, and tactile. Only primary/danger receive the thick stack. */
-[data-theme='animal-island'] .btn,
+[data-theme='animal-island'] .action,
 [data-theme='animal-island'] [data-slot='button'] {
   min-height: 40px;
   padding-inline: 1.2rem;
@@ -401,7 +401,7 @@
   transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-[data-theme='animal-island'] .btn:hover:not(:disabled):not(.disabled),
+[data-theme='animal-island'] .action:hover:not(:disabled):not(.disabled),
 [data-theme='animal-island'] [data-slot='button']:hover:not(:disabled) {
   color: var(--ui-control-hover-foreground);
   background: var(--ui-control-hover-background);
@@ -410,7 +410,7 @@
   transform: translateY(-1px);
 }
 
-[data-theme='animal-island'] .btn:active:not(:disabled):not(.disabled),
+[data-theme='animal-island'] .action:active:not(:disabled):not(.disabled),
 [data-theme='animal-island'] [data-slot='button']:active:not(:disabled) {
   color: var(--ui-control-active-foreground);
   background: var(--ui-control-active-background);
@@ -419,14 +419,14 @@
   transform: translateY(1px);
 }
 
-[data-theme='animal-island'] .btn:focus-visible,
+[data-theme='animal-island'] .action:focus-visible,
 [data-theme='animal-island'] [data-slot='button']:focus-visible {
   outline: 2px solid var(--animal-primary-color) !important;
   outline-offset: 2px;
   box-shadow: none;
 }
 
-[data-theme='animal-island'] .btn-primary,
+[data-theme='animal-island'] .action-primary,
 [data-theme='animal-island'] [data-slot='button'][data-variant='default'] {
   color: var(--ui-primary-foreground) !important;
   background: var(--ui-primary-control-background) !important;
@@ -434,14 +434,14 @@
   box-shadow: 0 5px 0 #bdaea0 !important;
 }
 
-[data-theme='animal-island'] .btn-primary:hover:not(:disabled):not(.disabled),
+[data-theme='animal-island'] .action-primary:hover:not(:disabled):not(.disabled),
 [data-theme='animal-island'] [data-slot='button'][data-variant='default']:hover:not(:disabled) {
   background: var(--ui-primary-control-hover-background) !important;
   border-color: var(--ui-primary-control-hover-border) !important;
   box-shadow: 0 6px 0 #bdaea0 !important;
 }
 
-[data-theme='animal-island'] .btn-primary:active:not(:disabled):not(.disabled),
+[data-theme='animal-island'] .action-primary:active:not(:disabled):not(.disabled),
 [data-theme='animal-island'] [data-slot='button'][data-variant='default']:active:not(:disabled) {
   background: var(--ui-primary-control-active-background) !important;
   border-color: var(--ui-primary-control-active-border) !important;
@@ -449,7 +449,7 @@
   transform: translateY(2px);
 }
 
-[data-theme='animal-island'] .btn-danger,
+[data-theme='animal-island'] .action-danger,
 [data-theme='animal-island'] [data-slot='button'][data-variant='destructive'] {
   color: var(--ui-destructive-foreground) !important;
   background: var(--ui-destructive-control-background) !important;
@@ -457,63 +457,63 @@
   box-shadow: 0 5px 0 #a94444 !important;
 }
 
-[data-theme='animal-island'] .btn-danger:hover:not(:disabled):not(.disabled),
+[data-theme='animal-island'] .action-danger:hover:not(:disabled):not(.disabled),
 [data-theme='animal-island'] [data-slot='button'][data-variant='destructive']:hover:not(:disabled) {
   background: var(--ui-destructive-control-hover-background) !important;
   border-color: var(--ui-destructive-control-hover-border) !important;
   box-shadow: 0 6px 0 #a94444 !important;
 }
 
-[data-theme='animal-island'] .btn-outline-primary {
+[data-theme='animal-island'] .action-outline-primary {
   color: var(--ui-primary-text) !important;
   background: var(--ui-primary-subtle) !important;
   border-color: var(--ui-primary) !important;
 }
 
-[data-theme='animal-island'] .btn-outline-primary:hover:not(:disabled) {
+[data-theme='animal-island'] .action-outline-primary:hover:not(:disabled) {
   color: var(--ui-primary-foreground) !important;
   background: var(--ui-primary) !important;
   border-color: var(--ui-primary-active) !important;
 }
 
-[data-theme='animal-island'] .btn-outline-danger {
+[data-theme='animal-island'] .action-outline-danger {
   color: var(--ui-destructive-text) !important;
   background: var(--ui-destructive-subtle) !important;
   border-color: var(--ui-destructive) !important;
 }
 
-[data-theme='animal-island'] .btn-outline-danger:hover:not(:disabled) {
+[data-theme='animal-island'] .action-outline-danger:hover:not(:disabled) {
   color: var(--ui-destructive-foreground) !important;
   background: var(--ui-destructive) !important;
   border-color: var(--ui-destructive) !important;
 }
 
-[data-theme='animal-island'] .btn-outline-warning {
+[data-theme='animal-island'] .action-outline-warning {
   color: var(--ui-warning-text) !important;
   background: var(--ui-warning-subtle) !important;
   border-color: var(--ui-warning) !important;
 }
 
-[data-theme='animal-island'] .btn-outline-warning:hover:not(:disabled) {
+[data-theme='animal-island'] .action-outline-warning:hover:not(:disabled) {
   color: var(--ui-warning-control-foreground) !important;
   background: var(--ui-warning) !important;
   border-color: var(--ui-warning) !important;
 }
 
-[data-theme='animal-island'] .btn-success {
+[data-theme='animal-island'] .action-success {
   color: #253816 !important;
   background: var(--ui-success) !important;
   border-color: var(--ui-success) !important;
   box-shadow: 0 5px 0 var(--ui-success-text) !important;
 }
 
-[data-theme='animal-island'] .btn-outline-secondary {
+[data-theme='animal-island'] .action-outline-secondary {
   color: var(--ui-secondary-text) !important;
   background: var(--ui-secondary-subtle) !important;
   border-color: var(--ui-secondary) !important;
 }
 
-[data-theme='animal-island'] .btn-link,
+[data-theme='animal-island'] .action-link,
 [data-theme='animal-island'] [data-slot='button'][data-variant='link'] {
   min-height: auto;
   color: var(--ui-link) !important;
@@ -522,19 +522,19 @@
   box-shadow: none !important;
 }
 
-[data-theme='animal-island'] .btn-sm {
+[data-theme='animal-island'] .action-compact {
   min-height: 32px;
   padding-inline: 1rem;
   border-radius: 12px !important;
 }
 
-[data-theme='animal-island'] .btn-lg {
+[data-theme='animal-island'] .action-large {
   min-height: 48px;
   padding-inline: 2rem;
   border-radius: 24px !important;
 }
 
-[data-theme='animal-island'] .btn-icon {
+[data-theme='animal-island'] .action-icon {
   min-width: 42px;
   padding: 0;
 }
@@ -546,7 +546,7 @@
 }
 
 /* Cards and content wells use parchment, dot texture, and generous organic radii. */
-[data-theme='animal-island'] .card,
+[data-theme='animal-island'] .panel,
 [data-theme='animal-island'] .authorization-card,
 [data-theme='animal-island'] .json-view,
 [data-theme='animal-island'] [data-slot='card'],
@@ -563,25 +563,25 @@
   box-shadow: none !important;
 }
 
-[data-theme='animal-island'] .card-header,
-[data-theme='animal-island'] .card-footer {
+[data-theme='animal-island'] .panel-header,
+[data-theme='animal-island'] .panel-footer {
   color: var(--ui-emphasis);
   background: rgb(var(--ui-secondary-surface-rgb) / 72%);
   border-color: var(--ui-border);
   font-weight: 700;
 }
 
-[data-theme='animal-island'] .card-header:first-child {
+[data-theme='animal-island'] .panel-header:first-child {
   border-radius: 18px 18px 0 0;
 }
 
-[data-theme='animal-island'] .card-btn,
-[data-theme='animal-island'] .list-group-item-action {
+[data-theme='animal-island'] .interactive-panel,
+[data-theme='animal-island'] .interactive-entry {
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-[data-theme='animal-island'] .card-btn:hover,
-[data-theme='animal-island'] .list-group-item-action:hover {
+[data-theme='animal-island'] .interactive-panel:hover,
+[data-theme='animal-island'] .interactive-entry:hover {
   border-color: var(--ui-primary);
   transform: translateY(-2px);
 }
@@ -634,7 +634,7 @@
   color: var(--ui-warning-text) !important;
 }
 
-[data-theme='animal-island'] .badge,
+[data-theme='animal-island'] .tag,
 [data-theme='animal-island'] [data-slot='badge'] {
   padding: 0.35rem 0.65rem;
   border: 1.5px solid rgb(121 79 39 / 16%);
@@ -643,8 +643,8 @@
 }
 
 /* Forms */
-[data-theme='animal-island'] .form-control,
-[data-theme='animal-island'] .form-select,
+[data-theme='animal-island'] .field,
+[data-theme='animal-island'] .choice-field,
 [data-theme='animal-island'] [data-slot='input'],
 [data-theme='animal-island'] [data-slot='textarea'],
 [data-theme='animal-island'] [data-slot='select-trigger'],
@@ -665,8 +665,8 @@
   border-radius: 18px !important;
 }
 
-[data-theme='animal-island'] .form-control:focus,
-[data-theme='animal-island'] .form-select:focus,
+[data-theme='animal-island'] .field:focus,
+[data-theme='animal-island'] .choice-field:focus,
 [data-theme='animal-island'] [data-slot='input']:focus,
 [data-theme='animal-island'] [data-slot='textarea']:focus,
 [data-theme='animal-island'] [data-slot='select-trigger']:focus,
@@ -682,7 +682,7 @@
   transform: translateY(-1px);
 }
 
-[data-theme='animal-island'] .form-control::placeholder,
+[data-theme='animal-island'] .field::placeholder,
 [data-theme='animal-island'] input::placeholder,
 [data-theme='animal-island'] textarea::placeholder {
   color: var(--ui-muted-foreground);
@@ -690,8 +690,8 @@
   opacity: 0.72;
 }
 
-[data-theme='animal-island'] .form-control:disabled,
-[data-theme='animal-island'] .form-select:disabled,
+[data-theme='animal-island'] .field:disabled,
+[data-theme='animal-island'] .choice-field:disabled,
 [data-theme='animal-island'] input:disabled,
 [data-theme='animal-island'] textarea:disabled,
 [data-theme='animal-island'] select:disabled {
@@ -699,7 +699,7 @@
   opacity: 0.65;
 }
 
-[data-theme='animal-island'] .form-check-input,
+[data-theme='animal-island'] .check-input,
 [data-theme='animal-island'] [data-slot='checkbox'] {
   width: 1.25rem;
   height: 1.25rem;
@@ -710,11 +710,11 @@
   box-shadow: none;
 }
 
-[data-theme='animal-island'] .form-check-input[type='radio'] {
+[data-theme='animal-island'] .check-input[type='radio'] {
   border-radius: 12px !important;
 }
 
-[data-theme='animal-island'] .form-check-input:checked,
+[data-theme='animal-island'] .check-input:checked,
 [data-theme='animal-island'] [data-slot='checkbox'][data-state='checked'] {
   color: #493b29;
   background-color: #f5c31c;
@@ -722,7 +722,7 @@
 }
 
 /* Tables, alerts, lists, tabs and page controls. */
-[data-theme='animal-island'] .table-responsive {
+[data-theme='animal-island'] .table-scroll {
   max-width: 100%;
   overflow-x: auto;
   overflow-y: hidden;
@@ -734,28 +734,28 @@
   border-radius: 20px;
 }
 
-[data-theme='animal-island'] .table {
+[data-theme='animal-island'] .data-table {
   color: var(--ui-table-foreground);
   background: transparent;
   border-color: var(--ui-table-border);
 }
 
-[data-theme='animal-island'] .table > :not(caption) > * > * {
+[data-theme='animal-island'] .data-table > :not(caption) > * > * {
   color: inherit;
   background-color: transparent;
   border-color: var(--ui-table-border);
 }
 
-[data-theme='animal-island'] .table-striped > tbody > tr:nth-of-type(odd) > * {
+[data-theme='animal-island'] .striped-rows > tbody > tr:nth-of-type(odd) > * {
   background: var(--ui-table-striped-background);
 }
 
-[data-theme='animal-island'] .table-hover > tbody > tr:hover > * {
+[data-theme='animal-island'] .highlight-rows > tbody > tr:hover > * {
   color: var(--ui-table-hover-foreground);
   background: var(--ui-table-hover-background);
 }
 
-[data-theme='animal-island'] .alert,
+[data-theme='animal-island'] .notice,
 [data-theme='animal-island'] [data-slot='alert'],
 [data-theme='animal-island'] .callout {
   color: var(--ui-card-foreground);
@@ -765,54 +765,54 @@
   box-shadow: var(--ui-shadow-sm);
 }
 
-[data-theme='animal-island'] .alert-warning,
+[data-theme='animal-island'] .notice-warning,
 [data-theme='animal-island'] .callout-warning {
   color: var(--ui-warning-text);
   background: var(--ui-warning-subtle);
   border-color: var(--ui-warning-border);
 }
 
-[data-theme='animal-island'] .alert-danger,
+[data-theme='animal-island'] .notice-danger,
 [data-theme='animal-island'] .callout-danger {
   color: var(--ui-destructive-text);
   background: var(--ui-destructive-subtle);
   border-color: var(--ui-destructive-border);
 }
 
-[data-theme='animal-island'] .alert-success,
+[data-theme='animal-island'] .notice-success,
 [data-theme='animal-island'] .callout-success {
   color: var(--ui-success-text);
   background: var(--ui-success-subtle);
   border-color: var(--ui-success-border);
 }
 
-[data-theme='animal-island'] .alert-info,
+[data-theme='animal-island'] .notice-info,
 [data-theme='animal-island'] .callout-info,
-[data-theme='animal-island'] .alert-primary,
+[data-theme='animal-island'] .notice-primary,
 [data-theme='animal-island'] .callout-primary {
   color: var(--ui-primary-text);
   background: var(--ui-primary-subtle);
   border-color: var(--ui-primary-border);
 }
 
-[data-theme='animal-island'] .list-group {
+[data-theme='animal-island'] .item-list {
   gap: 0.55rem;
 }
 
-[data-theme='animal-island'] .list-group-item {
+[data-theme='animal-island'] .list-entry {
   color: var(--ui-foreground);
   background: var(--ui-card);
   border: 1.5px solid var(--ui-border) !important;
   border-radius: 16px !important;
 }
 
-[data-theme='animal-island'] .list-group-item.active {
+[data-theme='animal-island'] .list-entry.active {
   color: #493b29;
   background: #b7c6e5;
   border-color: #889df0 !important;
 }
 
-[data-theme='animal-island'] .nav-tabs,
+[data-theme='animal-island'] .tab-strip,
 [data-theme='animal-island'] [data-slot='tabs-list'] {
   gap: 0.35rem;
   padding: 0.35rem;
@@ -821,7 +821,7 @@
   border-radius: 18px;
 }
 
-[data-theme='animal-island'] .nav-tabs .nav-link,
+[data-theme='animal-island'] .tab-strip .tab-button,
 [data-theme='animal-island'] [data-slot='tabs-trigger'] {
   color: var(--ui-muted-foreground);
   border: 2px solid transparent !important;
@@ -829,13 +829,13 @@
   font-weight: 700;
 }
 
-[data-theme='animal-island'] .nav-tabs .nav-link:hover,
+[data-theme='animal-island'] .tab-strip .tab-button:hover,
 [data-theme='animal-island'] [data-slot='tabs-trigger']:hover {
   color: var(--ui-link);
   background: var(--ui-accent-surface);
 }
 
-[data-theme='animal-island'] .nav-tabs .nav-link.active,
+[data-theme='animal-island'] .tab-strip .tab-button.active,
 [data-theme='animal-island'] [data-slot='tabs-trigger'][data-state='active'] {
   color: #493b29;
   background: #f5c31c;
@@ -843,11 +843,11 @@
   box-shadow: inset 0 -3px 0 rgb(114 93 66 / 16%);
 }
 
-[data-theme='animal-island'] .pagination {
+[data-theme='animal-island'] .pager {
   gap: 0.35rem;
 }
 
-[data-theme='animal-island'] .page-link {
+[data-theme='animal-island'] .pager-control {
   min-width: 2.1rem;
   min-height: 2.1rem;
   display: grid;
@@ -859,7 +859,7 @@
   box-shadow: var(--ui-shadow-sm);
 }
 
-[data-theme='animal-island'] .page-item.active .page-link {
+[data-theme='animal-island'] .pager-entry.active .pager-control {
   color: #493b29;
   background: #19c8b9;
   border-color: #11a89b !important;
@@ -902,7 +902,7 @@
   backdrop-filter: blur(18px) saturate(125%);
 }
 
-[data-theme='animal-island'] .navbar-brand {
+[data-theme='animal-island'] .shell-brand {
   color: var(--ui-emphasis);
   font-size: 1.35rem;
   font-weight: 900;
@@ -910,11 +910,11 @@
   text-decoration: none;
 }
 
-[data-theme='animal-island'] .navbar-brand:hover {
+[data-theme='animal-island'] .shell-brand:hover {
   color: var(--ui-primary-text);
 }
 
-[data-theme='animal-island'] .navbar-brand img {
+[data-theme='animal-island'] .shell-brand img {
   filter: drop-shadow(0 2px 0 rgb(121 79 39 / 18%));
 }
 
@@ -1015,8 +1015,7 @@
 
 [data-theme='animal-island'] [data-slot='dialog-overlay'],
 [data-theme='animal-island'] [data-slot='sheet-overlay'],
-[data-theme='animal-island'] .modal-backdrop,
-[data-theme='animal-island'] .offcanvas-backdrop {
+[data-theme='animal-island'] .dialog-shade {
   background: var(--ui-overlay) !important;
   opacity: 1 !important;
   backdrop-filter: blur(3px);
@@ -1024,10 +1023,8 @@
 
 [data-theme='animal-island'] [data-slot='dialog-content'],
 [data-theme='animal-island'] [data-slot='sheet-content'],
-[data-theme='animal-island'] .modal-content,
-[data-theme='animal-island'] .compat-modal,
-[data-theme='animal-island'] .offcanvas,
-[data-theme='animal-island'] .compat-offcanvas {
+[data-theme='animal-island'] .dialog-panel,
+[data-theme='animal-island'] .app-dialog {
   color: var(--ui-card-foreground) !important;
   background: var(--ui-card) !important;
   border: 2px solid var(--ui-border) !important;
@@ -1042,7 +1039,7 @@
 
 [data-theme='animal-island'] [data-slot='dialog-close'],
 [data-theme='animal-island'] [data-sheet-close],
-[data-theme='animal-island'] .btn-close {
+[data-theme='animal-island'] .dismiss-button {
   border-radius: 50% !important;
 }
 
@@ -1086,8 +1083,8 @@
   z-index: 1070 !important;
 }
 
-[data-theme='animal-island'] .modal-header,
-[data-theme='animal-island'] .modal-footer {
+[data-theme='animal-island'] .dialog-heading,
+[data-theme='animal-island'] .dialog-actions {
   border-color: var(--ui-border);
 }
 
@@ -1204,22 +1201,19 @@
   to { opacity: 0; }
 }
 
-[data-theme='animal-island'] .cards-unbind-button.btn-close {
+[data-theme='animal-island'] .cards-unbind-button.dismiss-button {
   width: 2.6rem;
   height: 2.6rem;
   padding: 0 !important;
   opacity: 1;
   background-color: var(--ui-destructive) !important;
-  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23fff'%3e%3cpath d='M.293.293a1 1 0 0 1 1.414 0L8 6.586 14.293.293a1 1 0 1 1 1.414 1.414L9.414 8l6.293 6.293a1 1 0 0 1-1.414 1.414L6.586 9.414.293 15.707a1 1 0 0 1-1.414-1.414L6.586 8 .293 1.707a1 1 0 0 1 0-1.414z'/%3e%3c/svg%3e") !important;
-  background-position: center !important;
-  background-size: 0.9rem !important;
-  background-repeat: no-repeat !important;
+  color: var(--ui-destructive-foreground);
   border: 2px solid var(--ui-destructive-border) !important;
   border-radius: 50% !important;
   box-shadow: 0 4px 0 #a94444 !important;
 }
 
-[data-theme='animal-island'] .cards-unbind-button.btn-close:hover {
+[data-theme='animal-island'] .cards-unbind-button.dismiss-button:hover {
   background-color: var(--ui-destructive-control-hover-background) !important;
   transform: translateY(-1px);
 }
@@ -1326,7 +1320,7 @@
   opacity: 0;
 }
 
-[data-theme='animal-island'] .footer a {
+[data-theme='animal-island'] .footer :is(a, .menu-caret) {
   color: var(--ui-emphasis);
   font-weight: 700;
 }

@@ -40,11 +40,6 @@
 
 .maimai2-recent-page .detail-table { border-radius: 0.5rem; overflow: hidden; }
 
-/* Tailwind's visibility utility also uses `.collapse`; restore Bootstrap's expanded state locally. */
-.maimai2-recent-page .collapse.show {
-  display: block;
-  visibility: visible;
-}
 
 .maimai2-recent-page .dx-rating-container {
   border-radius: 0.5rem;
@@ -81,7 +76,7 @@
 /* Liquefy's 20px card radius swallows the 4px this score strip leaves on each side, so give it the
    horizontal padding a card body would have. Scoped to the theme: the legacy card radius is small
    enough that the original spacing reads fine there. */
-[data-theme='liquefy'] .maimai2-recent-page .card.bg-secondary-subtle {
+[data-theme='liquefy'] .maimai2-recent-page .panel.bg-subdued-soft {
   padding-inline: 1rem;
 }
 

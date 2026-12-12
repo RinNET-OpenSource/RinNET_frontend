@@ -324,7 +324,7 @@ async function waitForCatalog(page: Page) {
 async function settle(page: Page, selector: string, count: number) {
   await page.locator('h1.page-heading').waitFor({ state: 'visible', timeout: 30_000 });
   await expect(page.locator(selector)).toHaveCount(count, { timeout: 30_000 });
-  await expect(page.locator('.progress.fixed-top')).toHaveCount(0, { timeout: 30_000 });
+  await expect(page.locator(':is(.progress.fixed-top, .loading-line)')).toHaveCount(0, { timeout: 30_000 });
   await page.evaluate(async () => {
     await document.fonts.ready;
     await Promise.all(Array.from(document.images, (image) => image.decode().catch(() => undefined)));
@@ -382,7 +382,7 @@ test.describe('Chunithm v2 recent and settings parity', () => {
         oldPage.reload({ waitUntil: 'domcontentloaded' }),
         newPage.reload({ waitUntil: 'domcontentloaded' }),
       ]);
-      await Promise.all([settle(oldPage, '.this-page > .card', recentRows.length), settle(newPage, '.this-page > .card', recentRows.length)]);
+      await Promise.all([settle(oldPage, '.this-page > :is(.card, .panel)', recentRows.length), settle(newPage, '.this-page > :is(.card, .panel)', recentRows.length)]);
       const [oldRecent, newRecent] = await Promise.all([
         oldPage.screenshot({ animations: 'disabled', caret: 'hide' }),
         newPage.screenshot({ animations: 'disabled', caret: 'hide' }),
@@ -390,7 +390,7 @@ test.describe('Chunithm v2 recent and settings parity', () => {
       await compare(oldRecent, newRecent, testInfo, `recent-${theme}`);
 
       for (const page of [oldPage, newPage]) {
-        await page.locator('.this-page > .card').first().locator('.card-footer .text-primary').click();
+        await page.locator('.this-page > :is(.card, .panel)').first().locator(':is(.card-footer, .panel-footer) .text-primary').click();
       }
       await Promise.all([
         oldPage.getByRole('dialog').waitFor({ state: 'visible' }),
@@ -412,7 +412,7 @@ test.describe('Chunithm v2 recent and settings parity', () => {
         oldPage.goto(`${LEGACY_ORIGIN}/chuni/v2/setting`, { waitUntil: 'domcontentloaded' }),
         newPage.goto(`${REACT_ORIGIN}/chuni/v2/setting`, { waitUntil: 'domcontentloaded' }),
       ]);
-      await Promise.all([settle(oldPage, '.version-box > .card', 2), settle(newPage, '.version-box > .card', 2)]);
+      await Promise.all([settle(oldPage, '.version-box > :is(.card, .panel)', 2), settle(newPage, '.version-box > :is(.card, .panel)', 2)]);
       const [oldSetting, newSetting] = await Promise.all([
         oldPage.screenshot({ animations: 'disabled', caret: 'hide' }),
         newPage.screenshot({ animations: 'disabled', caret: 'hide' }),

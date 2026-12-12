@@ -1,3 +1,4 @@
+import { ActionButton, DismissButton } from '@/components/shared/Actions';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Dialog, DialogContent } from '@/components/ui/dialog';
@@ -132,14 +133,14 @@ function PortraitDialog({
     <Dialog open={open} onOpenChange={(value) => !value && onClose()}>
       <DialogContent
         showCloseButton={false}
-        className="maimai2-portrait-dialog max-h-[85vh] max-w-lg gap-0 overflow-hidden border border-[var(--bs-border-color)] bg-[var(--bs-body-bg)] p-0 shadow-[var(--bs-box-shadow-lg)]"
+        className="maimai2-portrait-dialog max-h-[85vh] max-w-lg gap-0 overflow-hidden border border-[var(--ui-border)] bg-[var(--ui-background)] p-0 shadow-[var(--ui-shadow-lg)]"
       >
-        <div className="modal-header">
-          <h4 className="modal-title">Change User Portrait</h4>
-          <button type="button" className="btn-close" aria-label="Close" onClick={onClose} />
+        <div className="dialog-heading">
+          <h4 className="dialog-caption">Change User Portrait</h4>
+          <DismissButton type="button" aria-label="Close" onClick={onClose} />
         </div>
-        <div className="modal-body overflow-y-auto">
-          <div className="d-grid mb-3">
+        <div className="dialog-body overflow-y-auto">
+          <div className="grid mb-4">
             <div hidden>
               <input
                 ref={inputRef}
@@ -148,11 +149,11 @@ function PortraitDialog({
                 onChange={(event) => setFile(event.target.files?.[0] ?? null)}
               />
             </div>
-            <div>{preview && <img className="portrait-preview img-fluid" src={preview} alt="" />}</div>
+            <div>{preview && <img className="portrait-preview max-w-full h-auto" src={preview} alt="" />}</div>
           </div>
-          <button className="btn btn-primary btn-sm" disabled={!file || uploading} onClick={() => void upload()}>
+          <ActionButton variant="primary" size="sm" disabled={!file || uploading} onClick={() => void upload()}>
             {t('Common.OK')}
-          </button>
+          </ActionButton>
         </div>
       </DialogContent>
     </Dialog>
@@ -230,71 +231,71 @@ export function Maimai2SettingPage() {
       <h1 className="page-heading">{t('Maimai2.Setting.Title')}</h1>
       {profile && (
         <>
-          <div className="card mb-3">
-            <div className="card-header">{t('Maimai2.Setting.UserName')}</div>
-            <div className="card-body">
-              <h5 className="card-title">{t('Maimai2.Setting.UserNameTitle')}</h5>
+          <div className="panel mb-4">
+            <div className="panel-header">{t('Maimai2.Setting.UserName')}</div>
+            <div className="panel-body">
+              <h5 className="panel-title">{t('Maimai2.Setting.UserNameTitle')}</h5>
               <form onSubmit={(event) => event.preventDefault()}>
                 <input
                   value={userName}
                   onChange={(event) => { setUserName(event.target.value); setUserNameTouched(true); }}
                   type="text"
-                  className="form-control mb-3"
+                  className="field mb-4"
                   id="username"
                 />
               </form>
-              <div className="d-flex justify-content-between align-items-center">
-                <div className="text-muted small align-text-bottom">{t('Maimai2.Setting.UserNameSubTitle')}</div>
-                <a className="btn btn-primary" onClick={() => void changeUserName()}>{t('Maimai2.Setting.UserNameChangeButton')}</a>
+              <div className="flex justify-between items-center">
+                <div className="text-muted-foreground fine-print align-text-bottom">{t('Maimai2.Setting.UserNameSubTitle')}</div>
+                <ActionButton variant="primary" onClick={() => void changeUserName()}>{t('Maimai2.Setting.UserNameChangeButton')}</ActionButton>
               </div>
             </div>
           </div>
 
-          <div className="card mb-3">
-            <div className="card-header">{t('Maimai2.Setting.UserIcon')}</div>
-            <div className="card-body">
-              <h5 className="card-title" />
-              <h5 className="card-text">
+          <div className="panel mb-4">
+            <div className="panel-header">{t('Maimai2.Setting.UserIcon')}</div>
+            <div className="panel-body">
+              <h5 className="panel-title" />
+              <h5 className="panel-text">
                 {t('Maimai2.Setting.UserIconTips')}
                 <ul>
                   <li>{t('Maimai2.Setting.UserIconLimit1')} &lt; <b>{divMaxLength * 10} kb</b>.</li>
                   <li>{t('Maimai2.Setting.UserIconLimit2')}</li>
                 </ul>
               </h5>
-              <div className="d-flex justify-content-between align-items-end">
-                <div className="text-muted small align-text-bottom">{t('Maimai2.Setting.UserIconSubTitle')}</div>
-                <a className="btn btn-primary" onClick={() => setPortraitOpen(true)}>{t('Maimai2.Setting.UserIconChangeButton')}</a>
+              <div className="flex justify-between items-end">
+                <div className="text-muted-foreground fine-print align-text-bottom">{t('Maimai2.Setting.UserIconSubTitle')}</div>
+                <ActionButton variant="primary" onClick={() => setPortraitOpen(true)}>{t('Maimai2.Setting.UserIconChangeButton')}</ActionButton>
               </div>
             </div>
           </div>
 
-          <div className="card mb-3">
-            <div className="card-header">{t('Maimai2.Setting.RedemptionCode')}</div>
-            <div className="card-body">
-              <h5 className="card-title">{t('Maimai2.Setting.RedemptionCodeTitle')}</h5>
+          <div className="panel mb-4">
+            <div className="panel-header">{t('Maimai2.Setting.RedemptionCode')}</div>
+            <div className="panel-body">
+              <h5 className="panel-title">{t('Maimai2.Setting.RedemptionCodeTitle')}</h5>
               <form onSubmit={(event) => event.preventDefault()}>
                 <input
                   value={redeemCode}
                   onChange={(event) => { setRedeemCode(event.target.value); setRedeemTouched(true); }}
                   type="text"
-                  className="form-control mb-3"
+                  className="field mb-4"
                   id="redeemCode"
                 />
               </form>
-              <div className="d-flex justify-content-between align-items-center">
-                <div className="text-muted small align-text-bottom">{t('Maimai2.Setting.RedemptionCodeSubTitle')}</div>
-                <a className="btn btn-primary" onClick={() => void activateRedeemCode()}>{t('Maimai2.Setting.RedeemButton')}</a>
+              <div className="flex justify-between items-center">
+                <div className="text-muted-foreground fine-print align-text-bottom">{t('Maimai2.Setting.RedemptionCodeSubTitle')}</div>
+                <ActionButton variant="primary" onClick={() => void activateRedeemCode()}>{t('Maimai2.Setting.RedeemButton')}</ActionButton>
               </div>
             </div>
           </div>
 
-          <div className="card mb-3">
-            <div className="card-header text-danger">{t('Maimai2.Setting.ExportData')}</div>
-            <div className="card-body">
-              <h5 className="card-text">{t('Maimai2.Setting.ExportDataTitle')}</h5>
-              <div className="d-flex justify-content-between align-items-end">
-                <div className="text-muted small align-text-bottom">{t('Maimai2.Setting.ExportDataSubTitle')}</div>
-                <a className="btn btn-primary" onClick={() => void downloadFile()}>{t('Maimai2.Setting.ExportDataSubButton')}</a>
+          <div className="panel mb-4">
+            <div className="panel-header text-destructive">{t('Maimai2.Setting.ExportData')}</div>
+            <div className="panel-body">
+              <h5 className="panel-text">{t('Maimai2.Setting.ExportDataTitle')}</h5>
+              <div className="flex justify-between items-end">
+                <div className="text-muted-foreground fine-print align-text-bottom">{t('Maimai2.Setting.ExportDataSubTitle')}</div>
+                <ActionButton variant="primary" onClick={() => void downloadFile()}>{t('Maimai2.Setting.ExportDataSubButton')}</ActionButton>
               </div>
             </div>
           </div>

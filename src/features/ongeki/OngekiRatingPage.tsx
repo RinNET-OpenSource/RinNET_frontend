@@ -1,6 +1,7 @@
+import { TriangleAlert } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ExclamationTriangleFill } from 'react-bootstrap-icons';
+
 import { api } from '@/lib/api/client';
 import { notice } from '@/lib/message';
 import { dbGetByKey } from '@/lib/db/db';
@@ -218,8 +219,8 @@ export function OngekiRatingPage() {
         className={
           'difficulty ' +
           DIFF_CLASS[name] +
-          ' badge rounded-pill' +
-          (item.level === 10 ? ' text-danger border border-danger' : '')
+          ' tag rounded-full' +
+          (item.level === 10 ? ' text-destructive border border-destructive' : '')
         }
       >
         {levelData ? toLevelDecimal(levelData) ?? name : name}
@@ -228,12 +229,12 @@ export function OngekiRatingPage() {
   };
 
   const newTechItem = (item: PlayerNewRatingItem, index: number, type: NewRatingType) => (
-    <div className="col" key={`${type}-${index}`}>
+    <div key={`${type}-${index}`}>
       <div
-        className="card rating-card card-btn user-select-none"
+        className="panel rating-card interactive-panel select-none"
         onClick={() => item.musicInfo && setDetailMusic(item.musicInfo)}
       >
-        <div className="hstack">
+        <div className="inline-row">
           {enableImages && (
             <img
               className="new-jacket"
@@ -243,23 +244,23 @@ export function OngekiRatingPage() {
             />
           )}
           {item.musicId !== 0 && (
-            <div className="card-body small overflow-hidden py-0 px-2">
-              <div className="text-truncate fw-bold m-0">
+            <div className="panel-body fine-print overflow-hidden py-0 px-2">
+              <div className="truncate font-bold m-0">
                 {item.musicInfo ? item.musicInfo.name : `MusicID:${item.musicId}`}
               </div>
-              <div className="d-flex align-items-center gap-1">
+              <div className="flex items-center gap-1">
                 {levelBadge(item)}
                 <div>{item.techScoreMax}</div>
               </div>
             </div>
           )}
           {item.musicId === 0 && (
-            <div className="card-body overflow-hidden py-0 px-4 text-truncate">No Record</div>
+            <div className="panel-body overflow-hidden py-0 px-6 truncate">No Record</div>
           )}
         </div>
-        <div className="card-footer p-0 px-1">
-          <div className="d-flex align-items-center justify-content-between">
-            <div className="d-flex align-items-center">
+        <div className="panel-footer p-0 px-1">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center">
               <div className="honor">
                 <img
                   className="honor-badge"
@@ -304,12 +305,12 @@ export function OngekiRatingPage() {
                 />
               </div>
               {item.musicInfo && (
-                <div className="text-truncate small">
+                <div className="truncate fine-print">
                   <span className="score-value">{(calcRate1000(item, type) / 1000).toFixed(3)}</span>
                 </div>
               )}
             </div>
-            <div className="small fw-bold">#{index + 1}</div>
+            <div className="fine-print font-bold">#{index + 1}</div>
           </div>
         </div>
       </div>
@@ -317,12 +318,12 @@ export function OngekiRatingPage() {
   );
 
   const newPlatinumItem = (item: PlayerNewRatingItem, index: number) => (
-    <div className="col" key={`p-${index}`}>
+    <div key={`p-${index}`}>
       <div
-        className="card rating-card card-btn user-select-none"
+        className="panel rating-card interactive-panel select-none"
         onClick={() => item.musicInfo && setDetailMusic(item.musicInfo)}
       >
-        <div className="hstack">
+        <div className="inline-row">
           {enableImages && (
             <img
               className="new-jacket"
@@ -332,23 +333,23 @@ export function OngekiRatingPage() {
             />
           )}
           {item.musicId !== 0 && (
-            <div className="card-body small overflow-hidden py-0 px-2">
-              <div className="text-truncate fw-bold m-0">
+            <div className="panel-body fine-print overflow-hidden py-0 px-2">
+              <div className="truncate font-bold m-0">
                 {item.musicInfo ? item.musicInfo.name : `MusicID:${item.musicId}`}
               </div>
-              <div className="d-flex align-items-center gap-1">
+              <div className="flex items-center gap-1">
                 {levelBadge(item)}
                 <div>{item.platinumScoreMax}</div>
               </div>
             </div>
           )}
           {item.musicId === 0 && (
-            <div className="card-body overflow-hidden py-0 px-4 text-truncate">No Record</div>
+            <div className="panel-body overflow-hidden py-0 px-6 truncate">No Record</div>
           )}
         </div>
-        <div className="card-footer p-0 px-1">
-          <div className="d-flex align-items-center justify-content-between">
-            <div className="d-flex align-items-center gap-1">
+        <div className="panel-footer p-0 px-1">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-1">
               <div className="honor">
                 <img
                   className="honor-star"
@@ -357,14 +358,14 @@ export function OngekiRatingPage() {
                 />
               </div>
               {item.musicInfo && (
-                <div className="text-truncate small">
+                <div className="truncate fine-print">
                   <span className="score-value">
                     {(calcRate1000(item, NewRatingType.Platinum) / 1000).toFixed(3)}
                   </span>
                 </div>
               )}
             </div>
-            <div className="small fw-bold">#{index + 1}</div>
+            <div className="fine-print font-bold">#{index + 1}</div>
           </div>
         </div>
       </div>
@@ -375,27 +376,27 @@ export function OngekiRatingPage() {
     const field = LEVEL_FIELD[item.level];
     const levelData = item.musicInfo ? (item.musicInfo[field] as string) : null;
     return (
-      <div className="col-12 col-md-6 col-xxl-4" key={`v1-${index}`}>
+      <div className="w-full md:w-1/2 min-[87.5rem]:w-1/3" key={`v1-${index}`}>
         <div
-          className="card rating-card card-btn user-select-none"
+          className="panel rating-card interactive-panel select-none"
           onClick={() => item.musicInfo && setDetailMusic(item.musicInfo)}
         >
-          <div className="hstack">
+          <div className="inline-row">
             {enableImages && (
               <img
-                className="jacket rounded-start"
+                className="jacket rounded-s-md"
                 src={jacketSrc(item.musicId)}
                 onError={(e) => ((e.target as HTMLImageElement).src = defaultJacket)}
                 alt=""
               />
             )}
             {item.musicId !== 0 && (
-              <div className="card-body overflow-hidden py-0 px-2">
-                <div className="text-truncate fw-bold m-0">
+              <div className="panel-body overflow-hidden py-0 px-2">
+                <div className="truncate font-bold m-0">
                   <span>#{index + 1}</span> {item.musicInfo ? item.musicInfo.name : `MusicID:${item.musicId}`}
                 </div>
-                <div className="text-truncate">{item.value}</div>
-                <div className="text-truncate small">
+                <div className="truncate">{item.value}</div>
+                <div className="truncate fine-print">
                   {levelBadge(item)}
                   {item.musicInfo && levelData && (
                     <>
@@ -407,7 +408,7 @@ export function OngekiRatingPage() {
               </div>
             )}
             {item.musicId === 0 && (
-              <div className="card-body overflow-hidden py-0 px-4 text-truncate">No Record</div>
+              <div className="panel-body overflow-hidden py-0 px-6 truncate">No Record</div>
             )}
           </div>
         </div>
@@ -422,21 +423,21 @@ export function OngekiRatingPage() {
       {ratingV2 && (
         <>
           {profile && (
-            <div className="mb-3 d-flex align-items-center">
+            <div className="mb-4 flex items-center">
               <h2 className="mb-0">{t('Ongeki.RatingPage.Overview')}</h2>
             </div>
           )}
           {profile && (
-            <div className="mb-4">
-              <div className="card user-select-none mb-2">
-                <ul className="list-group list-group-flush my-1">
-                  <li className="list-group-item">
+            <div className="mb-6">
+              <div className="panel select-none mb-2">
+                <ul className="item-list inset-list my-1">
+                  <li className="list-entry">
                     <div>
                       {t('Ongeki.RatingPage.PlayerRating')} {t('Common.Colon')}{' '}
                       {(profile.newPlayerRating / 1000).toFixed(3)}
                     </div>
                   </li>
-                  <li className="list-group-item">
+                  <li className="list-entry">
                     <div>
                       {t('Ongeki.RatingPage.HighestRating')} {t('Common.Colon')}{' '}
                       {(profile.newHighestRating / 1000).toFixed(3)}
@@ -445,31 +446,31 @@ export function OngekiRatingPage() {
                 </ul>
               </div>
               {avgRating !== (profile.newPlayerRating / 1000).toFixed(3) && (
-                <div className="alert alert-warning" role="alert">
+                <div className="notice notice-warning" role="alert">
                   {t('Ongeki.RatingPage.DataVersionWarning')}
                 </div>
               )}
             </div>
           )}
-          <div className="mb-3 d-flex align-items-center">
+          <div className="mb-4 flex items-center">
             <h2 className="mb-0">{t('Ongeki.RatingPage.New')}</h2>
-            <span className="badge bg-primary rounded-pill ms-2">{ratingV2.avgNew}</span>
+            <span className="tag bg-primary rounded-full ms-2">{ratingV2.avgNew}</span>
           </div>
-          <div className="row mb-4 g-1 row-cols-xxs-1 row-cols-2 row-cols-sm-3 row-cols-xl-4 row-cols-xxl-5">
+          <div className="flow-row mb-6 [--gutter:0.25rem] narrow-stack *:w-1/2 min-[36rem]:*:w-1/3 min-[75rem]:*:w-1/4 min-[87.5rem]:*:w-1/5">
             {ratingV2.newBestList.map((item, i) => newTechItem(item, i, NewRatingType.New))}
           </div>
-          <div className="mb-3 d-flex align-items-center">
+          <div className="mb-4 flex items-center">
             <h2 className="mb-0">{t('Ongeki.RatingPage.Best')}</h2>
-            <span className="badge bg-primary rounded-pill ms-2">{ratingV2.avgBest}</span>
+            <span className="tag bg-primary rounded-full ms-2">{ratingV2.avgBest}</span>
           </div>
-          <div className="row mb-4 g-1 row-cols-xxs-1 row-cols-2 row-cols-sm-3 row-cols-xl-4 row-cols-xxl-5">
+          <div className="flow-row mb-6 [--gutter:0.25rem] narrow-stack *:w-1/2 min-[36rem]:*:w-1/3 min-[75rem]:*:w-1/4 min-[87.5rem]:*:w-1/5">
             {ratingV2.bestList.map((item, i) => newTechItem(item, i, NewRatingType.Best))}
           </div>
-          <div className="mb-3 d-flex align-items-center">
+          <div className="mb-4 flex items-center">
             <h2 className="mb-0">{t('Ongeki.RatingPage.Platinum')}</h2>
-            <span className="badge bg-primary rounded-pill ms-2">{ratingV2.avgPlatinum}</span>
+            <span className="tag bg-primary rounded-full ms-2">{ratingV2.avgPlatinum}</span>
           </div>
-          <div className="row mb-4 g-1 row-cols-xxs-1 row-cols-2 row-cols-sm-3 row-cols-xl-4 row-cols-xxl-5">
+          <div className="flow-row mb-6 [--gutter:0.25rem] narrow-stack *:w-1/2 min-[36rem]:*:w-1/3 min-[75rem]:*:w-1/4 min-[87.5rem]:*:w-1/5">
             {ratingV2.platinumList.map((item, i) => newPlatinumItem(item, i))}
           </div>
         </>
@@ -477,7 +478,7 @@ export function OngekiRatingPage() {
 
       {ratingV1 && (
         <>
-          <div className="alert alert-info">
+          <div className="notice notice-info">
             {t('Ongeki.RatingPage.TipLead')}
             <ul className="m-0 mt-2">
               <li>{t('Ongeki.RatingPage.Tip1')}</li>
@@ -486,8 +487,8 @@ export function OngekiRatingPage() {
             </ul>
           </div>
           {profile && (
-            <div className="card mb-4">
-              <div className="card-body">
+            <div className="panel mb-6">
+              <div className="panel-body">
                 <div>
                   {t('Ongeki.RatingPage.PlayerRating')}
                   {t('Common.Colon')}
@@ -502,26 +503,26 @@ export function OngekiRatingPage() {
             </div>
           )}
           {avgRating && profile && avgRating !== (profile.playerRating / 100).toFixed(2) && (
-            <div className="hstack alert alert-warning" role="alert">
-              <ExclamationTriangleFill className="me-2" />
+            <div className="inline-row notice notice-warning" role="alert">
+              <TriangleAlert size="1em" className="me-2" />
               {t('Ongeki.RatingPage.DataVersionWarning')}
             </div>
           )}
-          <div className="mb-3 d-flex align-items-center">
+          <div className="mb-4 flex items-center">
             <h2 className="mb-0">{t('Ongeki.RatingPage.New')}</h2>
-            <span className="badge bg-primary rounded-pill ms-2">{ratingV1.avgNew}</span>
+            <span className="tag bg-primary rounded-full ms-2">{ratingV1.avgNew}</span>
           </div>
-          <div className="row mb-4 g-2">{ratingV1.newBestList.map((item, i) => v1Record(item, i))}</div>
-          <div className="mb-3 d-flex align-items-center">
+          <div className="flow-row mb-6 [--gutter:0.5rem]">{ratingV1.newBestList.map((item, i) => v1Record(item, i))}</div>
+          <div className="mb-4 flex items-center">
             <h2 className="mb-0">{t('Ongeki.RatingPage.Best')}</h2>
-            <span className="badge bg-primary rounded-pill ms-2">{ratingV1.avgBest}</span>
+            <span className="tag bg-primary rounded-full ms-2">{ratingV1.avgBest}</span>
           </div>
-          <div className="row mb-4 g-2">{ratingV1.bestList.map((item, i) => v1Record(item, i))}</div>
-          <div className="mb-3 d-flex align-items-center">
+          <div className="flow-row mb-6 [--gutter:0.5rem]">{ratingV1.bestList.map((item, i) => v1Record(item, i))}</div>
+          <div className="mb-4 flex items-center">
             <h2 className="mb-0">{t('Ongeki.RatingPage.Recent')}</h2>
-            <span className="badge bg-primary rounded-pill ms-2">{ratingV1.avgHot}</span>
+            <span className="tag bg-primary rounded-full ms-2">{ratingV1.avgHot}</span>
           </div>
-          <div className="row mb-4 g-2">{ratingV1.hotBestList.map((item, i) => v1Record(item, i))}</div>
+          <div className="flow-row mb-6 [--gutter:0.5rem]">{ratingV1.hotBestList.map((item, i) => v1Record(item, i))}</div>
         </>
       )}
 

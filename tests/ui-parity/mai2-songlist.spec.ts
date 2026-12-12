@@ -264,7 +264,7 @@ async function installFixtureApi(context: BrowserContext) {
 async function installFixtureStorage(
   context: BrowserContext,
   theme: 'light' | 'dark',
-  family: 'legacy' | 'liquefy' | 'animal-island' = 'legacy',
+  family: 'legacy' | 'liquefy' | 'animal-island' | 'ba' = 'legacy',
 ) {
   await context.addInitScript(
     ({ account, user, selectedTheme, selectedFamily, origins, dbVersion }) => {
@@ -314,12 +314,12 @@ async function waitForCatalog(page: Page) {
 
 async function settleList(page: Page) {
   await page.locator('h1.page-heading').waitFor({ state: 'visible', timeout: 30_000 });
-  await expect(page.locator('.card-btn.card')).toHaveCount(
+  await expect(page.locator(':is(.card-btn.card, .interactive-panel.panel)')).toHaveCount(
     Math.min(PAGE_SIZE, musicCatalog.length),
     { timeout: 30_000 },
   );
-  await expect(page.locator('.placeholder')).toHaveCount(0);
-  await expect(page.locator('.progress.fixed-top')).toHaveCount(0, { timeout: 30_000 });
+  await expect(page.locator(':is(.placeholder, .skeleton-block)')).toHaveCount(0);
+  await expect(page.locator(':is(.progress.fixed-top, .loading-line)')).toHaveCount(0, { timeout: 30_000 });
   await page.evaluate(async () => {
     await document.fonts.ready;
     await Promise.all(
@@ -345,8 +345,8 @@ async function settleList(page: Page) {
 async function settleDetail(page: Page, legacy: boolean) {
   const root = page.locator(legacy ? '.offcanvas.show' : '.maimai2-song-detail');
   await root.waitFor({ state: 'visible', timeout: 30_000 });
-  await expect(root.locator('section > .card')).toHaveCount(5, { timeout: 30_000 });
-  await expect(root.locator('.tab-pane.show.active > table tbody tr')).toHaveCount(ranking.length, {
+  await expect(root.locator('section > :is(.card, .panel)')).toHaveCount(5, { timeout: 30_000 });
+  await expect(root.locator(':is(.tab-pane.show.active, .tab-panel.active) > table tbody tr')).toHaveCount(ranking.length, {
     timeout: 30_000,
   });
   await page.evaluate(async () => {
@@ -401,9 +401,9 @@ test.describe('Maimai2 song list visual parity', () => {
 
   // Match the option names and IDs in the original Angular song-list component.
   const originalGenres = ['POPS＆アニメ', 'niconico＆ボーカロイド', '東方Project', 'ゲーム＆バラエティ', 'ORIGINAL', 'オンゲキ＆CHUNITHM', '宴会場'];
-  const originalVersions = ['maimai', 'maimai+', 'GreeN', 'GreeN+', 'ORANGE', 'ORANGE+', 'PiNK', 'PiNK+', 'MURASAKi', 'MURASAKi+', 'MiLK', 'MiLK+', 'FiNALE', 'maimai DX', 'maimai DX+', 'Splash', 'Splash+', 'UNiVERSE', 'UNiVERSE+', 'FESTiVAL', 'FESTiVAL+', 'BUDDiES', 'BUDDiES+', 'PRiSM'];
+  const originalVersions = ['maimai', 'maimai+', 'GreeN', 'GreeN+', 'ORANGE', 'ORANGE+', 'PiNK', 'PiNK+', 'MURASAKi', 'MURASAKi+', 'MiLK', 'MiLK+', 'FiNALE', 'maimai DX', 'maimai DX+', 'Splash', 'Splash+', 'UNiVERSE', 'UNiVERSE+', 'FESTiVAL', 'FESTiVAL+', 'BUDDiES', 'BUDDiES+', 'PRiSM', 'PRiSM+', 'CiRCLE', 'CiRCLE+', 'MAGiCAL'];
 
-  for (const family of ['legacy', 'liquefy', 'animal-island'] as const) {
+  for (const family of ['legacy', 'liquefy', 'animal-island', 'ba'] as const) {
     for (const theme of themes) {
       test(`genre and version filters are visible and functional in ${family} ${theme}`, async ({ browser }, testInfo) => {
         const context = await browser.newContext({
@@ -430,7 +430,7 @@ test.describe('Maimai2 song list visual parity', () => {
               const pops = genreLabels.filter({ hasText: /^POPS＆アニメ$/ });
               const prism = versionLabels.filter({ hasText: /^PRiSM$/ });
               const festivalPlus = versionLabels.filter({ hasText: /^FESTiVAL\+$/ });
-              const songs = page.locator('.card-btn.card');
+              const songs = page.locator(':is(.card-btn.card, .interactive-panel.panel)');
 
               await expect(genreButton).toHaveAttribute('aria-expanded', 'false');
               await expect(versionButton).toHaveAttribute('aria-expanded', 'false');
@@ -537,18 +537,18 @@ test.describe('Maimai2 song list visual parity', () => {
 
       for (const page of [oldPage, newPage]) {
         await page.getByPlaceholder('搜索').fill('Beta');
-        await expect(page.locator('.card-btn.card')).toHaveCount(1);
+        await expect(page.locator(':is(.card-btn.card, .interactive-panel.panel)')).toHaveCount(1);
         await page.getByPlaceholder('搜索').fill('');
-        await expect(page.locator('.card-btn.card')).toHaveCount(PAGE_SIZE);
-        await page.locator('.pagination').first().getByText('2', { exact: true }).click();
-        await expect(page.locator('.card-btn.card')).toHaveCount(musicCatalog.length - PAGE_SIZE);
-        await page.locator('.pagination').first().getByText('1', { exact: true }).click();
-        await expect(page.locator('.card-btn.card')).toHaveCount(PAGE_SIZE);
+        await expect(page.locator(':is(.card-btn.card, .interactive-panel.panel)')).toHaveCount(PAGE_SIZE);
+        await page.locator(':is(.pagination, .pager)').first().getByText('2', { exact: true }).click();
+        await expect(page.locator(':is(.card-btn.card, .interactive-panel.panel)')).toHaveCount(musicCatalog.length - PAGE_SIZE);
+        await page.locator(':is(.pagination, .pager)').first().getByText('1', { exact: true }).click();
+        await expect(page.locator(':is(.card-btn.card, .interactive-panel.panel)')).toHaveCount(PAGE_SIZE);
       }
 
       await Promise.all([
         oldPage.locator('.card-btn.card').first().click(),
-        newPage.locator('.card-btn.card').first().click(),
+        newPage.locator('.interactive-panel.panel').first().click(),
       ]);
       await Promise.all([settleDetail(oldPage, true), settleDetail(newPage, false)]);
       expect(blockedBusinessWrites, 'Detail interaction must remain read-only').toEqual([]);
@@ -573,7 +573,7 @@ test.describe('Maimai2 song list visual parity', () => {
       await oldPage.waitForTimeout(200);
       await Promise.all(
         [oldDetailRoot, newDetailRoot].map((root) =>
-          root.locator('.offcanvas-body').evaluate((element) => {
+          root.locator(':is(.offcanvas-body, .drawer-body)').evaluate((element) => {
             element.scrollTop = element.scrollHeight;
           }),
         ),
@@ -610,16 +610,61 @@ test.describe('Maimai2 song list visual parity', () => {
 
     await page.getByRole('button', { name: '流派' }).click();
     await page.getByRole('button', { name: '版本' }).click();
-    await expect(page.locator('#collapseOne')).toHaveClass(/show/);
-    await expect(page.locator('#collapseTwo')).toHaveClass(/show/);
+    await expect(page.locator('#collapseOne')).toBeVisible();
+    await expect(page.locator('#collapseTwo')).toBeVisible();
 
-    await page.locator('.card-btn.card').first().click();
+    await page.locator(':is(.card-btn.card, .interactive-panel.panel)').first().click();
     await settleDetail(page, false);
-    await page.locator('.maimai2-song-detail .btn-close').click();
+    await page.locator('.maimai2-song-detail :is(.btn-close, .dismiss-button)').click();
     await expect(page.locator('.maimai2-song-detail')).toHaveCount(0);
     expect(blockedBusinessWrites, 'Liquefy-theme interactions must remain read-only').toEqual([]);
     await context.close();
   });
+
+  for (const family of ['legacy', 'ba'] as const) {
+    test(`centers the Mai jacket with room above and below in ${family}`, async ({ context, page }, testInfo) => {
+      const blockedWrites = await installFixtureApi(context);
+      await installFixtureStorage(context, 'light', family);
+      await page.goto(`${REACT_ORIGIN}/mai2/songlist`, { waitUntil: 'domcontentloaded' });
+      await waitForCatalog(page);
+      await page.reload({ waitUntil: 'domcontentloaded' });
+      for (const colorTheme of themes) {
+        await page.evaluate(async (colorTheme) => {
+          const { setTheme } = await import('/src/lib/theme.ts');
+          setTheme({ colorTheme });
+        }, colorTheme);
+        for (const width of [390, 1280]) {
+          await page.setViewportSize({ width, height: 844 });
+          await page.locator('.interactive-panel.panel').first().click();
+          const panel = page.locator('.maimai2-song-detail');
+          const hero = panel.locator('.music-info-container');
+          await expect(hero).toBeVisible();
+          await panel.evaluate((element) => element.getAnimations().forEach((animation) => animation.finish()));
+          const layout = await hero.evaluate(async (header) => {
+            const jacket = header.querySelector<HTMLImageElement>('.music-img')!;
+            await jacket.decode().catch(() => {});
+            const image = jacket.getBoundingClientRect();
+            const frame = header.getBoundingClientRect();
+            const title = header.querySelector('.panel-title')!.getBoundingClientRect();
+            return {
+              centerOffset: Math.abs(image.left - frame.left - (frame.right - image.right)),
+              top: image.top - frame.top,
+              gap: title.top - image.bottom,
+              ratio: image.width / image.height,
+            };
+          });
+          expect(layout.centerOffset).toBeLessThan(1);
+          expect(layout.top).toBeGreaterThanOrEqual(16);
+          expect(layout.gap).toBeGreaterThanOrEqual(12);
+          expect(layout.ratio).toBeCloseTo(1, 2);
+          await panel.screenshot({ path: testInfo.outputPath(`mai-${family}-${colorTheme}-${width}.png`) });
+          await panel.locator('.dismiss-button').click();
+          await expect(panel).toHaveCount(0);
+        }
+      }
+      expect(blockedWrites).toEqual([]);
+    });
+  }
 
   test('modern song details preserve glass, corners and hidden-scrollbar interactions', async ({ browser }) => {
     const context = await browser.newContext({

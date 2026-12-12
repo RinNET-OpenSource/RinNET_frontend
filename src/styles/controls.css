@@ -1,0 +1,269 @@
+@layer components {
+  .action {
+    display: inline-block;
+    padding: .375rem .75rem;
+    border: var(--ui-border-width) solid var(--action-line, var(--ui-control-border));
+    border-radius: var(--ui-radius-md);
+    background: var(--action-fill, var(--ui-control-background));
+    color: var(--action-ink, var(--ui-control-foreground));
+    line-height: 1.5;
+    text-align: center;
+    text-decoration: none;
+    vertical-align: middle;
+    user-select: none;
+    transition: background-color .15s, border-color .15s, color .15s;
+  }
+
+  .action:hover:not(:disabled) {
+    color: var(--action-hover-ink, var(--action-ink, var(--ui-control-hover-foreground)));
+    background-color: var(--action-hover, var(--ui-control-hover-background));
+    border-color: var(--action-hover-line, var(--action-line, var(--ui-control-hover-border)));
+  }
+
+  .action:active:not(:disabled) {
+    background-color: var(--action-active, var(--action-hover, var(--ui-control-active-background)));
+    border-color: var(--action-active-line, var(--action-line, var(--ui-control-active-border)));
+  }
+
+  .action:disabled { opacity: .6; cursor: not-allowed; }
+  .action-compact, .field-group-compact > .action {
+    font-size: .875rem;
+    padding: .25rem .5rem;
+    border-radius: var(--ui-radius-sm);
+  }
+  .action-large { padding: .5rem 1rem; font-size: 1.25rem; }
+  .action-icon, .action-neutral { display: inline-flex; align-items: center; }
+  .action-icon { border: 0; background: transparent; }
+  .action-neutral {
+    --action-fill: var(--ui-background);
+    --action-line: var(--ui-input-border);
+    --action-hover: var(--ui-muted-surface);
+  }
+  .action-primary {
+    --action-ink: var(--ui-primary-foreground);
+    --action-fill: var(--ui-primary-control-background);
+    --action-line: var(--ui-primary-control-border);
+    --action-hover: var(--ui-primary-control-hover-background);
+    --action-hover-line: var(--ui-primary-control-hover-border);
+    --action-active: var(--ui-primary-control-active-background);
+    --action-active-line: var(--ui-primary-control-active-border);
+  }
+  .action-danger {
+    --action-ink: var(--ui-destructive-foreground);
+    --action-fill: var(--ui-destructive-control-background);
+    --action-line: var(--ui-destructive-control-border);
+    --action-hover: var(--ui-destructive-control-hover-background);
+    --action-hover-line: var(--ui-destructive-control-hover-border);
+    --action-active: var(--ui-destructive-control-active-background);
+    --action-active-line: var(--ui-destructive-control-active-border);
+  }
+  .action-secondary, .action-success, .action-light {
+    --action-ink: white;
+    --action-fill: var(--ui-secondary);
+    --action-line: var(--action-fill);
+    --action-hover: color-mix(in srgb, var(--action-fill) 85%, black);
+  }
+  .action-success { --action-fill: var(--ui-success); }
+  .action-light { --action-fill: var(--ui-light); --action-ink: var(--ui-dark); }
+  .action-link {
+    --action-ink: var(--ui-link);
+    --action-line: var(--ui-link-control-border);
+    --action-fill: var(--ui-link-control-background);
+    --action-hover: var(--ui-link-control-hover-background);
+    --action-hover-ink: var(--ui-link-hover);
+    text-decoration: underline;
+  }
+  .action[class*='action-outline-'] {
+    --action-line: var(--action-accent);
+    --action-ink: var(--action-accent);
+    --action-fill: var(--ui-outline-control-background);
+    --action-hover: color-mix(in srgb, var(--action-accent) var(--ui-outline-control-hover-mix), var(--ui-control-background));
+    --action-hover-ink: var(--ui-outline-control-hover-foreground);
+  }
+  .action-outline-primary { --action-accent: var(--ui-primary); }
+  .action-outline-secondary { --action-accent: var(--ui-secondary); }
+  .action-outline-danger { --action-accent: var(--ui-destructive); }
+  .action-outline-success { --action-accent: var(--ui-success); }
+  .action-outline-warning { --action-accent: var(--ui-warning); }
+  .action-outline-light { --action-accent: var(--ui-light); }
+  .action:is(.action-outline-light, .action-outline-warning) { --action-hover-ink: var(--ui-dark); }
+
+  .dismiss-button {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    padding: .25rem;
+    color: currentColor;
+    border-radius: var(--ui-radius-sm);
+    opacity: .7;
+  }
+  .dismiss-button:hover { opacity: 1; }
+
+  .field-label { display: inline-block; margin-bottom: .5rem; }
+  .field-caption { padding-block: .375rem; }
+  .field, .choice-field, .plain-field, .field-addon {
+    display: block;
+    min-width: 0;
+    width: 100%;
+    padding: .375rem .75rem;
+    border: var(--ui-border-width) solid var(--ui-input-border);
+    border-radius: var(--ui-radius-md);
+    background-color: var(--ui-background);
+    color: var(--ui-foreground);
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  .field::placeholder { color: var(--ui-muted-foreground); }
+  .field::file-selector-button {
+    margin: -.375rem .75rem -.375rem -.75rem;
+    padding: .375rem .75rem;
+    border-inline-end: 1px solid var(--ui-input-border);
+    background: var(--ui-muted-surface);
+  }
+  .field-compact, .field-group-compact > :is(.field, .choice-field, .field-addon) {
+    font-size: .875rem;
+    padding: .25rem .5rem;
+    border-radius: var(--ui-radius-sm);
+  }
+  .plain-field { padding-inline: 0; background: transparent; border-color: transparent; }
+  .field-addon { display: flex; align-items: center; width: auto; background: var(--ui-muted-surface); }
+  .field-group { position: relative; display: flex; flex-wrap: wrap; align-items: stretch; width: 100%; }
+  .field-group > :is(.field, .choice-field, .plain-field) { flex: 1 1 0; width: auto; }
+  .field-group > :is(.action, .field, .choice-field, .field-addon):not(:first-child) {
+    margin-inline-start: -1px;
+    border-start-start-radius: 0;
+    border-end-start-radius: 0;
+  }
+  .field-group > :has(~ :is(.action, .field, .choice-field, .field-addon)) {
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
+  }
+  :is(.field, .choice-field):focus {
+    z-index: 1;
+    outline: 2px solid var(--ui-focus-ring);
+    outline-offset: 1px;
+    border-color: var(--ui-focus-ring);
+  }
+  :is(.field, .choice-field):disabled { background-color: var(--ui-secondary-surface); }
+  :is(.field, .choice-field).has-error { border-color: var(--ui-invalid) !important; }
+  .field-error, .field-error-popup {
+    width: 100%;
+    font-size: .875em;
+    margin-top: .25rem;
+    color: var(--ui-invalid);
+  }
+  .check-row { display: flex; gap: .45rem; align-items: baseline; margin-bottom: .125rem; }
+  .check-inline { display: inline-flex; margin-inline-end: 1rem; }
+  .check-input:not(.checkbox-btn) {
+    flex-shrink: 0;
+    width: 1em;
+    height: 1em;
+    vertical-align: middle;
+    accent-color: var(--ui-primary);
+  }
+  .switch-row .check-input {
+    appearance: none;
+    width: 2em;
+    height: 1em;
+    border: 1px solid var(--ui-input-border);
+    border-radius: 1em;
+    background: var(--ui-background);
+    cursor: pointer;
+    align-self: center;
+  }
+  .switch-row .check-input::before {
+    content: '';
+    display: block;
+    border-radius: 50%;
+    margin: 1px;
+    width: calc(1em - 4px);
+    height: calc(1em - 4px);
+    background: var(--ui-muted-foreground);
+    transition: transform .15s;
+  }
+  .switch-row .check-input:checked { background: var(--ui-primary); }
+  .switch-row .check-input:checked::before { transform: translateX(1em); background: var(--ui-primary-foreground); }
+
+  .tab-strip {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 0;
+    margin-bottom: 0;
+    list-style: none;
+    border-bottom: 1px solid var(--ui-border);
+  }
+  .tab-button {
+    display: block;
+    margin-bottom: -1px;
+    border: 1px solid transparent;
+    border-radius: var(--ui-radius-md) var(--ui-radius-md) 0 0;
+    padding: .5rem 1rem;
+    text-decoration: none;
+    color: var(--ui-link);
+  }
+  .tab-button:hover { background: var(--ui-muted-surface); }
+  .tab-button.active {
+    background: var(--ui-card);
+    color: var(--ui-card-foreground);
+    border-color: var(--ui-border) var(--ui-border) var(--ui-card);
+  }
+  .tab-panel:not(.active) { display: none; }
+
+  .pager {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 0;
+    list-style: none;
+    line-height: 1.5;
+  }
+  .pager-control {
+    display: block;
+    padding: .375rem .75rem;
+    background: var(--ui-background);
+    border: 1px solid var(--ui-border);
+    color: var(--ui-link);
+    text-decoration: none;
+  }
+  .pager-compact .pager-control { padding: .25rem .5rem; font-size: .875rem; }
+  .pager-entry + .pager-entry { margin-inline-start: -1px; }
+  .pager-entry:first-child .pager-control { border-radius: var(--ui-radius-sm) 0 0 var(--ui-radius-sm); }
+  .pager-entry:last-child .pager-control { border-radius: 0 var(--ui-radius-sm) var(--ui-radius-sm) 0; }
+  button.pager-control:enabled:hover { background: var(--ui-muted-surface); }
+  .pager-entry.active .pager-control, .pager-control.active {
+    background: var(--ui-primary);
+    color: var(--ui-primary-foreground);
+    border-color: var(--ui-primary);
+  }
+  .pager-entry.disabled .pager-control, .pager-control:disabled {
+    background: var(--ui-secondary-surface);
+    color: var(--ui-muted-foreground);
+    pointer-events: none;
+  }
+
+  .filter-sections {
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-radius-md);
+    background: var(--ui-card);
+  }
+  .filter-section + .filter-section { border-top: 1px solid var(--ui-border); }
+  .filter-heading { margin: 0; }
+  .filter-toggle {
+    display: flex;
+    width: 100%;
+    padding: 1rem 1.25rem;
+    font-size: 1rem;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .filter-toggle::after {
+    content: '';
+    width: .65rem;
+    height: .65rem;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+  .filter-toggle[aria-expanded='true'] { color: var(--ui-primary-text); background: var(--ui-primary-subtle); }
+  .filter-toggle[aria-expanded='true']::after { transform: rotate(225deg); }
+  .filter-options { padding: 1rem 1.25rem; }
+}

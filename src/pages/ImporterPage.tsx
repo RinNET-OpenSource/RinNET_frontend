@@ -34,7 +34,7 @@ function ImportWarning() {
 
   if (family === 'liquefy') {
     return (
-      <LiquidAlert className="liquefy-import-warning my-4" severity="warning">
+      <LiquidAlert className="liquefy-import-warning my-6" severity="warning">
         <strong>{t('ImportPage.WarningTitle')}</strong>
         <span className="ms-2">{t('ImportPage.WarningContent')}</span>
       </LiquidAlert>
@@ -44,7 +44,7 @@ function ImportWarning() {
   if (family === 'animal-island') {
     return (
       <AnimalCard
-        className="animal-island-import-warning my-4"
+        className="animal-island-import-warning my-6"
         color="app-yellow"
         pattern="app-yellow"
       >
@@ -55,9 +55,9 @@ function ImportWarning() {
   }
 
   return (
-    <div className="card my-3">
-      <div className="card-header">{t('ImportPage.WarningTitle')}</div>
-      <div className="card-body">{t('ImportPage.WarningContent')}</div>
+    <div className="panel my-4">
+      <div className="panel-header">{t('ImportPage.WarningTitle')}</div>
+      <div className="panel-body">{t('ImportPage.WarningContent')}</div>
     </div>
   );
 }
@@ -85,7 +85,7 @@ function ImportPanel({
       id={inputId}
       ref={inputRef}
       accept=".json"
-      className={family === 'liquefy' || family === 'animal-island' ? 'visually-hidden' : 'form-control'}
+      className={family === 'liquefy' || family === 'animal-island' ? 'sr-only' : 'field'}
       type="file"
       onChange={(event) => onFileChange(event.target.files?.[0])}
     />
@@ -93,7 +93,7 @@ function ImportPanel({
 
   if (family === 'liquefy') {
     return (
-      <LiquidSurface className="liquefy-import-panel my-4" interactive={false} lens>
+      <LiquidSurface className="liquefy-import-panel my-6" interactive={false} lens>
         <div className="liquefy-import-panel__meta">
           <h2 className="liquefy-import-panel__title">{title}</h2>
           <p className="liquefy-import-panel__hint">{t('ImportPage.FileHint')}</p>
@@ -113,7 +113,7 @@ function ImportPanel({
   if (family === 'animal-island') {
     return (
       <AnimalCard
-        className="animal-island-import-panel my-4"
+        className="animal-island-import-panel my-6"
         pattern="default"
       >
         <div className="animal-island-import-panel__meta">
@@ -132,9 +132,9 @@ function ImportPanel({
   }
 
   return (
-    <div className="card my-3">
-      <div className="card-header">{title}</div>
-      <div className="card-body">{input}</div>
+    <div className="panel my-4">
+      <div className="panel-header">{title}</div>
+      <div className="panel-body">{input}</div>
     </div>
   );
 }

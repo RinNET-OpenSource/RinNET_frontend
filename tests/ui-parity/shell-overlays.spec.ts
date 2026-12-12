@@ -147,7 +147,7 @@ async function settle(page: Page) {
     state: 'visible',
     timeout: 30_000,
   });
-  await expect(page.locator('.progress.fixed-top')).toHaveCount(0, { timeout: 30_000 });
+  await expect(page.locator(':is(.progress.fixed-top, .loading-line)')).toHaveCount(0, { timeout: 30_000 });
   await page.evaluate(async () => {
     await document.fonts.ready;
     await Promise.all(Array.from(document.images, (image) => image.decode().catch(() => undefined)));
@@ -247,19 +247,19 @@ async function closeTransientOverlays(legacyPage: Page, reactPage: Page) {
 }
 
 function visibleNavbarButton(page: Page) {
-  return page.locator('.app-navbar button.btn-icon:visible').last();
+  return page.locator('.app-navbar button:is(.btn-icon, .action-icon):visible').last();
 }
 
 async function expectNoShellNavigation(page: Page) {
   await expect(page.locator('aside.sidebar, .shell-sidebar-nav')).toHaveCount(0);
-  await expect(page.locator('.app-navbar-menu-trigger, .navbar-toggler')).toHaveCount(0);
+  await expect(page.locator('.app-navbar-menu-trigger, :is(.navbar-toggler, .shell-menu-toggle)')).toHaveCount(0);
   await expect(page.locator('.shell-mobile-liquid-drawer, .shell-mobile-animal-drawer, .shell-mobile-sheet')).toHaveCount(0);
   expect(await page.locator('main').evaluate((element) => getComputedStyle(element.parentElement!).gridTemplateAreas)).toBe('"main"');
-  await expect(page.locator('.navbar-brand')).toBeVisible();
+  await expect(page.locator(':is(.navbar-brand, .shell-brand)')).toBeVisible();
 }
 
 function footerTrigger(page: Page, index: number) {
-  return page.locator('footer .row.fw-bold > .col-auto').nth(index).locator('a').first();
+  return page.locator('footer .row.fw-bold > .col-auto a, .shell-footer-controls [data-slot="dropdown-menu-trigger"]').nth(index);
 }
 
 async function expectUserPopoverAboveNavbar(page: Page) {
@@ -509,7 +509,7 @@ test.describe('application shell responsive and overlay parity', () => {
             await expect(page.locator('aside.sidebar .shell-sidebar-nav')).toBeVisible();
           } else {
             await expect(page.locator('aside.sidebar')).toBeHidden();
-            await page.locator('.app-navbar-menu-trigger:visible, .navbar-toggler:visible').click();
+            await page.locator('.app-navbar-menu-trigger:visible, :is(.navbar-toggler, .shell-menu-toggle):visible').click();
             await expect(page.locator('.shell-mobile-liquid-drawer, .shell-mobile-animal-drawer, .shell-mobile-sheet')).toBeVisible();
           }
           // Model logout/token loss without sending a real sign-out request.
@@ -520,7 +520,7 @@ test.describe('application shell responsive and overlay parity', () => {
           });
           expect(await page.evaluate(() => localStorage.getItem('currentAccount'))).toBeNull();
           await expectNoShellNavigation(page);
-          await page.locator('.navbar-brand').click();
+          await page.locator(':is(.navbar-brand, .shell-brand)').click();
           await expect(page).toHaveURL(`${REACT_ORIGIN}/`);
           await expectNoShellNavigation(page);
           await page.close();
@@ -550,7 +550,7 @@ test.describe('application shell responsive and overlay parity', () => {
       const mobile = await openPair(context, { width: 390, height: 844 });
       await Promise.all([
         mobile.legacyPage.locator('.navbar-toggler:visible').click(),
-        mobile.reactPage.locator('.navbar-toggler:visible').click(),
+        mobile.reactPage.locator('.shell-menu-toggle:visible').click(),
       ]);
       await Promise.all([
         mobile.legacyPage
@@ -748,7 +748,7 @@ test.describe('application shell responsive and overlay parity', () => {
     await expect(page.locator('canvas.lq-surface__shader')).toHaveCount(0);
     const mobileHeader = await page.locator('.app-navbar').evaluate((navbar) => {
       const button = document.querySelector<HTMLElement>('.app-navbar-menu-trigger');
-      const brand = navbar.querySelector<HTMLElement>('.navbar-brand');
+      const brand = navbar.querySelector<HTMLElement>(':is(.navbar-brand, .shell-brand)');
       const desktopSidebar = document.querySelector<HTMLElement>('.sidebar');
       if (!button || !brand || !desktopSidebar) {
         throw new Error('Expected the mobile menu trigger, brand, and desktop sidebar shell.');
@@ -772,7 +772,7 @@ test.describe('application shell responsive and overlay parity', () => {
         desktopSidebarDisplay: getComputedStyle(desktopSidebar).display,
         desktopSidebarHeight: desktopSidebar.getBoundingClientRect().height,
         navbarBackdropFilter: getComputedStyle(navbar).backdropFilter,
-        navbarHasBootstrapShadowClass: navbar.classList.contains('shadow'),
+        navbarHasSharedShadow: navbar.classList.contains('shadow-(--ui-shadow)'),
         navbarBackgroundAlpha: alphaMatch ? Number.parseFloat(alphaMatch[1]) : 1,
         navbarBackgroundImage: getComputedStyle(navbar).backgroundImage,
         navbarLeft: navbarRect.left,
@@ -791,7 +791,7 @@ test.describe('application shell responsive and overlay parity', () => {
     expect(mobileHeader.buttonRight).toBeLessThan(mobileHeader.navbarLeft);
     expect(mobileHeader.navbarLeft).toBeLessThan(mobileHeader.brandLeft);
     expect(mobileHeader.navbarBackdropFilter).toContain('blur(');
-    expect(mobileHeader.navbarHasBootstrapShadowClass).toBe(false);
+    expect(mobileHeader.navbarHasSharedShadow).toBe(false);
     expect(mobileHeader.navbarBackgroundAlpha).toBeGreaterThan(0);
     expect(mobileHeader.navbarBackgroundAlpha).toBeLessThanOrEqual(0.5);
     expect(mobileHeader.navbarBackgroundImage).toBe('none');
@@ -1038,11 +1038,11 @@ test.describe('application shell responsive and overlay parity', () => {
     });
     try {
       const { page, blockedWrites } = await openScrollableFooterPage(context);
-      const footer = page.locator('footer');
+      const footer = page.locator('footer.footer');
       await scrollFooterPage(page, 500);
       await expect(footer).toHaveAttribute('data-scroll-state', 'compact');
       // A client-side route change keeps the footer mounted but resets its state.
-      await page.locator('.navbar-brand').click();
+      await page.locator(':is(.navbar-brand, .shell-brand)').click();
       await expect(page).toHaveURL(`${REACT_ORIGIN}/`);
       await expect(footer).toHaveAttribute('data-scroll-state', 'expanded');
       await scrollFooterPage(page, 0);

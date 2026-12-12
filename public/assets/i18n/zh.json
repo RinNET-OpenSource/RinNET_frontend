@@ -222,7 +222,7 @@
     "Unlink": "解除关联",
     "UnlinkTip": "确定解除关联吗？",
     "Link": "关联账户",
-    "LinkTip": "要关联到 <span class=\"fw-bold small\">{{type}}</span> 账户 <span class=\"fw-bold small\">{{email}}</span> 吗？",
+    "LinkTip": "要关联到 <span class=\"font-bold fine-print\">{{type}}</span> 账户 <span class=\"font-bold fine-print\">{{email}}</span> 吗？",
     "Passkeys": "Passkey",
     "NoPasskeys": "还没有添加 Passkey，添加后可以免密码登录。",
     "AddPasskey": "添加 Passkey",

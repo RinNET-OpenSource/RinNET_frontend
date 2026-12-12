@@ -1,8 +1,9 @@
+import { ActionButton } from '@/components/shared/Actions';
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { marked } from 'marked';
 import DOMPurify from 'dompurify';
-import { BModal } from '@/components/shared/BModal';
+import { AppDialog } from '@/components/shared/AppDialog';
 import { Announcement, AnnouncementStatus, AnnouncementType } from '@/features/announcements/announcement';
 import { api } from '@/lib/api/client';
 import { languages } from '@/lib/i18n';
@@ -81,10 +82,10 @@ export function AnnouncementEditPage() {
       <h1 className="page-heading">撰写公告</h1>
       {announcement && (
         <>
-          <ul className="nav nav-tabs mb-3" id="myTab" role="tablist">
-            <li className="nav-item" role="presentation">
+          <ul className="tab-strip mb-4" id="myTab" role="tablist">
+            <li className="tab-item" role="presentation">
               <button
-                className={`nav-link${activeTab === 'zh' ? ' active' : ''}`}
+                className={`tab-button${activeTab === 'zh' ? ' active' : ''}`}
                 id="zh-tab"
                 type="button"
                 role="tab"
@@ -95,9 +96,9 @@ export function AnnouncementEditPage() {
               </button>
             </li>
             {announcement.translations.map((translation) => (
-              <li className="nav-item" role="presentation" key={translation.language}>
+              <li className="tab-item" role="presentation" key={translation.language}>
                 <button
-                  className={`nav-link${activeTab === translation.language ? ' active' : ''}`}
+                  className={`tab-button${activeTab === translation.language ? ' active' : ''}`}
                   id={`${translation.language}-tab`}
                   type="button"
                   role="tab"
@@ -110,22 +111,22 @@ export function AnnouncementEditPage() {
             ))}
           </ul>
 
-          <div className="tab-content" id="myTabContent">
+          <div className="tab-panels" id="myTabContent">
             <div
-              className={`tab-pane${activeTab === 'zh' ? ' show active' : ''}`}
+              className={`tab-panel${activeTab === 'zh' ? ' active' : ''}`}
               id="zh-tab-pane"
               role="tabpanel"
               aria-labelledby="zh-tab"
               tabIndex={0}
             >
               <input
-                className="form-control mb-3"
+                className="field mb-4"
                 placeholder="标题"
                 value={announcement.title}
                 onChange={(event) => updateAnnouncement((draft) => { draft.title = event.target.value; })}
               />
               <textarea
-                className="form-control announcement-content mb-3"
+                className="field announcement-content mb-4"
                 placeholder="内容"
                 value={announcement.content}
                 onChange={(event) => updateAnnouncement((draft) => { draft.content = event.target.value; })}
@@ -133,7 +134,7 @@ export function AnnouncementEditPage() {
             </div>
             {announcement.translations.map((translation) => (
               <div
-                className={`tab-pane${activeTab === translation.language ? ' show active' : ''}`}
+                className={`tab-panel${activeTab === translation.language ? ' active' : ''}`}
                 id={`${translation.language}-tab-pane`}
                 role="tabpanel"
                 aria-labelledby={`${translation.language}-tab`}
@@ -141,7 +142,7 @@ export function AnnouncementEditPage() {
                 key={translation.language}
               >
                 <input
-                  className="form-control mb-3"
+                  className="field mb-4"
                   placeholder="Title"
                   value={translation.translatedTitle}
                   onChange={(event) => updateAnnouncement((draft) => {
@@ -150,7 +151,7 @@ export function AnnouncementEditPage() {
                   })}
                 />
                 <textarea
-                  className="form-control announcement-content mb-3"
+                  className="field announcement-content mb-4"
                   placeholder="Content"
                   value={translation.translatedContent}
                   onChange={(event) => updateAnnouncement((draft) => {
@@ -162,7 +163,7 @@ export function AnnouncementEditPage() {
             ))}
 
             <select
-              className="form-select mb-3"
+              className="choice-field mb-4"
               value={announcement.type}
               onChange={(event) => updateAnnouncement((draft) => { draft.type = event.target.value as AnnouncementType; })}
             >
@@ -174,7 +175,7 @@ export function AnnouncementEditPage() {
               <option value={AnnouncementType.OTHER}>其它</option>
             </select>
             <select
-              className="form-select mb-3"
+              className="choice-field mb-4"
               value={announcement.priority}
               onChange={(event) => updateAnnouncement((draft) => { draft.priority = Number(event.target.value); })}
             >
@@ -182,17 +183,17 @@ export function AnnouncementEditPage() {
               <option value={1}>重要</option>
               <option value={2}>置顶</option>
             </select>
-            <div className="d-flex gap-2 mb-3">
-              <button className="btn btn-primary btn-sm" onClick={() => setPreviewOpen(true)}>快速预览</button>
-              <button className="btn btn-primary btn-sm" onClick={() => void post(AnnouncementStatus.DRAFT)}>保存草稿</button>
-              <button className="btn btn-primary btn-sm" onClick={() => void post(AnnouncementStatus.ACTIVE)}>发布公告</button>
-              <button className="btn btn-danger btn-sm" onClick={() => void post(AnnouncementStatus.EXPIRED)}>设为过期</button>
+            <div className="flex gap-2 mb-4">
+              <ActionButton variant="primary" size="sm" onClick={() => setPreviewOpen(true)}>快速预览</ActionButton>
+              <ActionButton variant="primary" size="sm" onClick={() => void post(AnnouncementStatus.DRAFT)}>保存草稿</ActionButton>
+              <ActionButton variant="primary" size="sm" onClick={() => void post(AnnouncementStatus.ACTIVE)}>发布公告</ActionButton>
+              <ActionButton variant="danger" size="sm" onClick={() => void post(AnnouncementStatus.EXPIRED)}>设为过期</ActionButton>
             </div>
           </div>
         </>
       )}
 
-      <BModal
+      <AppDialog
         className="announcement-detail-dialog"
         open={previewOpen}
         onClose={() => setPreviewOpen(false)}
@@ -203,7 +204,7 @@ export function AnnouncementEditPage() {
           aria-label={previewTitle}
           dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(marked.parse(previewContent) as string) }}
         />
-      </BModal>
+      </AppDialog>
     </div>
   );
 }

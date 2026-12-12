@@ -1,7 +1,8 @@
+import { ActionButton } from '@/components/shared/Actions';
+import { Info } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { InfoCircleFill } from 'react-bootstrap-icons';
-import { BModal } from '@/components/shared/BModal';
+import { AppDialog } from '@/components/shared/AppDialog';
 import { api } from '@/lib/api/client';
 import { notice } from '@/lib/message';
 import { getCurrentUser } from '@/lib/user';
@@ -121,10 +122,10 @@ export function OngekiSettingPage() {
   return (
     <div className="content">
       <h1 className="page-heading">{t('Ongeki.SettingsPage.Title')}</h1>
-      <h2 className="mb-3">{t('Ongeki.SettingsPage.Profile')}</h2>
-      <div className="card mb-3">
-        <div className="card-body">
-          <div className="d-flex justify-content-between">
+      <h2 className="mb-4">{t('Ongeki.SettingsPage.Profile')}</h2>
+      <div className="panel mb-4">
+        <div className="panel-body">
+          <div className="flex justify-between">
             <div>
               <span>{t('Ongeki.SettingsPage.UserName')}</span>
               {t('Common.Colon')}
@@ -142,13 +143,13 @@ export function OngekiSettingPage() {
           </div>
         </div>
       </div>
-      <div className="hstack alert alert-info" role="alert">
-        <InfoCircleFill className="me-2" />
+      <div className="inline-row notice notice-info" role="alert">
+        <Info size="1em" className="me-2" />
         {t('Ongeki.SettingsPage.Message1')}
       </div>
-      <div className="card mb-3">
-        <div className="card-body">
-          <div className="d-flex justify-content-between">
+      <div className="panel mb-4">
+        <div className="panel-body">
+          <div className="flex justify-between">
             <div>
               <span>{t('Ongeki.SettingsPage.RomVersion')}</span>
               {t('Common.Colon')}
@@ -164,7 +165,7 @@ export function OngekiSettingPage() {
               {t('Ongeki.SettingsPage.Edit')}
             </a>
           </div>
-          <div className="d-flex justify-content-between">
+          <div className="flex justify-between">
             <div>
               <span>{t('Ongeki.SettingsPage.DataVersion')}</span>
               {t('Common.Colon')}
@@ -182,75 +183,75 @@ export function OngekiSettingPage() {
           </div>
         </div>
       </div>
-      <a className="btn btn-primary w-100 cursor-pointer" onClick={() => void downloadFile()}>
+      <ActionButton variant="primary" className="w-full cursor-pointer" onClick={() => void downloadFile()}>
         {t('Ongeki.SettingsPage.Export')}
-      </a>
+      </ActionButton>
 
-      <BModal open={modal === 'userName'} onClose={() => setModal('none')} title={t('Ongeki.SettingsPage.ChangeUserName')}>
+      <AppDialog open={modal === 'userName'} onClose={() => setModal('none')} title={t('Ongeki.SettingsPage.ChangeUserName')}>
         <form
           onSubmit={(e) => {
             e.preventDefault();
             onChangeUserName();
           }}
         >
-          <div className="d-grid">
+          <div className="grid">
             <input
               type="text"
-              className={'form-control mb-3' + (userName.length > 8 ? ' is-invalid' : '')}
+              className={'field mb-4' + (userName.length > 8 ? ' has-error' : '')}
               placeholder={t('Ongeki.SettingsPage.UserName')}
               value={userName}
               onChange={(e) => onUserNameInput(e.target.value)}
             />
-            <button type="submit" className="btn btn-primary btn-sm">
+            <ActionButton type="submit" variant="primary" size="sm">
               {t('Common.OK')}
-            </button>
+            </ActionButton>
           </div>
         </form>
-      </BModal>
+      </AppDialog>
 
-      <BModal open={modal === 'romVersion'} onClose={() => setModal('none')} title={t('Ongeki.SettingsPage.ModifyRomVersion')}>
+      <AppDialog open={modal === 'romVersion'} onClose={() => setModal('none')} title={t('Ongeki.SettingsPage.ModifyRomVersion')}>
         <form
           onSubmit={(e) => {
             e.preventDefault();
             onChangeRomVersion();
           }}
         >
-          <div className="d-grid">
+          <div className="grid">
             <input
               type="text"
-              className={'form-control mb-3' + (romVersion && !canMakeVersion(romVersion) ? ' is-invalid' : '')}
+              className={'field mb-4' + (romVersion && !canMakeVersion(romVersion) ? ' has-error' : '')}
               placeholder={t('Ongeki.SettingsPage.RomVersion')}
               value={romVersion}
               onChange={(e) => setRomVersion(e.target.value)}
             />
-            <button type="submit" className="btn btn-primary btn-sm">
+            <ActionButton type="submit" variant="primary" size="sm">
               {t('Common.OK')}
-            </button>
+            </ActionButton>
           </div>
         </form>
-      </BModal>
+      </AppDialog>
 
-      <BModal open={modal === 'dataVersion'} onClose={() => setModal('none')} title={t('Ongeki.SettingsPage.ModifyDataVersion')}>
+      <AppDialog open={modal === 'dataVersion'} onClose={() => setModal('none')} title={t('Ongeki.SettingsPage.ModifyDataVersion')}>
         <form
           onSubmit={(e) => {
             e.preventDefault();
             onChangeDataVersion();
           }}
         >
-          <div className="d-grid">
+          <div className="grid">
             <input
               type="text"
-              className={'form-control mb-3' + (dataVersion && !canMakeVersion(dataVersion) ? ' is-invalid' : '')}
+              className={'field mb-4' + (dataVersion && !canMakeVersion(dataVersion) ? ' has-error' : '')}
               placeholder={t('Ongeki.SettingsPage.ModifyDataVersion')}
               value={dataVersion}
               onChange={(e) => setDataVersion(e.target.value)}
             />
-            <button type="submit" className="btn btn-primary btn-sm">
+            <ActionButton type="submit" variant="primary" size="sm">
               {t('Common.OK')}
-            </button>
+            </ActionButton>
           </div>
         </form>
-      </BModal>
+      </AppDialog>
     </div>
   );
 }

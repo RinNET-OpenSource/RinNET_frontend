@@ -1,16 +1,15 @@
+import { SongDetailContent, SongScoreCard } from '@/components/shared/SongDetail';
 import { useEffect, useRef, useState } from 'react';
-import { StopFill } from 'react-bootstrap-icons';
-import { Sheet, SheetContent, SheetTitle } from '@/components/ui/sheet';
+import { Sheet } from '@/components/ui/sheet';
 import { api } from '@/lib/api/client';
 import { notice } from '@/lib/message';
 import { getCurrentUser } from '@/lib/user';
-import { assetsHost, enableImages } from '@/lib/utils';
+import { assetsHost } from '@/lib/utils';
 import type {
   Maimai2Music,
   Maimai2SongRanking,
   Maimai2SongRecord,
 } from './models';
-import '@/styles/song-detail.css';
 import './Maimai2SongDetail.css';
 
 const DIFFICULTIES: Record<number, { color: string; name: string }> = {
@@ -184,208 +183,149 @@ export function Maimai2SongDetail({
         }
       }}
     >
-      <SheetContent
-        side="right"
-        showCloseButton={false}
-        className="song-detail-surface maimai2-song-detail w-[400px] max-w-full gap-0 overflow-y-auto bg-[var(--bs-body-bg)] p-0 sm:max-w-[400px]"
+      <SongDetailContent
+        className="maimai2-song-detail"
         overlayClassName="maimai2-song-detail-overlay"
+        title={music.name}
+        artist={music.artistName}
+        jacket={jacket}
+        onImageError={imageFallback}
       >
-        <SheetTitle className="visually-hidden">{music.name}</SheetTitle>
-        <div
-          className="offcanvas-body"
-          style={{ maxHeight: '100vh', overflowY: 'scroll', boxSizing: 'border-box', margin: 0, padding: 0 }}
-        >
-          <button
-            type="button"
-            className="btn-close"
-            aria-label="Close"
-            style={{ position: 'fixed', top: '1rem', right: '1rem', zIndex: 1000 }}
-            onClick={requestClose}
-          />
-
-          <div
-            className="music-info-container position-relative"
-            style={{ '--jacket-img': `url(${jacket})` } as React.CSSProperties}
-          >
-            {enableImages && (
-              <img
-                className="card-img mb-3 music-img sm ms-4 mt-4 rounded"
-                src={jacket}
-                onError={imageFallback}
-                alt=""
-              />
-            )}
-            <div className="position-relative">
-              <h5 className="card-title mb-1 fw-bold ms-4">{music.name}</h5>
-              <span className="card-subtitle music-artistName ms-4" style={{ fontSize: 12 }}>
-                {music.artistName}
-              </span>
-              <hr className="mb-0" />
-            </div>
-          </div>
-
-          <div className="mx-3">
-            <section>
-              {displayDifficulties.map((difficulty) => {
-                const meta = DIFFICULTIES[difficulty];
-                const sourceLevel = isUtage ? 0 : difficulty;
-                const detail = music.details[sourceLevel];
-                const record = songData[difficulty];
-                return (
-                  <div className="card my-2" key={difficulty}>
-                    <div className="card-header py-1 px-2 text-truncate">
-                      <div className="hstack">
-                        {difficulty === 5 ? (
-                          <div className="p-0 align-middle ps-1 small fw-bold color-utage">
-                            {meta.name} {detail ? detail.levelDecimal / 10 : 0}
-                          </div>
-                        ) : (
-                          <>
-                            <StopFill className={`${meta.color} h-100 d-flex align-items-center`} />
-                            <div className="p-0 align-middle ps-1 small">
-                              {meta.name} {detail ? detail.levelDecimal / 10 : 0}
-                            </div>
-                          </>
-                        )}
-                      </div>
-                    </div>
-                    <div className="card-body py-1 px-3">
-                      <div className="difficulty-detail-body d-flex align-items-center justify-content-between">
-                        <div className="float-start small">
-                          {record ? (
-                            <div className="d-flex flex-column">
-                              <div className="achievement-main fs-6 small fw-bold">
-                                {achievement(record.achievement)}%
-                              </div>
-                              <div className="dx-score text-muted">
-                                <span className="me-1">DXScore:</span>
-                                <span>
-                                  {record.deluxscoreMax} / {record.totalCombo * 3}
-                                </span>
-                              </div>
-                            </div>
-                          ) : (
-                            <span className="fw-bold">No Record</span>
-                          )}
+          <section>
+            {displayDifficulties.map((difficulty) => {
+              const meta = DIFFICULTIES[difficulty];
+              const sourceLevel = isUtage ? 0 : difficulty;
+              const detail = music.details[sourceLevel];
+              const record = songData[difficulty];
+              return (
+                <SongScoreCard
+                  key={difficulty}
+                  marker={difficulty === 5 ? undefined : meta.color}
+                  label={(
+                    <span className={difficulty === 5 ? 'font-bold color-utage' : undefined}>
+                      {meta.name} {detail ? detail.levelDecimal / 10 : 0}
+                    </span>
+                  )}
+                  playCount={record?.playCount}
+                >
+                  <div className="fine-print">
+                    {record ? (
+                      <div className="flex flex-col">
+                        <div className="achievement-main text-base fine-print font-bold">
+                          {achievement(record.achievement)}%
+                        </div>
+                        <div className="dx-score text-muted-foreground">
+                          <span className="me-1">DXScore:</span>
+                          <span>
+                            {record.deluxscoreMax} / {record.totalCombo * 3}
+                          </span>
                         </div>
                       </div>
-                    </div>
-                    {record && (
-                      <div className="card-footer text-truncate py-1">
-                        <div className="d-flex justify-content-between small">
-                          <div>
-                            <span className="text-muted small">Playcount</span>
-                            <span> {record.playCount}</span>
-                          </div>
-                        </div>
-                      </div>
+                    ) : (
+                      <span className="font-bold">No Record</span>
                     )}
                   </div>
-                );
-              })}
-            </section>
+                </SongScoreCard>
+              );
+            })}
+          </section>
 
-            <nav>
-              <div className="nav nav-tabs" role="tablist">
-                {tabs.map((tab) => (
-                  <button
-                    className={`nav-link${currentDiffTab === tab.level ? ' active' : ''}`}
-                    type="button"
-                    role="tab"
-                    aria-selected={currentDiffTab === tab.level}
-                    key={tab.level}
-                    onClick={() => selectDifficulty(tab.level)}
-                  >
-                    {tab.label}
-                  </button>
-                ))}
-              </div>
-            </nav>
+          <nav>
+            <div className="tab-strip" role="tablist">
+              {tabs.map((tab) => (
+                <button
+                  className={`tab-button${currentDiffTab === tab.level ? ' active' : ''}`}
+                  type="button"
+                  role="tab"
+                  aria-selected={currentDiffTab === tab.level}
+                  key={tab.level}
+                  onClick={() => selectDifficulty(tab.level)}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+          </nav>
 
-            <div className="tab-content">
-              <div className="tab-pane fade show active" role="tabpanel">
-                {selectedDetail && (
-                  <div className="card mt-2 mb-2 small">
-                    <div className="card-header py-1">
-                      {selectedDetail.noteDesigner && (
-                        <>
-                          <span>Notes Designer:</span>
-                          <span className="fw-normal">{selectedDetail.noteDesigner}</span>
-                        </>
-                      )}
-                      {selectedDetail.utageComment && (
-                        <>
-                          <span>Comment:</span>
-                          <span className="fw-normal">{selectedDetail.utageComment}</span>
-                        </>
-                      )}
-                    </div>
-                    <div className="card-body p-0">
-                      <div
-                        className="table detail-table table-striped-columns table-bordered table-fixed table-sm w-100 mb-0"
-                        style={{ width: '100%', display: 'flex', flexDirection: 'column' }}
-                      >
-                        <thead>
-                          <tr style={{ display: 'flex' }}>
-                            <th style={{ flex: 1 }}>Tap</th>
-                            <th style={{ flex: 1 }}>Hold</th>
-                            <th style={{ flex: 1 }}>Slide</th>
-                            {selectedDetail.touchCount !== 0 && <th style={{ flex: 1 }}>Touch</th>}
-                            <th style={{ flex: 1 }}>Break</th>
-                          </tr>
-                        </thead>
-                        <tbody className="small">
-                          <tr style={{ display: 'flex' }}>
-                            <td style={{ flex: 1 }}>{selectedDetail.tapCount}</td>
-                            <td style={{ flex: 1 }}>{selectedDetail.holdCount}</td>
-                            <td style={{ flex: 1 }}>{selectedDetail.slideCount}</td>
-                            {selectedDetail.touchCount !== 0 && (
-                              <td style={{ flex: 1 }}>{selectedDetail.touchCount}</td>
-                            )}
-                            <td style={{ flex: 1 }}>{selectedDetail.breakCount}</td>
-                          </tr>
-                        </tbody>
-                      </div>
-                    </div>
+          <div className="tab-panels">
+            <div className="tab-panel active" role="tabpanel">
+              {selectedDetail && (
+                <div className="panel mt-2 mb-2 fine-print">
+                  <div className="panel-header py-1">
+                    {selectedDetail.noteDesigner && (
+                      <>
+                        <span>Notes Designer:</span>
+                        <span className="font-normal">{selectedDetail.noteDesigner}</span>
+                      </>
+                    )}
+                    {selectedDetail.utageComment && (
+                      <>
+                        <span>Comment:</span>
+                        <span className="font-normal">{selectedDetail.utageComment}</span>
+                      </>
+                    )}
                   </div>
-                )}
-
-                <br />
-                {ranking.length > 0 && (
-                  <table className="table table-striped table-borderless">
-                    <thead>
-                      <tr>
-                        <th>No.</th>
-                        <th>Username</th>
-                        <th>Achievement</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {ranking.map((item, index) => (
-                        <tr key={`${item.username}-${index}`}>
-                          <td>
-                            {index < 3 ? (
-                              <img
-                                className="medal"
-                                src={`${assetsHost}assets/${['gold', 'silver', 'bronze'][index]}-medal.svg`}
-                                alt=""
-                              />
-                            ) : (
-                              <span>{index + 1}</span>
-                            )}
-                          </td>
-                          <td>{item.username}</td>
-                          <td>{achievement(item.score)}%</td>
+                  <div className="panel-body p-0">
+                    <table className="data-table detail-table striped-columns grid-lines table-fixed dense-table mb-0">
+                      <thead>
+                        <tr>
+                          <th>Tap</th>
+                          <th>Hold</th>
+                          <th>Slide</th>
+                          {selectedDetail.touchCount !== 0 && <th>Touch</th>}
+                          <th>Break</th>
                         </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                )}
-              </div>
+                      </thead>
+                      <tbody className="fine-print">
+                        <tr>
+                          <td>{selectedDetail.tapCount}</td>
+                          <td>{selectedDetail.holdCount}</td>
+                          <td>{selectedDetail.slideCount}</td>
+                          {selectedDetail.touchCount !== 0 && (
+                            <td>{selectedDetail.touchCount}</td>
+                          )}
+                          <td>{selectedDetail.breakCount}</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              )}
+
+              <br />
+              {ranking.length > 0 && (
+                <table className="data-table striped-rows plain-table">
+                  <thead>
+                    <tr>
+                      <th>No.</th>
+                      <th>Username</th>
+                      <th>Achievement</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {ranking.map((item, index) => (
+                      <tr key={`${item.username}-${index}`}>
+                        <td>
+                          {index < 3 ? (
+                            <img
+                              className="medal"
+                              src={`${assetsHost}assets/${['gold', 'silver', 'bronze'][index]}-medal.svg`}
+                              alt=""
+                            />
+                          ) : (
+                            <span>{index + 1}</span>
+                          )}
+                        </td>
+                        <td>{item.username}</td>
+                        <td>{achievement(item.score)}%</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              )}
             </div>
           </div>
-        </div>
-      </SheetContent>
+      </SongDetailContent>
     </Sheet>
   );
 }

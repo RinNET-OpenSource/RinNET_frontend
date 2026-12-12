@@ -1,3 +1,4 @@
+import { ActionButton } from '@/components/shared/Actions';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { marked } from 'marked';
@@ -71,17 +72,17 @@ export function EulaPage() {
   }
 
   return (
-    <main className="access-page container py-4">
+    <main className="access-page page-width py-6">
       {loading ? (
-        <div className="text-center py-5" role="status">
+        <div className="text-center py-12" role="status">
           正在加载最终用户许可协议…
         </div>
       ) : loadError ? (
-        <div className="alert alert-danger mx-auto" role="alert">
-          <h1 className="h4">无法加载最终用户许可协议</h1>
+        <div className="notice notice-danger mx-auto" role="alert">
+          <h1 className="text-2xl">无法加载最终用户许可协议</h1>
           <p>请检查网络连接后重试。协议加载成功前无法继续使用网页服务。</p>
-          <button
-            className="btn btn-outline-danger"
+          <ActionButton
+            variant="outline-danger"
             type="button"
             onClick={() => {
               setLoading(true);
@@ -89,21 +90,21 @@ export function EulaPage() {
             }}
           >
             重新加载
-          </button>
+          </ActionButton>
         </div>
       ) : eula ? (
-        <div className="card shadow-sm mx-auto">
-          <div className="card-body p-4">
+        <div className="panel shadow-(--ui-shadow-sm) mx-auto">
+          <div className="panel-body p-6">
             <h1>{eula.title}</h1>
-            <p className="text-secondary">版本 {eula.version} · 发布于 {formatDate(eula.publishedAt)}</p>
+            <p className="text-subdued">版本 {eula.version} · 发布于 {formatDate(eula.publishedAt)}</p>
             <article className="eula-content" dangerouslySetInnerHTML={{ __html: html }} />
-            <div className="d-flex gap-2 mt-4 eula-actions">
-              <button className="btn btn-primary" disabled={accepting} onClick={() => void accept()}>
+            <div className="flex gap-2 mt-6 eula-actions">
+              <ActionButton variant="primary" disabled={accepting} onClick={() => void accept()}>
                 同意并继续
-              </button>
-              <button className="btn btn-outline-secondary" onClick={doLogout}>
+              </ActionButton>
+              <ActionButton variant="outline-secondary" onClick={doLogout}>
                 退出登录
-              </button>
+              </ActionButton>
             </div>
           </div>
         </div>

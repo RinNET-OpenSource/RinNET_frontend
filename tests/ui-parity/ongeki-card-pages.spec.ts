@@ -185,7 +185,7 @@ async function settleCardPage(page: Page, route: CardRoute, variant: 'legacy' | 
     await expect(pageRoot.locator('.modal.show')).toHaveCount(0);
   }
 
-  await expect(page.locator('.progress.fixed-top')).toHaveCount(0, {
+  await expect(page.locator(':is(.progress.fixed-top, .loading-line)')).toHaveCount(0, {
     timeout: READY_TIMEOUT_MS,
   });
 
@@ -288,7 +288,7 @@ async function warmReadOnlyData(page: Page, origin: string) {
   await page.goto(`${origin}/dashboard`, { waitUntil: 'domcontentloaded' });
   await page.locator('h1.page-heading').waitFor({ state: 'visible', timeout: READY_TIMEOUT_MS });
   await waitForRequiredCatalogs(page);
-  await expect(page.locator('.progress.fixed-top')).toHaveCount(0, {
+  await expect(page.locator(':is(.progress.fixed-top, .loading-line)')).toHaveCount(0, {
     timeout: READY_TIMEOUT_MS,
   });
 }
@@ -315,8 +315,8 @@ async function capturePageState(page: Page, route: CardRoute) {
 async function captureDiagnostics(page: Page, route: CardRoute) {
   const selectors =
     route.name === 'card'
-      ? ['h1', '.row.mb-2', '.tab-selector-active', '.alert-warning', '.deck-row', '.cards-col', '.card-container']
-      : ['h1', '.row.mb-2', '.checkbox-label', '.callout-info', '.pagination', '.cards-col', '.card-container'];
+      ? ['h1', ':is(.row, .flow-row).mb-2', '.tab-selector-active', ':is(.alert-warning, .notice-warning)', '.deck-row', '.cards-col', '.card-container']
+      : ['h1', ':is(.row, .flow-row).mb-2', '.checkbox-label', '.callout-info', ':is(.pagination, .pager)', '.cards-col', '.card-container'];
 
   return page.locator('h1.page-heading').locator('..').evaluate((root, selected) => {
     const inspect = (element: Element) => {

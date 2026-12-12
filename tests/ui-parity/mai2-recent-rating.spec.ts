@@ -377,8 +377,8 @@ async function waitForCatalog(page: Page) {
 async function settle(page: Page, selector: string, count: number) {
   await page.locator('h1.page-heading').waitFor({ state: 'visible', timeout: 30_000 });
   await expect(page.locator(selector)).toHaveCount(count, { timeout: 30_000 });
-  await expect(page.locator('.placeholder')).toHaveCount(0);
-  await expect(page.locator('.progress.fixed-top')).toHaveCount(0, { timeout: 30_000 });
+  await expect(page.locator(':is(.placeholder, .skeleton-block)')).toHaveCount(0);
+  await expect(page.locator(':is(.progress.fixed-top, .loading-line)')).toHaveCount(0, { timeout: 30_000 });
   await page.waitForFunction(
     () => Array.from(document.images).every((image) => image.complete && image.naturalWidth > 0),
     undefined,
@@ -394,8 +394,8 @@ async function settle(page: Page, selector: string, count: number) {
 async function settleSongDetail(page: Page, legacy: boolean) {
   const root = page.locator(legacy ? '.offcanvas.show' : '.maimai2-song-detail');
   await root.waitFor({ state: 'visible', timeout: 30_000 });
-  await expect(root.locator('section > .card')).toHaveCount(5, { timeout: 30_000 });
-  await expect(root.locator('.tab-pane.show.active > table tbody tr')).toHaveCount(ranking.length, { timeout: 30_000 });
+  await expect(root.locator('section > :is(.card, .panel)')).toHaveCount(5, { timeout: 30_000 });
+  await expect(root.locator(':is(.tab-pane.show.active, .tab-panel.active) > table tbody tr')).toHaveCount(ranking.length, { timeout: 30_000 });
   await page.waitForFunction(
     () => Array.from(document.images).every((image) => image.complete && image.naturalWidth > 0),
     undefined,
@@ -463,7 +463,7 @@ test.describe('Maimai2 recent and rating visual parity', () => {
       const blockedBusinessWrites = await installFixtureApi(context);
       await installFixtureStorage(context, theme);
       const { oldPage, newPage } = await openPair(context, '/mai2/recent');
-      await Promise.all([settle(oldPage, '.record > .card', recentRows.length), settle(newPage, '.record > .card', recentRows.length)]);
+      await Promise.all([settle(oldPage, '.record > :is(.card, .panel)', recentRows.length), settle(newPage, '.record > :is(.card, .panel)', recentRows.length)]);
 
       const [oldDefault, newDefault] = await Promise.all([
         oldPage.screenshot({ animations: 'disabled', caret: 'hide' }),
@@ -483,7 +483,7 @@ test.describe('Maimai2 recent and rating visual parity', () => {
       ]);
       await Promise.all([
         oldPage.locator('.record > .card').first().locator('.collapse.show').waitFor(),
-        newPage.locator('.record > .card').first().locator('.collapse.show').waitFor(),
+        newPage.locator('.record > .panel').first().locator('.play-details').waitFor(),
       ]);
       const [oldExpanded, newExpanded] = await Promise.all([
         oldPage.screenshot({ animations: 'disabled', caret: 'hide' }),
@@ -555,19 +555,23 @@ test.describe('Maimai2 recent and rating visual parity', () => {
     await page.goto(`${REACT_ORIGIN}/mai2/recent`, { waitUntil: 'domcontentloaded' });
     await waitForCatalog(page);
     await page.reload({ waitUntil: 'domcontentloaded' });
-    await settle(page, '.record > .card', recentRows.length);
+    await settle(page, '.record > :is(.card, .panel)', recentRows.length);
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'liquefy');
-    const rankBadge = page.locator('.record > .card').first().locator('.recent-rank-icon');
+    const rankBadge = page.locator('.record > :is(.card, .panel)').first().locator('.recent-rank-icon');
     await expect(rankBadge).toHaveCSS('bottom', '5.6px');
     await expect(rankBadge).toHaveCSS('right', '5.6px');
-    await page.getByRole('button', { name: '详细信息' }).first().click();
-    await expect(page.locator('.record > .card').first().locator('.collapse')).toHaveClass(/show/);
+    const details = page.locator('.record > .panel').first().locator('.play-details');
+    const toggle = page.getByRole('button', { name: '详细信息' }).first();
+    await expect(details).toBeHidden();
+    await toggle.click();
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    await expect(details).toBeVisible();
 
     await page.goto(`${REACT_ORIGIN}/mai2/rating`, { waitUntil: 'domcontentloaded' });
     await settle(page, '.rating-card', 4);
     await page.locator('.rating-card').first().click();
     await settleSongDetail(page, false);
-    await page.locator('.maimai2-song-detail .btn-close').click();
+    await page.locator('.maimai2-song-detail :is(.btn-close, .dismiss-button)').click();
     const songDetailSheet = page.locator('.maimai2-song-detail');
     await expect(songDetailSheet).toHaveCount(0, { timeout: 1_000 });
     expect(blockedBusinessWrites, 'Liquefy-theme interactions must stay read-only').toEqual([]);

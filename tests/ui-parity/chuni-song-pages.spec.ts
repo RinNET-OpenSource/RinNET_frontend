@@ -1,5 +1,5 @@
 import { expect, test, type BrowserContext, type Page, type TestInfo } from '@playwright/test';
-import { verifyModernSongDetails } from './song-detail-surface';
+import { verifyClassicAndBaSongDetails, verifyModernSongDetails } from './song-detail-surface';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import pixelmatch from 'pixelmatch';
@@ -223,11 +223,11 @@ async function waitForCatalog(page: Page) {
 
 async function settleList(page: Page) {
   await page.locator('h1.page-heading').waitFor({ state: 'visible', timeout: 30_000 });
-  await expect(page.locator('.card-btn.card')).toHaveCount(musicCatalog.length, {
+  await expect(page.locator(':is(.card-btn.card, .interactive-panel.panel)')).toHaveCount(musicCatalog.length, {
     timeout: 30_000,
   });
-  await expect(page.locator('.placeholder')).toHaveCount(0);
-  await expect(page.locator('.progress.fixed-top')).toHaveCount(0, { timeout: 30_000 });
+  await expect(page.locator(':is(.placeholder, .skeleton-block)')).toHaveCount(0);
+  await expect(page.locator(':is(.progress.fixed-top, .loading-line)')).toHaveCount(0, { timeout: 30_000 });
   await page.evaluate(async () => {
     await document.fonts.ready;
     await Promise.all(
@@ -242,8 +242,8 @@ async function settleDetail(page: Page, legacy: boolean) {
     legacy ? '.offcanvas.show' : '.chuni-v2-song-score-ranking-panel',
   );
   await root.waitFor({ state: 'visible', timeout: 30_000 });
-  await expect(root.locator('section > .card')).toHaveCount(5, { timeout: 30_000 });
-  await expect(root.locator('.tab-pane.show.active > table tbody tr')).toHaveCount(ranking.length, {
+  await expect(root.locator('section > :is(.card, .panel)')).toHaveCount(5, { timeout: 30_000 });
+  await expect(root.locator(':is(.tab-pane.show.active, .tab-panel.active) > table tbody tr')).toHaveCount(ranking.length, {
     timeout: 30_000,
   });
   await page.evaluate(async () => {
@@ -317,6 +317,36 @@ test.describe('Chunithm v2 song pages visual parity', () => {
     }
   });
 
+  test('legacy and Blue Archive song details match the Maimai layout and keep playlog navigation', async ({ browser }) => {
+    const context = await browser.newContext({
+      ignoreHTTPSErrors: true, serviceWorkers: 'block',
+      viewport: { width: 1280, height: 844 },
+    });
+    try {
+      const blockedWrites = await installFixtureApi(context);
+      await installFixtureStorage(context, 'light');
+      const page = await context.newPage();
+      await page.goto(`${REACT_ORIGIN}/chuni/v2/song`, { waitUntil: 'domcontentloaded' });
+      await waitForCatalog(page);
+      await page.reload({ waitUntil: 'domcontentloaded' });
+      await verifyClassicAndBaSongDetails(page, { labelPrefix: 'chuni' });
+
+      await page.setViewportSize({ width: 1280, height: 844 });
+      await page.locator('.interactive-panel.panel').first().click();
+      const panel = page.locator('.chuni-v2-song-score-ranking-panel');
+      await expect(panel.locator('.song-detail-content > section > .panel')).toHaveCount(5);
+      await expect(panel.locator('.song-detail-content > section > .panel .panel-footer')).toHaveCount(5);
+      await panel.evaluate((element) => element.getAnimations().forEach((animation) => animation.finish()));
+      const scoreBodyBox = await panel.locator('.song-detail-content > section > .panel .panel-body').first().boundingBox();
+      expect(scoreBodyBox).not.toBeNull();
+      await page.mouse.click(scoreBodyBox!.x + scoreBodyBox!.width / 2, scoreBodyBox!.y + scoreBodyBox!.height / 2);
+      await expect(page).toHaveURL(/\/chuni\/v2\/recent\?id=1&level=0/);
+      expect(blockedWrites).toEqual([]);
+    } finally {
+      await context.close();
+    }
+  });
+
   for (const theme of themes) {
     test(`list and read-only ranking match Angular in ${theme} mode`, async ({
       browser,
@@ -355,17 +385,16 @@ test.describe('Chunithm v2 song pages visual parity', () => {
 
       await Promise.all([
         oldPage.locator('.card-btn.card').first().click(),
-        newPage.locator('.card-btn.card').first().click(),
+        newPage.locator('.interactive-panel.panel').first().click(),
       ]);
       await Promise.all([settleDetail(oldPage, true), settleDetail(newPage, false)]);
       expect(blockedBusinessWrites, 'Ranking interaction must remain read-only').toEqual([]);
 
       const oldRoot = oldPage.locator('.offcanvas.show');
       const newRoot = newPage.locator('.chuni-v2-song-score-ranking-panel');
-      await expect(newRoot.locator('.offcanvas-header')).toHaveCount(1);
-      await expect(newRoot.getByRole('heading', { name: 'User Score' })).toBeVisible();
-      await expect(newRoot.locator('.offcanvas-body > .card > .card-body')).toHaveCount(1);
-      await expect(newRoot.locator('.music-img')).not.toHaveClass(/\bms-4\b|\bmt-4\b/);
+      await expect(newRoot.locator('.drawer-heading')).toHaveCount(0);
+      await expect(newRoot.locator('.music-info-container .music-img')).toBeVisible();
+      await expect(newRoot.locator('.song-detail-content > section > .panel')).toHaveCount(5);
 
       await Promise.all([
         oldRoot.getByRole('tab', { name: 'BA', exact: true }).click(),
@@ -375,7 +404,7 @@ test.describe('Chunithm v2 song pages visual parity', () => {
         expect(oldRoot.getByRole('tab', { name: 'BA', exact: true })).toHaveClass(/active/),
         expect(newRoot.getByRole('tab', { name: 'BA', exact: true })).toHaveClass(/active/),
       ]);
-      const scrollState = await newRoot.locator('.offcanvas-body').evaluate((element) => {
+      const scrollState = await newRoot.locator('.drawer-body').evaluate((element) => {
         const body = element as HTMLElement;
         body.scrollTop = body.scrollHeight;
         return { before: body.scrollTop, max: body.scrollHeight - body.clientHeight };
@@ -383,13 +412,13 @@ test.describe('Chunithm v2 song pages visual parity', () => {
       await newRoot.getByRole('tab', { name: 'MA', exact: true }).evaluate((element) => element.click());
       await expect(newRoot.getByRole('tab', { name: 'MA', exact: true })).toHaveClass(/active/);
       await newPage.waitForTimeout(50);
-      await expect.poll(async () => newRoot.locator('.offcanvas-body').evaluate((element) => (element as HTMLElement).scrollTop)).toBe(
+      await expect.poll(async () => newRoot.locator('.drawer-body').evaluate((element) => (element as HTMLElement).scrollTop)).toBe(
         scrollState.before,
       );
       expect(blockedBusinessWrites, 'Difficulty-tab interaction must remain read-only').toEqual([]);
 
       const newSheet = newPage.locator('.chuni-v2-song-score-ranking-panel');
-      await newSheet.locator('.btn-close').click();
+      await newSheet.locator(':is(.btn-close, .dismiss-button)').click();
       await expect(newSheet).toHaveCount(0, { timeout: 1_000 });
       await context.close();
     });
@@ -412,7 +441,7 @@ test.describe('Chunithm v2 song pages visual parity', () => {
     await page.getByText('显示过滤', { exact: true }).click();
     await expect(page.locator('#filterCollapse')).toBeVisible();
     await page.getByPlaceholder('ID, 曲名, 作者').fill('Beta');
-    await expect(page.locator('.card-btn.card')).toHaveCount(1);
+    await expect(page.locator(':is(.card-btn.card, .interactive-panel.panel)')).toHaveCount(1);
     expect(blockedBusinessWrites, 'Filtering must remain local and read-only').toEqual([]);
     await context.close();
   });

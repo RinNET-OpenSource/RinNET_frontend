@@ -1,3 +1,4 @@
+import { ActionButton } from '@/components/shared/Actions';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { api } from '@/lib/api/client';
@@ -76,7 +77,7 @@ function circleName(data: Maimai2CircleFestaData, showPlace: boolean): string {
 
 function FestaProgress({ sides }: { sides: Maimai2FestaSideData[] }) {
   return (
-    <div className="progress" style={{ height: 30 }}>
+    <div className="meter-track" style={{ height: 30 }}>
       <div className="festa-progress">
         {sides.map((side) => (
           <div
@@ -107,21 +108,21 @@ function CircleRanking({
 }) {
   if (!items || items.length === 0) return null;
   return (
-    <div className="card festa-ranking-card">
-      <div className="card-header d-flex align-items-center justify-content-between">
+    <div className="panel festa-ranking-card">
+      <div className="panel-header flex items-center justify-between">
         <span>{title}</span>
-        <div className="form-check align-items-center d-flex">
+        <div className="check-row items-center flex">
           <input
-            className="form-check-input me-1"
+            className="check-input me-1"
             type="checkbox"
             checked={global}
             onChange={(event) => onGlobalChange(event.target.checked)}
             id={checkboxId}
           />
-          <label className="form-check-label small mb-0 mt-0" htmlFor={checkboxId}>全服</label>
+          <label className="check-label fine-print mb-0 mt-0" htmlFor={checkboxId}>全服</label>
         </div>
       </div>
-      <div className="card-body">
+      <div className="panel-body">
         {items.map((item) => (
           <div className="rank-row" key={`${item.circleFestaData.circleId}-${item.rank}`}>
             <div className={`rank${rankClass(item.rank)}`}>{formatRank(item.rank)}</div>
@@ -225,28 +226,28 @@ export function Maimai2FestaPage() {
     <div className="maimai2-festa-page">
       <h1 className="page-heading">{t('Maimai2.FestaPage.Title')}</h1>
 
-      {!userCircleInfo?.joinedCircle && <div className="alert alert-info">你目前还没有加入任何Circle, 无法查看和参与当前Festa活动</div>}
+      {!userCircleInfo?.joinedCircle && <div className="notice notice-info">你目前还没有加入任何Circle, 无法查看和参与当前Festa活动</div>}
 
       {userCircleInfo?.joinedCircle && (
         <div>
           {current && currentData && (
             <h3 className="page-heading festa-current-section">
               <span>当前进行的Festa活动 <small style={{ color: 'gray' }}>*每天7点更新</small></span>
-              <div className="card shadow mb-4 mt-4">
-                <div className="card-header d-flex justify-content-between align-items-center">
+              <div className="panel shadow-(--ui-shadow) mb-6 mt-6">
+                <div className="panel-header flex justify-between items-center">
                   <h5 className="mb-0">{current.name} - {current.festaTitle}</h5>
-                  <span className="badge" style={{ backgroundColor: phaseColor(current.festaPhaseState) }}>{phaseName(current.festaPhaseState)}</span>
+                  <span className="tag" style={{ backgroundColor: phaseColor(current.festaPhaseState) }}>{phaseName(current.festaPhaseState)}</span>
                 </div>
-                <div className="card-body">
-                  <div className="row">
-                    <div className="col-md-6">
+                <div className="panel-body">
+                  <div className="flow-row">
+                    <div className="md:w-1/2">
                       <p><strong>版本:</strong> {current.releaseTagName}</p>
                       <p><strong>报名选队时间:</strong> {eventTime(current.openEventId)}</p>
                       <p><strong>正式开始时间:</strong> {eventStart(current.openEventId)}</p>
                       <p><strong>结束结算时间:</strong> {eventTime(current.resultEventId)}</p>
                       <p><strong>奖励边界:</strong> {current.rewardBorder} fp</p>
                     </div>
-                    <div className="col-md-6">
+                    <div className="md:w-1/2">
                       <p><strong>目前是否能报名:</strong> {String(!currentData.isCircleJoinNotAllowed)}</p>
                       <p><strong>目前是否为拉力阶段:</strong> {String(currentData.isRallyPeriod)}</p>
                     </div>
@@ -256,11 +257,11 @@ export function Maimai2FestaPage() {
                   {current.festaPhaseState.toLowerCase() === 'voteteam' && (
                     <div>
                       <strong>队伍投票</strong>
-                      <ul className="list-group mt-2">
+                      <ul className="item-list mt-2">
                         {currentData.festaSideDataList.map((side) => (
-                          <li className="list-group-item d-flex justify-content-between align-items-center" key={side.festaSideId}>
+                          <li className="list-entry flex justify-between items-center" key={side.festaSideId}>
                             <span style={{ color: sideColor(side.festaSideId) }}>{sideName(current, side.festaSideId)}</span>
-                            <button onClick={() => void vote(current.openEventId, side.festaSideId)} className="btn btn-sm btn-primary">投票</button>
+                            <ActionButton onClick={() => void vote(current.openEventId, side.festaSideId)} size="sm" variant="primary">投票</ActionButton>
                           </li>
                         ))}
                       </ul>
@@ -273,9 +274,9 @@ export function Maimai2FestaPage() {
                   <div className="mt-2">
                     <h6>队伍排名</h6>
                     <FestaProgress sides={currentData.festaSideDataList} />
-                    <ul className="list-group mt-2">
+                    <ul className="item-list mt-2">
                       {currentData.festaSideDataList.map((side) => (
-                        <li className="list-group-item d-flex justify-content-between align-items-center" key={side.festaSideId}>
+                        <li className="list-entry flex justify-between items-center" key={side.festaSideId}>
                           <span>{formatRank(side.rankInPlace)} <span style={{ color: sideColor(side.festaSideId) }}>{sideName(current, side.festaSideId)}</span></span>
                           <span>{side.advantagePercent}% </span>
                         </li>
@@ -284,16 +285,16 @@ export function Maimai2FestaPage() {
                   </div>
 
                   {userFestaInfo?.userFestaData && (
-                    <div className="card mt-4">
-                      <div className="card-header"><span>玩家与Circle情况 - {userFestaInfo.userFestaData.circleName}</span></div>
-                      <div className="card-body">
-                        <div className="row">
-                          <div className="col-md-6">
+                    <div className="panel mt-6">
+                      <div className="panel-header"><span>玩家与Circle情况 - {userFestaInfo.userFestaData.circleName}</span></div>
+                      <div className="panel-body">
+                        <div className="flow-row">
+                          <div className="md:w-1/2">
                             <p><strong>placeId:</strong> {userFestaInfo.userFestaData.placeId}</p>
                             <p><strong>所属队伍与同队排名:</strong> <span style={{ color: sideColor(userFestaInfo.userFestaData.festaSideId) }}>{sideName(current, userFestaInfo.userFestaData.festaSideId)} {userFestaInfo.userFestaData.circleRankInFestaSide === 0 ? '' : formatRank(userFestaInfo.userFestaData.circleRankInFestaSide)}</span></p>
                             <p><strong>Circle总分数:</strong> {userFestaInfo.userFestaData.circleTotalFestaPoint} fp</p>
                           </div>
-                          <div className="col-md-6">
+                          <div className="md:w-1/2">
                             <p><strong>玩家分数:</strong> {userFestaInfo.userFestaData.currentTotalFestaPoint} fp</p>
                             <p><strong>奖励还需分数:</strong> {userFestaInfo.userFestaData.receivedRewardBorder} fp</p>
                             <p><strong>已领奖励:</strong> {String(userFestaInfo.userFestaData.participationRewardGet)}</p>
@@ -303,8 +304,8 @@ export function Maimai2FestaPage() {
                     </div>
                   )}
 
-                  <div className="row mt-4">
-                    <div className="col-md-6">
+                  <div className="flow-row mt-6">
+                    <div className="md:w-1/2">
                       <CircleRanking
                         title="同队排行榜"
                         items={sameSideRanks}
@@ -316,7 +317,7 @@ export function Maimai2FestaPage() {
                         }}
                       />
                     </div>
-                    <div className="col-md-6">
+                    <div className="md:w-1/2">
                       <CircleRanking
                         title="总排行榜"
                         items={allSideRanks}
@@ -337,13 +338,13 @@ export function Maimai2FestaPage() {
           {result && resultData && (
             <div className="festa-result-section">
               <h3 className="page-heading">最近结束的Festa活动</h3>
-              <div className="card shadow mb-4">
-                <div className="card-header d-flex justify-content-between align-items-center">
+              <div className="panel shadow-(--ui-shadow) mb-6">
+                <div className="panel-header flex justify-between items-center">
                   <h5 className="mb-0">{result.name} - {result.festaTitle}</h5>
-                  <span className="badge" style={{ backgroundColor: phaseColor(result.festaPhaseState) }}>{phaseName(result.festaPhaseState)}</span>
+                  <span className="tag" style={{ backgroundColor: phaseColor(result.festaPhaseState) }}>{phaseName(result.festaPhaseState)}</span>
                 </div>
-                <div className="card-body">
-                  <div className="row"><div className="col-md-6">
+                <div className="panel-body">
+                  <div className="flow-row"><div className="md:w-1/2">
                     <p><strong>版本:</strong> {result.releaseTagName}</p>
                     <p><strong>报名选队时间:</strong> {eventTime(result.openEventId)}</p>
                     <p><strong>正式开始时间:</strong> {eventStart(current?.openEventId ?? result.openEventId)}</p>
@@ -354,9 +355,9 @@ export function Maimai2FestaPage() {
                   <div>
                     <h6>最终队伍排名</h6>
                     <FestaProgress sides={resultData.resultFestaSideDataList} />
-                    <ul className="list-group mt-2">
+                    <ul className="item-list mt-2">
                       {resultData.resultFestaSideDataList.map((side) => (
-                        <li className="list-group-item d-flex justify-content-between align-items-center" key={side.festaSideId}>
+                        <li className="list-entry flex justify-between items-center" key={side.festaSideId}>
                           {formatRank(side.rank ?? 0)} {sideName(result, side.festaSideId)}
                           <span>{side.advantagePercent}% </span>
                         </li>
@@ -364,14 +365,14 @@ export function Maimai2FestaPage() {
                     </ul>
                   </div>
                   <hr />
-                  <div className="card">
-                    <div className="card-header"><span>Circle情况 - {userResultFestaInfo?.circle?.circleName}</span></div>
-                    <div className="card-body"><div className="row">
-                      <div className="col-md-6">
+                  <div className="panel">
+                    <div className="panel-header"><span>Circle情况 - {userResultFestaInfo?.circle?.circleName}</span></div>
+                    <div className="panel-body"><div className="flow-row">
+                      <div className="md:w-1/2">
                         <p><strong>所属队伍与排名:</strong> {userResultFestaInfo?.userResultFestaData && <span style={{ color: sideColor(userResultFestaInfo.userResultFestaData.festaSideId) }}>{sideName(result, userResultFestaInfo.userResultFestaData.festaSideId)} {userResultFestaInfo.userResultFestaData.circleRankInFestaSide === 0 ? '' : formatRank(userResultFestaInfo.userResultFestaData.circleRankInFestaSide)}</span>}</p>
                         <p><strong>队伍总分数:</strong> {userResultFestaInfo?.userResultFestaData?.circleTotalFestaPoint}</p>
                       </div>
-                      <div className="col-md-6"><p><strong>玩家分数:</strong> {userResultFestaInfo?.userFestaData?.currentTotalFestaPoint}</p></div>
+                      <div className="md:w-1/2"><p><strong>玩家分数:</strong> {userResultFestaInfo?.userFestaData?.currentTotalFestaPoint}</p></div>
                     </div></div>
                   </div>
                 </div>

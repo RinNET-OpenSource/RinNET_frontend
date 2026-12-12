@@ -1,15 +1,8 @@
+import { ActionButton, DismissButton } from '@/components/shared/Actions';
+import { Eye, EyeOff, Info, SquarePen, SquarePlus, Trash, TriangleAlert } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import {
-  ExclamationTriangleFill,
-  Eye,
-  EyeSlash,
-  InfoCircleFill,
-  PencilSquare,
-  PlusSquareDotted,
-  Trash,
-} from 'react-bootstrap-icons';
-import { BModal } from '@/components/shared/BModal';
+import { AppDialog } from '@/components/shared/AppDialog';
 import { api } from '@/lib/api/client';
 import { notice } from '@/lib/message';
 import { StatusCode, type Card, type CardExternal } from '@/lib/models';
@@ -203,116 +196,116 @@ export function CardsPage() {
 
   const eyeToggle = (luid: Luid | undefined) => (
     <div
-      className="ms-2 p-0 user-select-none cursor-pointer d-flex align-items-center"
+      className="ms-2 p-0 select-none cursor-pointer flex items-center"
       onClick={() => toggleLuid(luid)}
     >
-      {luid?.hidden ? <Eye /> : <EyeSlash />}
+      {luid?.hidden ? <Eye size="1em" /> : <EyeOff size="1em" />}
     </div>
   );
 
   return (
     <div className="content">
       <h1 className="page-heading">{t('CardsPage.Title')}</h1>
-      <div className="hstack alert alert-warning" role="alert">
-        <ExclamationTriangleFill className="me-2" />
+      <div className="inline-row notice notice-warning" role="alert">
+        <TriangleAlert size="1em" className="me-2" />
         <div>{t('CardsPage.Warning1')}</div>
       </div>
       {loaded && user?.cards && (
-        <div className="row px-2 mb-3">
+        <div className="flow-row px-2 mb-4">
           {[...user.cards].sort((a, b) => a.id - b.id).map((card) => (
-            <div className="col-lg-6 p-1" key={card.id}>
-              <div className="card h-100">
-                <div className="card-header d-flex align-items-center justify-content-between">
+            <div className="min-[62rem]:w-1/2 p-1" key={card.id}>
+              <div className="panel h-full">
+                <div className="panel-header flex items-center justify-between">
                   <div className="float-start">No.{card.id}</div>
                   <div className="float-end">
-                    <button
+                    <DismissButton
                       type="button"
-                      className="btn btn-close cards-unbind-button"
+                      className="cards-unbind-button"
                       aria-label={t('CardsPage.UnbindCard')}
                       onClick={() => setModal({ kind: 'unbind', card })}
                     />
                   </div>
                 </div>
-                <div className="card-body">
-                  <div className="mb-2 fw-bold">
+                <div className="panel-body">
+                  <div className="mb-2 font-bold">
                     {t('CardsPage.AccessCode')}
                     {t('Common.Colon')}
                   </div>
-                  <div className="mb-3 hstack">
-                    <div className="font-monospace">{luids.get(card.luid)?.displayValue}</div>
+                  <div className="mb-4 inline-row">
+                    <div className="font-mono">{luids.get(card.luid)?.displayValue}</div>
                     {eyeToggle(luids.get(card.luid))}
                     <div
-                      className="ms-2 p-0 user-select-none cursor-pointer d-flex align-items-center"
+                      className="ms-2 p-0 select-none cursor-pointer flex items-center"
                       onClick={() => {
                         setAccessCode(card.luid);
                         setModal({ kind: 'change', card });
                       }}
                     >
-                      <PencilSquare />
+                      <SquarePen size="1em" />
                     </div>
                   </div>
-                  <div className="mb-2 fw-bold">
+                  <div className="mb-2 font-bold">
                     {t('CardsPage.Aliases')}
                     {t('Common.Colon')}
                   </div>
                   {card.cardExternalList.length === 0 && <div className="mb-2">{t('CardsPage.None')}</div>}
                   {card.cardExternalList.map((item) => (
-                    <div className="mb-3 hstack" key={item.id}>
-                      <div className="font-monospace align-middle">{luids.get(item.luid)?.displayValue}</div>
-                      <div className="ms-2 p-0 align-middle user-select-none cursor-pointer d-flex align-items-center">
+                    <div className="mb-4 inline-row" key={item.id}>
+                      <div className="font-mono align-middle">{luids.get(item.luid)?.displayValue}</div>
+                      <div className="ms-2 p-0 align-middle select-none cursor-pointer flex items-center">
                         <span onClick={() => toggleLuid(luids.get(item.luid))}>
-                          {luids.get(item.luid)?.hidden ? <Eye /> : <EyeSlash />}
+                          {luids.get(item.luid)?.hidden ? <Eye size="1em" /> : <EyeOff size="1em" />}
                         </span>
                       </div>
                       <div
-                        className="ms-2 p-0 align-middle user-select-none cursor-pointer d-flex align-items-center"
+                        className="ms-2 p-0 align-middle select-none cursor-pointer flex items-center"
                         onClick={() => setModal({ kind: 'removeAlias', external: item })}
                       >
-                        <Trash />
+                        <Trash size="1em" />
                       </div>
                     </div>
                   ))}
                   <div>
-                    <a className="card-link cursor-pointer" onClick={() => setModal({ kind: 'addAlias', card })}>
+                    <a className="text-primary cursor-pointer" onClick={() => setModal({ kind: 'addAlias', card })}>
                       {t('CardsPage.AddAlias')}
                     </a>
                   </div>
                 </div>
-                <div className="card-footer">
-                  <button
-                    className={'btn btn-link p-0' + (card.default ? ' disabled link-secondary' : '')}
+                <div className="panel-footer">
+                  <ActionButton
+                    variant="link" className="p-0 disabled:text-subdued" disabled={card.default}
                     onClick={() => !card.default && setDefault(card)}
                   >
                     {t('CardsPage.SetDefault')}
-                  </button>
+                  </ActionButton>
                 </div>
               </div>
             </div>
           ))}
-          <div className="col p-1">
-            <div className="card h-100 card-btn" onClick={() => setModal({ kind: 'bind' })}>
-              <div className="card-body d-flex justify-content-center align-items-center fs-4 text-secondary user-select-none">
-                <PlusSquareDotted className="me-2" />
+          <div className="min-w-0 flex-1 p-1">
+            <div className="panel h-full interactive-panel" onClick={() => setModal({ kind: 'bind' })}>
+              <div className="panel-body flex justify-center items-center text-2xl text-subdued select-none">
+                <SquarePlus size="1em" className="me-2" />
                 <div>{t('CardsPage.BindCard')}</div>
               </div>
             </div>
           </div>
         </div>
       )}
-      <div className="hstack alert alert-info" role="alert">
-        <InfoCircleFill className="me-2" />
+      <div className="inline-row notice notice-info" role="alert">
+        <Info size="1em" className="me-2" />
         <div>{t('CardsPage.Warning2')}</div>
       </div>
-      <div className="hstack alert alert-info" role="alert">
-        <InfoCircleFill className="me-2" />
+      <div className="inline-row notice notice-info" role="alert">
+        <Info size="1em" className="me-2" />
         <div>{t('CardsPage.Warning3')}</div>
       </div>
-      <div className="hstack alert alert-info" role="alert">
-        <InfoCircleFill className="me-2" />
+      <div className="inline-row notice notice-info" role="alert">
+        <Info size="1em" className="me-2" />
         <div>{t('CardsPage.Warning4')}</div>
       </div>
 
-      <BModal
+      <AppDialog
         open={modal.kind === 'bind'}
         onClose={() => setModal({ kind: 'none' })}
         title={t('CardsPage.BindCard')}
@@ -323,95 +316,95 @@ export function CardsPage() {
             void onBindCard();
           }}
         >
-          <div className="d-grid">
+          <div className="grid">
             <input
               type="text"
-              className="form-control mb-3"
+              className="field mb-4"
               value={accessCode}
               maxLength={20}
               placeholder={t('CardsPage.AccessCode')}
               onChange={(e) => setAccessCode(e.target.value)}
             />
-            <button type="submit" className="btn btn-primary btn-sm">
+            <ActionButton type="submit" variant="primary" size="sm">
               {t('Common.OK')}
-            </button>
+            </ActionButton>
           </div>
         </form>
-      </BModal>
+      </AppDialog>
 
       {modal.kind === 'unbind' && (
-        <BModal open onClose={() => setModal({ kind: 'none' })} title={t('CardsPage.UnbindCard')}>
+        <AppDialog open onClose={() => setModal({ kind: 'none' })} title={t('CardsPage.UnbindCard')}>
           <form>
-            <div className="d-grid">
-              <p className="mb-3 ms-1">{t('CardsPage.UnbindCardTip')}</p>
-              <button type="button" className="btn btn-danger btn-sm" onClick={() => void onUnbindCard(modal.card)}>
+            <div className="grid">
+              <p className="mb-4 ms-1">{t('CardsPage.UnbindCardTip')}</p>
+              <ActionButton type="button" variant="danger" size="sm" onClick={() => void onUnbindCard(modal.card)}>
                 {t('Common.OK')}
-              </button>
+              </ActionButton>
             </div>
           </form>
-        </BModal>
+        </AppDialog>
       )}
 
       {modal.kind === 'change' && (
-        <BModal open onClose={() => setModal({ kind: 'none' })} title={t('CardsPage.ChangeAccessCode')}>
+        <AppDialog open onClose={() => setModal({ kind: 'none' })} title={t('CardsPage.ChangeAccessCode')}>
           <form
             onSubmit={(e) => {
               e.preventDefault();
               void onChangeAccessCode(modal.card.extId);
             }}
           >
-            <div className="d-grid">
+            <div className="grid">
               <input
                 type="text"
-                className="form-control mb-3"
+                className="field mb-4"
                 value={accessCode}
                 placeholder={t('CardsPage.AccessCode')}
                 onChange={(e) => setAccessCode(e.target.value)}
               />
-              <button type="submit" className="btn btn-primary btn-sm">
+              <ActionButton type="submit" variant="primary" size="sm">
                 {t('Common.OK')}
-              </button>
+              </ActionButton>
             </div>
           </form>
-        </BModal>
+        </AppDialog>
       )}
 
       {modal.kind === 'addAlias' && (
-        <BModal open onClose={() => setModal({ kind: 'none' })} title={t('CardsPage.AddAlias')}>
+        <AppDialog open onClose={() => setModal({ kind: 'none' })} title={t('CardsPage.AddAlias')}>
           <form
             onSubmit={(e) => {
               e.preventDefault();
               void onAddAccessCode(modal.card.extId);
             }}
           >
-            <div className="d-grid">
+            <div className="grid">
               <input
                 type="text"
-                className="form-control mb-3"
+                className="field mb-4"
                 value={accessCode}
                 maxLength={20}
                 placeholder={t('CardsPage.AccessCode')}
                 onChange={(e) => setAccessCode(e.target.value)}
               />
-              <button type="submit" className="btn btn-primary btn-sm">
+              <ActionButton type="submit" variant="primary" size="sm">
                 {t('Common.OK')}
-              </button>
+              </ActionButton>
             </div>
           </form>
-        </BModal>
+        </AppDialog>
       )}
 
       {modal.kind === 'removeAlias' && (
-        <BModal open onClose={() => setModal({ kind: 'none' })} title={t('CardsPage.RemoveAlias')}>
+        <AppDialog open onClose={() => setModal({ kind: 'none' })} title={t('CardsPage.RemoveAlias')}>
           <form>
-            <div className="d-grid">
-              <p className="mb-3 ms-1">{t('CardsPage.RemoveAliasTip')}</p>
-              <button type="button" className="btn btn-danger btn-sm" onClick={() => void onRemoveExternal(modal.external)}>
+            <div className="grid">
+              <p className="mb-4 ms-1">{t('CardsPage.RemoveAliasTip')}</p>
+              <ActionButton type="button" variant="danger" size="sm" onClick={() => void onRemoveExternal(modal.external)}>
                 {t('Common.OK')}
-              </button>
+              </ActionButton>
             </div>
           </form>
-        </BModal>
+        </AppDialog>
       )}
     </div>
   );

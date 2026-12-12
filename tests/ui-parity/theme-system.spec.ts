@@ -234,7 +234,7 @@ test('defaults to the Liquefy family and preserves the colorTheme contract', asy
 
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'liquefy');
   await expect(page.locator('html')).toHaveAttribute('data-color-scheme', 'dark');
-  await expect(page.locator('html')).toHaveAttribute('data-bs-theme', 'dark');
+  await expect(page.locator('html')).not.toHaveAttribute('data-bs-theme', /.+/);
   await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#101c28');
   expect(await page.evaluate(() => localStorage.getItem('colorTheme'))).toBe('dark');
 
@@ -248,7 +248,7 @@ test('applies a saved Liquefy theme before the app becomes interactive', async (
 
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'liquefy');
   await expect(page.locator('html')).toHaveAttribute('data-color-scheme', 'dark');
-  await expect(page.locator('html')).toHaveAttribute('data-bs-theme', 'dark');
+  await expect(page.locator('html')).not.toHaveAttribute('data-bs-theme', /.+/);
   await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#101c28');
   expect(await page.evaluate(() => localStorage.getItem('themeFamily'))).toBe('liquefy');
 
@@ -274,7 +274,7 @@ test('invalid persisted values fall back without breaking the document theme', a
 
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'liquefy');
   await expect(page.locator('html')).toHaveAttribute('data-color-scheme', 'light');
-  await expect(page.locator('html')).toHaveAttribute('data-bs-theme', 'light');
+  await expect(page.locator('html')).not.toHaveAttribute('data-bs-theme', /.+/);
   await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#eefbff');
   expect(await page.evaluate(() => localStorage.getItem('themeFamily'))).toBe('liquefy');
   expect(await page.evaluate(() => localStorage.getItem('colorTheme'))).toBe('auto');
@@ -297,7 +297,7 @@ test('the footer theme menu commits family and color changes atomically', async 
   await page.getByRole('menuitem', { name: '深色', exact: true }).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'liquefy');
   await expect(page.locator('html')).toHaveAttribute('data-color-scheme', 'dark');
-  await expect(page.locator('html')).toHaveAttribute('data-bs-theme', 'dark');
+  await expect(page.locator('html')).not.toHaveAttribute('data-bs-theme', /.+/);
   await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#101c28');
   expect(
     await page.evaluate(() => ({
@@ -347,15 +347,17 @@ test('BA lets the user switch color modes and retains the preference across fami
   await menu.getByRole('menuitem', { name: '蔚蓝档案', exact: true }).click();
   await expect(html).toHaveAttribute('data-theme', 'ba');
   await expect(html).toHaveAttribute('data-color-scheme', 'light');
-  await expect(html).toHaveAttribute('data-bs-theme', 'light');
+  await expect(html).not.toHaveAttribute('data-bs-theme', /.+/);
   await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#eaf4ff');
   await expect(page.getByRole('heading', { name: 'RinNET', exact: true })).toBeVisible();
 
+  await expect(page.locator('.app-navbar .theme-menu-trigger')).toHaveCount(0);
+  await expect(page.locator('.shell-footer-controls .theme-menu-trigger')).toBeVisible();
   await trigger.click();
   await expect(menu.getByText('明暗模式', { exact: true })).toBeVisible();
   await menu.getByRole('menuitem', { name: '深色', exact: true }).click();
   await expect(html).toHaveAttribute('data-color-scheme', 'dark');
-  await expect(html).toHaveAttribute('data-bs-theme', 'dark');
+  await expect(html).not.toHaveAttribute('data-bs-theme', /.+/);
   await expect(html).toHaveCSS('color-scheme', 'dark');
   await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#15263a');
   await expect(page.getByRole('img', { name: 'RinNET', exact: true })).toHaveAttribute('src', /rinnet-title-dark/);
@@ -365,7 +367,7 @@ test('BA lets the user switch color modes and retains the preference across fami
   await expect(menu.getByRole('menuitem', { name: '深色', exact: true })).toHaveAttribute('aria-current', 'true');
   await menu.getByRole('menuitem', { name: '经典', exact: true }).click();
   await expect(html).toHaveAttribute('data-color-scheme', 'dark');
-  await expect(html).toHaveAttribute('data-bs-theme', 'dark');
+  await expect(html).not.toHaveAttribute('data-bs-theme', /.+/);
   expect(await page.evaluate(() => localStorage.getItem('colorTheme'))).toBe('dark');
 
   await context.close();
@@ -501,12 +503,14 @@ for (const [colorScheme, cardBackground] of baSurfaceModes) {
 
       await expect(trigger).toBeVisible();
       await expect(page.locator('.ba-mobile-nav')).toHaveCount(0);
+      await expect(header.locator('.theme-menu-trigger')).toHaveCount(0);
+      await expect(page.locator('.shell-footer-controls .theme-menu-trigger')).toBeVisible();
       for (const width of [457, 320]) {
         await page.setViewportSize({ width, height: 844 });
         const geometry = await header.evaluate((element) => {
           const bounds = element.getBoundingClientRect();
           const controls = [...element.querySelectorAll(
-            '.navbar-toggler, .navbar-brand, .theme-menu-trigger, [data-slot="popover-trigger"]',
+            '.shell-menu-toggle, .shell-brand, [data-slot="popover-trigger"]',
           )].map((control) => control.getBoundingClientRect());
           return {
             left: bounds.left,
@@ -553,7 +557,7 @@ for (const [colorScheme, cardBackground] of baSurfaceModes) {
       await expect(profile.locator('..').locator('..')).toHaveCSS('background-color', cardBackground);
       const colors = await value.evaluate((element) => ({
         foreground: getComputedStyle(element).color,
-        background: getComputedStyle(element.closest('.list-group-item')!).backgroundColor,
+        background: getComputedStyle(element.closest('.list-entry')!).backgroundColor,
       }));
       expect(contrastAgainstBackground(colors.foreground, colors.background)).toBeGreaterThanOrEqual(4.5);
       expect(await page.locator('html').evaluate((element) => element.scrollWidth)).toBe(390);
@@ -585,12 +589,10 @@ for (const [colorScheme, cardBackground] of baSurfaceModes) {
       await expect(cells).toHaveCount(24);
       for (const cell of await cells.evaluateAll((elements) => elements.map((element) => {
         const style = getComputedStyle(element);
-        // Bootstrap paints opaque striped rows with an inset shadow.
-        const stripe = style.boxShadow.match(/rgb\([^)]*\)/)?.[0];
         return {
           text: element.textContent,
           foreground: style.color,
-          background: stripe ?? style.backgroundColor,
+          background: style.backgroundColor,
         };
       }))) {
         expect(contrastAgainstBackground(cell.foreground, cell.background), cell.text ?? '').toBeGreaterThanOrEqual(4.5);
@@ -599,6 +601,27 @@ for (const [colorScheme, cardBackground] of baSurfaceModes) {
     });
   });
 }
+
+test('the app loads without Bootstrap packages or global styles', async ({ page }) => {
+  const manifest = JSON.parse(await readFile('package.json', 'utf8'));
+  const lock = JSON.parse(await readFile('package-lock.json', 'utf8'));
+  for (const name of ['bootstrap', 'react-bootstrap-icons']) {
+    expect({ ...manifest.dependencies, ...manifest.devDependencies }).not.toHaveProperty(name);
+    expect(Object.keys(lock.packages).some((path) => path.endsWith('node_modules/' + name))).toBe(false);
+  }
+
+  await page.goto(REACT_ORIGIN, { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('html')).toHaveAttribute('data-theme', /.+/);
+  const root = await page.evaluate(() => {
+    const styles = getComputedStyle(document.documentElement);
+    return {
+      bg: styles.getPropertyValue('--ui-background'),
+      legacy: Array.from(styles).filter((name) => name.startsWith('--bs-')),
+    };
+  });
+  expect(root.bg).toBeTruthy();
+  expect(root.legacy).toEqual([]);
+});
 
 test('the semantic contract is framework-neutral and framework adapters stay separate', async () => {
   const [contract, tailwindAdapter, liquefyTheme] = await Promise.all([
@@ -867,7 +890,7 @@ test('focus indicators keep at least 3:1 contrast in every theme', async ({ brow
   }
 });
 
-test('Legacy muted foreground retains readable Bootstrap secondary contrast', async ({ browser }) => {
+test('Legacy muted foreground retains readable secondary contrast', async ({ browser }) => {
   const context = await themeContext(browser, { colorTheme: 'light', themeFamily: 'legacy' });
   const page = await context.newPage();
   await page.goto(REACT_ORIGIN, { waitUntil: 'domcontentloaded' });
@@ -893,7 +916,7 @@ test('Liquefy muted foreground keeps normal text contrast in light mode', async 
   await context.close();
 });
 
-test('Bootstrap colors are compatibility aliases of the semantic contract', async ({ browser }) => {
+test('Shared actions consume the theme destructive colors directly', async ({ browser }) => {
   for (const themeFamily of ['legacy', 'liquefy', 'animal-island']) {
     const context = await themeContext(browser, { colorTheme: 'light', themeFamily });
     const page = await context.newPage();
@@ -903,32 +926,32 @@ test('Bootstrap colors are compatibility aliases of the semantic contract', asyn
       document.documentElement.style.setProperty('--ui-destructive-foreground', '#fedcba');
       document.documentElement.style.setProperty('--ui-destructive-control-background', '#123456');
       const button = document.createElement('button');
-      button.className = 'btn btn-danger';
-      button.dataset.testid = 'bootstrap-danger';
+      button.className = 'action action-danger';
+      button.dataset.testid = 'shared-danger';
       button.textContent = 'Delete';
       document.body.appendChild(button);
     });
 
-    await expect(page.getByTestId('bootstrap-danger')).toHaveCSS('background-color', 'rgb(18, 52, 86)');
-    await expect(page.getByTestId('bootstrap-danger')).toHaveCSS('color', 'rgb(254, 220, 186)');
+    await expect(page.getByTestId('shared-danger')).toHaveCSS('background-color', 'rgb(18, 52, 86)');
+    await expect(page.getByTestId('shared-danger')).toHaveCSS('color', 'rgb(254, 220, 186)');
 
     await context.close();
   }
 });
 
-test('Bootstrap backdrops render the final semantic overlay color once', async ({ browser }) => {
+test('Dialog backdrops render the final semantic overlay color once', async ({ browser }) => {
   const context = await themeContext(browser, { colorTheme: 'light', themeFamily: 'legacy' });
   const page = await context.newPage();
   await page.goto(REACT_ORIGIN, { waitUntil: 'domcontentloaded' });
   await page.evaluate(() => {
     document.documentElement.style.setProperty('--ui-overlay', 'rgb(1 2 3 / 25%)');
     const backdrop = document.createElement('div');
-    backdrop.className = 'modal-backdrop fade show';
-    backdrop.dataset.testid = 'bootstrap-backdrop';
+    backdrop.className = 'dialog-shade';
+    backdrop.dataset.testid = 'dialog-backdrop';
     document.body.appendChild(backdrop);
   });
 
-  const backdrop = page.getByTestId('bootstrap-backdrop');
+  const backdrop = page.getByTestId('dialog-backdrop');
   await expect(backdrop).toHaveCSS('background-color', 'rgba(1, 2, 3, 0.25)');
   await expect(backdrop).toHaveCSS('opacity', '1');
 
@@ -977,7 +1000,7 @@ test('Animal Friends restores its palette and native component adapters', async 
     const createRoot = reactDomClientModule.createRoot ?? reactDomClientModule.default.createRoot;
     const { Card, CardContent } = await import('/src/components/ui/card.tsx');
     const { Button } = await import('/src/components/ui/button.tsx');
-    const { BModal } = await import('/src/components/shared/BModal.tsx');
+    const { AppDialog } = await import('/src/components/shared/AppDialog.tsx');
     const { Pagination } = await import('/src/components/shared/Pagination.tsx');
 
     const host = document.createElement('div');
@@ -998,7 +1021,7 @@ test('Animal Friends restores its palette and native component adapters', async 
           totalItems: 30,
           onPageChange: () => undefined,
         }),
-        React.createElement(BModal, {
+        React.createElement(AppDialog, {
           open: true,
           onClose: () => undefined,
           title: 'Island modal',
@@ -1132,6 +1155,42 @@ test('search-param pagination does not key route contents by history entry', asy
   expect(shellSource).not.toContain('key={location.key}');
 });
 
+test('game pagers keep their jump behavior and support keyboard navigation', async ({ browser }) => {
+  const context = await themeContext(browser, { colorTheme: 'light', themeFamily: 'ba' });
+  const page = await context.newPage();
+  await page.goto(REACT_ORIGIN, { waitUntil: 'domcontentloaded' });
+  await page.evaluate(async () => {
+    const reactModule = await import('/@id/react');
+    const reactDomClientModule = await import('/@id/react-dom/client');
+    const React = reactModule.default ?? reactModule;
+    const createRoot = reactDomClientModule.createRoot ?? reactDomClientModule.default.createRoot;
+    const { OngekiPagination } = await import('/src/features/ongeki/OngekiPagination.tsx');
+    const { ChuniV2Pagination } = await import('/src/features/chuni/ChuniV2Pagination.tsx');
+    const { Maimai2Pagination } = await import('/src/features/mai2/Maimai2Pagination.tsx');
+    const host = document.createElement('div');
+    host.id = 'game-pagers';
+    document.body.appendChild(host);
+    function Pagers() {
+      const [current, setPage] = React.useState(1);
+      return [OngekiPagination, ChuniV2Pagination, Maimai2Pagination].map((Component, key) =>
+        React.createElement(Component, { key, current, onPageChange: setPage, pageSize: 10, totalItems: 120 }),
+      );
+    }
+    createRoot(host).render(React.createElement(Pagers));
+  });
+
+  const pagers = page.locator('#game-pagers .pager');
+  await expect(pagers).toHaveCount(3);
+  await expect(pagers.first().getByRole('button').first()).toBeDisabled();
+  await expect(pagers.nth(1).locator('span')).toHaveText('...');
+  await expect(pagers.nth(2).locator('span')).toHaveText('…');
+  await pagers.first().getByRole('button', { name: '6', exact: true }).press('Enter');
+  await expect(pagers.locator('[aria-current="page"]')).toHaveText(['6', '6', '6']);
+  await pagers.last().getByRole('button', { name: '12', exact: true }).press('Space');
+  await expect(pagers.first().getByRole('button').last()).toBeDisabled();
+  await context.close();
+});
+
 test('game-specific pagination uses the Animal Friends component adapter', async ({ browser }) => {
   const context = await themeContext(browser, {
     colorTheme: 'light',
@@ -1192,11 +1251,11 @@ test('Animal Friends keeps shell gutters and responsive admin controls usable', 
   const controls = await page.evaluate(() => {
     const host = document.createElement('div');
     host.innerHTML = `
-      <div class="table-responsive" data-testid="responsive-table" style="width: 240px">
+      <div class="table-scroll" data-testid="responsive-table" style="width: 240px">
         <div style="width: 720px;height:20px"></div>
       </div>
-      <button class="btn btn-outline-danger" data-testid="delete-save">删除存档</button>
-      <button class="btn btn-close cards-unbind-button" data-testid="unbind-card"></button>
+      <button class="action action-outline-danger" data-testid="delete-save">删除存档</button>
+      <button class="dismiss-button cards-unbind-button" data-testid="unbind-card"></button>
     `;
     document.body.appendChild(host);
     const responsive = host.querySelector<HTMLElement>('[data-testid="responsive-table"]')!;
@@ -1244,6 +1303,21 @@ test('Legacy mobile header spans the viewport instead of shrinking to its conten
   await context.close();
 });
 
+async function openAuthenticatedImporter(page: Page) {
+  await page.addInitScript(() => {
+    localStorage.setItem('currentAccount', JSON.stringify({
+      accessToken: 'test', refreshToken: 'test', tokenType: 'Bearer',
+    }));
+    localStorage.setItem('currentUser', JSON.stringify({ name: 'Fixture', roles: [], games: [], cards: [] }));
+  });
+  await page.route((url) => url.origin === REACT_ORIGIN && url.pathname.startsWith('/api/'), (route) => route.fulfill({
+    json: route.request().url().includes('/data/') ? [] : {
+      status: { code: 92001 }, data: { banned: false, eulaRequired: false, roles: [], games: [], cards: [] },
+    },
+  }));
+  await page.goto(REACT_ORIGIN + '/import', { waitUntil: 'domcontentloaded' });
+}
+
 test('Animal Friends mobile navigation animates in and out', async ({ browser }) => {
   const context = await themeContext(browser, {
     colorTheme: 'light',
@@ -1251,11 +1325,7 @@ test('Animal Friends mobile navigation animates in and out', async ({ browser })
   });
   const page = await context.newPage();
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto(`${REACT_ORIGIN}/import`, { waitUntil: 'domcontentloaded' });
-  await page.evaluate(async () => {
-    const { accountStore } = await import('/src/lib/auth/account.ts');
-    accountStore.set({ accessToken: 'test', refreshToken: 'test', tokenType: 'Bearer' });
-  });
+  await openAuthenticatedImporter(page);
 
   await page.getByRole('button', { name: '导航' }).click();
   const drawer = page.locator('.shell-mobile-animal-drawer');
@@ -1278,11 +1348,7 @@ test('Animal Friends dark mobile navigation uses the dark panel palette', async 
   });
   const page = await context.newPage();
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto(`${REACT_ORIGIN}/import`, { waitUntil: 'domcontentloaded' });
-  await page.evaluate(async () => {
-    const { accountStore } = await import('/src/lib/auth/account.ts');
-    accountStore.set({ accessToken: 'test', refreshToken: 'test', tokenType: 'Bearer' });
-  });
+  await openAuthenticatedImporter(page);
   await page.getByRole('button', { name: '导航' }).click();
 
   const palette = await page.locator('.shell-mobile-animal-drawer').evaluate((element) => {
@@ -1318,25 +1384,25 @@ test('modern Mai surfaces keep jacket art centered and use the Animal palette', 
       <div data-theme="liquefy">
         <div class="maimai2-song-list-page">
           <div class="song-info">
-            <div class="jacket-container ratio ratio-1x1 position-relative">
-              <img class="position-absolute rounded-start" alt="liquefy probe" />
+            <div class="jacket-container media-frame aspect-square relative">
+              <img class="absolute rounded-s-md" alt="liquefy probe" />
             </div>
           </div>
         </div>
       </div>
       <div class="maimai2-song-list-page">
         <div class="song-info">
-          <div class="jacket-container ratio ratio-1x1 position-relative">
-            <img class="position-absolute rounded-start" alt="animal probe" />
+          <div class="jacket-container media-frame aspect-square relative">
+            <img class="absolute rounded-s-md" alt="animal probe" />
           </div>
         </div>
       </div>
       <div class="maimai2-song-detail">
-        <div class="card-body">probe</div>
+        <div class="panel-body">probe</div>
       </div>
       <div data-theme="liquefy">
         <div class="maimai2-song-detail">
-          <div class="card-body">liquefy probe</div>
+          <div class="panel-body">liquefy probe</div>
         </div>
       </div>
       <div class="announcement-detail-dialog">
@@ -1347,8 +1413,8 @@ test('modern Mai surfaces keep jacket art centered and use the Animal palette', 
     const jacketContainer = host.querySelector<HTMLElement>('.maimai2-song-list-page .jacket-container')!;
     const jacket = host.querySelector<HTMLImageElement>('.maimai2-song-list-page .jacket-container img')!;
     const liquefyJacketContainer = host.querySelector<HTMLElement>('[data-theme="liquefy"] .jacket-container')!;
-    const scoreBody = host.querySelector<HTMLElement>('.maimai2-song-detail .card-body')!;
-    const liquefyScoreBody = host.querySelector<HTMLElement>('[data-theme="liquefy"] .maimai2-song-detail .card-body')!;
+    const scoreBody = host.querySelector<HTMLElement>('.maimai2-song-detail .panel-body')!;
+    const liquefyScoreBody = host.querySelector<HTMLElement>('[data-theme="liquefy"] .maimai2-song-detail .panel-body')!;
     const announcementHeader = host.querySelector<HTMLElement>('.animal-header-probe')!;
     const jacketStyle = getComputedStyle(jacket);
     const result = {

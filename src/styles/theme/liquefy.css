@@ -1,6 +1,6 @@
 /*
- * Liquefy visual bridge for the existing Bootstrap/Radix structural markup.
- * Import after Bootstrap and the Liquefy package stylesheet from globals.css.
+ * Liquefy visual bridge for the existing shared controls and Radix primitives.
+ * Import after the Liquefy package stylesheet from globals.css.
  * Every rule is rooted at the Liquefy family so the legacy presentation remains
  * byte-for-byte independent.
  */
@@ -317,7 +317,7 @@
   /*
    * Liquefy declares its own local tokens. These are literal theme values,
    * rather than aliases back to the root variables, to keep the provider
-   * from forming a cyclic variable chain with the Bootstrap bridge.
+   * from forming a cyclic variable chain with the control styles.
    */
   --lq-clear-fill: transparent;
   --lq-clear-line: rgb(18 94 105 / 22%);
@@ -418,7 +418,7 @@
 }
 
 /* Buttons and small interactive controls */
-[data-theme='liquefy'] .btn,
+[data-theme='liquefy'] .action,
 [data-theme='liquefy'] [data-slot='button'] {
   border-radius: 0.65rem;
   box-shadow:
@@ -432,7 +432,7 @@
     transform var(--lq-duration) var(--lq-easing);
 }
 
-[data-theme='liquefy'] .btn:hover:not(:disabled),
+[data-theme='liquefy'] .action:hover:not(:disabled),
 [data-theme='liquefy'] [data-slot='button']:hover:not(:disabled) {
   box-shadow:
     0 10px 22px color-mix(in srgb, var(--lq-shadow-color) 68%, transparent),
@@ -441,143 +441,35 @@
   transform: translateY(-1px);
 }
 
-[data-theme='liquefy'] .btn:active:not(:disabled),
+[data-theme='liquefy'] .action:active:not(:disabled),
 [data-theme='liquefy'] [data-slot='button']:active:not(:disabled) {
   transform: translateY(0);
 }
 
-[data-theme='liquefy'] .btn-link,
+[data-theme='liquefy'] .action-link,
 [data-theme='liquefy'] [data-slot='button'][data-variant='link'] {
   box-shadow: none;
 }
 
-[data-theme='liquefy'] .btn-close {
+[data-theme='liquefy'] .dismiss-button {
   border-radius: 0.5rem;
   opacity: 0.72;
 }
 
-[data-theme='liquefy'] .btn-close:hover {
+[data-theme='liquefy'] .dismiss-button:hover {
   background-color: color-mix(in srgb, var(--lq-accent) 12%, transparent);
   opacity: 1;
 }
 
-[data-theme='liquefy'] .btn:disabled,
-[data-theme='liquefy'] .btn.disabled,
+[data-theme='liquefy'] .action:disabled,
+[data-theme='liquefy'] .action.disabled,
 [data-theme='liquefy'] [data-slot='button']:disabled {
   box-shadow: none;
   opacity: 0.48;
 }
 
-/* Admin detail actions keep their Bootstrap semantics while using Liquefy's
-   glass controls. The dialog is dense, so neutralising these variants makes
-   destructive and recovery actions too easy to confuse. */
-[data-theme='liquefy'] .admin-dialog-content .btn-primary {
-  --bs-btn-color: var(--ui-primary-foreground);
-  --bs-btn-bg: var(--ui-primary-control-background);
-  --bs-btn-border-color: var(--ui-primary-control-border);
-  --bs-btn-hover-color: var(--ui-primary-foreground);
-  --bs-btn-hover-bg: var(--ui-primary-control-hover-background);
-  --bs-btn-hover-border-color: var(--ui-primary-control-hover-border);
-  --bs-btn-active-color: var(--ui-primary-foreground);
-  --bs-btn-active-bg: var(--ui-primary-control-active-background);
-  --bs-btn-active-border-color: var(--ui-primary-control-active-border);
-}
-
-[data-theme='liquefy'] .admin-dialog-content .btn-danger {
-  --bs-btn-color: var(--ui-destructive-foreground);
-  --bs-btn-bg: var(--ui-destructive-control-background);
-  --bs-btn-border-color: var(--ui-destructive-control-border);
-  --bs-btn-hover-color: var(--ui-destructive-foreground);
-  --bs-btn-hover-bg: var(--ui-destructive-control-hover-background);
-  --bs-btn-hover-border-color: var(--ui-destructive-control-hover-border);
-  --bs-btn-active-color: var(--ui-destructive-foreground);
-  --bs-btn-active-bg: var(--ui-destructive-control-active-background);
-  --bs-btn-active-border-color: var(--ui-destructive-control-active-border);
-}
-
-[data-theme='liquefy'] .admin-dialog-content .btn-success {
-  --bs-btn-color: var(--ui-primary-foreground);
-  --bs-btn-bg: color-mix(in srgb, var(--ui-success) 82%, var(--lq-control-fill));
-  --bs-btn-border-color: color-mix(in srgb, var(--ui-success) 68%, white);
-  --bs-btn-hover-color: var(--ui-primary-foreground);
-  --bs-btn-hover-bg: color-mix(in srgb, var(--ui-success) 92%, white 8%);
-  --bs-btn-hover-border-color: color-mix(in srgb, var(--ui-success) 78%, white);
-  --bs-btn-active-color: var(--ui-primary-foreground);
-  --bs-btn-active-bg: color-mix(in srgb, var(--ui-success) 82%, black 8%);
-  --bs-btn-active-border-color: var(--ui-success);
-}
-
-[data-theme='liquefy'] .admin-dialog-content .btn-warning {
-  --bs-btn-color: var(--ui-warning-control-foreground);
-  --bs-btn-bg: var(--ui-warning);
-  --bs-btn-border-color: var(--ui-warning-border);
-  --bs-btn-hover-color: var(--ui-warning-control-foreground);
-  --bs-btn-hover-bg: color-mix(in srgb, var(--ui-warning) 90%, white 10%);
-  --bs-btn-hover-border-color: var(--ui-warning);
-  --bs-btn-active-color: var(--ui-warning-control-foreground);
-  --bs-btn-active-bg: color-mix(in srgb, var(--ui-warning) 84%, black 8%);
-  --bs-btn-active-border-color: var(--ui-warning);
-}
-
-[data-theme='liquefy'] .admin-dialog-content .btn-outline-primary,
-[data-theme='liquefy'] .admin-dialog-content .btn-outline-secondary,
-[data-theme='liquefy'] .admin-dialog-content .btn-outline-success,
-[data-theme='liquefy'] .admin-dialog-content .btn-outline-danger,
-[data-theme='liquefy'] .admin-dialog-content .btn-outline-warning,
-[data-theme='liquefy'] .admin-dialog-content .btn-outline-info {
-  --bs-btn-bg: var(--ui-outline-control-background);
-}
-
-[data-theme='liquefy'] .admin-dialog-content .btn-outline-primary {
-  --bs-btn-color: var(--ui-primary-text);
-  --bs-btn-border-color: var(--ui-primary-border);
-  --bs-btn-hover-color: var(--ui-primary-foreground);
-  --bs-btn-hover-bg: var(--ui-primary);
-  --bs-btn-hover-border-color: var(--ui-primary);
-}
-
-[data-theme='liquefy'] .admin-dialog-content .btn-outline-secondary {
-  --bs-btn-color: var(--ui-secondary-text);
-  --bs-btn-border-color: var(--ui-secondary-border);
-  --bs-btn-hover-color: var(--ui-secondary-foreground);
-  --bs-btn-hover-bg: var(--ui-secondary);
-  --bs-btn-hover-border-color: var(--ui-secondary);
-}
-
-[data-theme='liquefy'] .admin-dialog-content .btn-outline-success {
-  --bs-btn-color: var(--ui-success-text);
-  --bs-btn-border-color: var(--ui-success-border);
-  --bs-btn-hover-color: var(--ui-primary-foreground);
-  --bs-btn-hover-bg: var(--ui-success);
-  --bs-btn-hover-border-color: var(--ui-success);
-}
-
-[data-theme='liquefy'] .admin-dialog-content .btn-outline-danger {
-  --bs-btn-color: var(--ui-destructive-text);
-  --bs-btn-border-color: var(--ui-destructive-border);
-  --bs-btn-hover-color: var(--ui-destructive-foreground);
-  --bs-btn-hover-bg: var(--ui-destructive);
-  --bs-btn-hover-border-color: var(--ui-destructive);
-}
-
-[data-theme='liquefy'] .admin-dialog-content .btn-outline-warning {
-  --bs-btn-color: var(--ui-warning-text);
-  --bs-btn-border-color: var(--ui-warning-border);
-  --bs-btn-hover-color: var(--ui-warning-control-foreground);
-  --bs-btn-hover-bg: var(--ui-warning);
-  --bs-btn-hover-border-color: var(--ui-warning);
-}
-
-[data-theme='liquefy'] .admin-dialog-content .btn-outline-info {
-  --bs-btn-color: var(--ui-info-text);
-  --bs-btn-border-color: var(--ui-info-border);
-  --bs-btn-hover-color: var(--ui-primary-foreground);
-  --bs-btn-hover-bg: var(--ui-info);
-  --bs-btn-hover-border-color: var(--ui-info);
-}
-
 /* Cards, content wells, and metadata */
-[data-theme='liquefy'] .card,
+[data-theme='liquefy'] .panel,
 [data-theme='liquefy'] .authorization-card,
 [data-theme='liquefy'] .json-view {
   background: var(--lq-regular-fill);
@@ -590,7 +482,7 @@
   backdrop-filter: blur(14px) saturate(1.25);
 }
 
-[data-theme='liquefy'] .card {
+[data-theme='liquefy'] .panel {
   overflow: clip;
   border-radius: 1.25rem;
 }
@@ -674,17 +566,17 @@
   outline-offset: 3px;
 }
 
-[data-theme='liquefy'] .card-header,
-[data-theme='liquefy'] .card-footer {
+[data-theme='liquefy'] .panel-header,
+[data-theme='liquefy'] .panel-footer {
   background: color-mix(in srgb, var(--lq-glass-soft) 74%, transparent);
   border-color: var(--lq-quiet-line);
 }
 
-[data-theme='liquefy'] .card-btn:hover {
+[data-theme='liquefy'] .interactive-panel:hover {
   background: color-mix(in srgb, var(--lq-accent) 8%, var(--lq-regular-fill));
 }
 
-[data-theme='liquefy'] .badge {
+[data-theme='liquefy'] .tag {
   border: 1px solid color-mix(in srgb, currentColor 18%, var(--lq-regular-line));
   box-shadow: inset 0 1px 0 var(--lq-glass-bright);
 }
@@ -695,9 +587,9 @@
 }
 
 /* Forms */
-[data-theme='liquefy'] .form-control,
-[data-theme='liquefy'] .form-select,
-[data-theme='liquefy'] .form-check-input,
+[data-theme='liquefy'] .field,
+[data-theme='liquefy'] .choice-field,
+[data-theme='liquefy'] .check-input,
 [data-theme='liquefy'] input:not([type='checkbox']):not([type='radio']):not([type='range']),
 [data-theme='liquefy'] textarea,
 [data-theme='liquefy'] select {
@@ -711,15 +603,15 @@
   backdrop-filter: blur(10px) saturate(1.18);
 }
 
-[data-theme='liquefy'] .form-control::placeholder,
+[data-theme='liquefy'] .field::placeholder,
 [data-theme='liquefy'] textarea::placeholder,
 [data-theme='liquefy'] input::placeholder {
   color: var(--lq-placeholder);
   opacity: 1;
 }
 
-[data-theme='liquefy'] .form-control:focus,
-[data-theme='liquefy'] .form-select:focus,
+[data-theme='liquefy'] .field:focus,
+[data-theme='liquefy'] .choice-field:focus,
 [data-theme='liquefy'] input:focus,
 [data-theme='liquefy'] textarea:focus,
 [data-theme='liquefy'] select:focus {
@@ -731,27 +623,27 @@
     inset 0 1px 0 var(--lq-glass-bright);
 }
 
-[data-theme='liquefy'] .form-check-input {
+[data-theme='liquefy'] .check-input {
   border-radius: 0.35rem;
 }
 
-[data-theme='liquefy'] .form-check-input:checked {
+[data-theme='liquefy'] .check-input:checked {
   background-color: var(--lq-accent);
   border-color: var(--lq-accent);
 }
 
-[data-theme='liquefy'] .form-control:disabled,
-[data-theme='liquefy'] .form-select:disabled {
+[data-theme='liquefy'] .field:disabled,
+[data-theme='liquefy'] .choice-field:disabled {
   background-color: color-mix(in srgb, var(--lq-solid-fill) 70%, transparent);
   opacity: 0.65;
 }
 
 /* Tables, alerts, and contextual containers */
-[data-theme='liquefy'] .table {
+[data-theme='liquefy'] .data-table {
   border-color: var(--lq-quiet-line);
 }
 
-[data-theme='liquefy'] .table-responsive {
+[data-theme='liquefy'] .table-scroll {
   border: 1px solid var(--lq-quiet-line);
   border-radius: var(--ui-radius-md);
   background: color-mix(in srgb, var(--lq-regular-fill) 78%, transparent);
@@ -759,21 +651,21 @@
   backdrop-filter: blur(12px);
 }
 
-[data-theme='liquefy'] .table > :not(caption) > * > * {
+[data-theme='liquefy'] .data-table > :not(caption) > * > * {
   border-bottom-color: var(--lq-quiet-line);
 }
 
-[data-theme='liquefy'] .table thead th,
-[data-theme='liquefy'] .table thead td {
+[data-theme='liquefy'] .data-table thead th,
+[data-theme='liquefy'] .data-table thead td {
   color: color-mix(in srgb, var(--lq-foreground) 84%, var(--lq-accent));
   background: color-mix(in srgb, var(--lq-glass-soft) 86%, transparent);
   font-weight: 600;
 }
 
-[data-theme='liquefy'] .alert,
+[data-theme='liquefy'] .notice,
 [data-theme='liquefy'] .callout {
-  background: color-mix(in srgb, var(--bd-callout-bg, var(--ui-muted-surface)) 84%, transparent);
-  border: 1px solid var(--bd-callout-border, var(--ui-border));
+  background: color-mix(in srgb, var(--callout-bg, var(--ui-muted-surface)) 84%, transparent);
+  border: 1px solid var(--callout-border, var(--ui-border));
   border-left-width: 0.3rem;
   border-radius: var(--ui-radius-md);
   box-shadow:
@@ -784,34 +676,34 @@
   padding: 1rem 1.1rem;
 }
 
-[data-theme='liquefy'] .alert-primary,
+[data-theme='liquefy'] .notice-primary,
 [data-theme='liquefy'] .callout-primary {
-  --bd-callout-bg: var(--ui-primary-subtle);
-  --bd-callout-border: var(--ui-primary);
+  --callout-bg: var(--ui-primary-subtle);
+  --callout-border: var(--ui-primary);
 }
 
-[data-theme='liquefy'] .alert-info,
+[data-theme='liquefy'] .notice-info,
 [data-theme='liquefy'] .callout-info {
-  --bd-callout-bg: var(--ui-info-subtle);
-  --bd-callout-border: var(--ui-info);
+  --callout-bg: var(--ui-info-subtle);
+  --callout-border: var(--ui-info);
 }
 
-[data-theme='liquefy'] .alert-warning,
+[data-theme='liquefy'] .notice-warning,
 [data-theme='liquefy'] .callout-warning {
-  --bd-callout-bg: var(--ui-warning-subtle);
-  --bd-callout-border: var(--ui-warning);
+  --callout-bg: var(--ui-warning-subtle);
+  --callout-border: var(--ui-warning);
 }
 
-[data-theme='liquefy'] .alert-success,
+[data-theme='liquefy'] .notice-success,
 [data-theme='liquefy'] .callout-success {
-  --bd-callout-bg: var(--ui-success-subtle);
-  --bd-callout-border: var(--ui-success);
+  --callout-bg: var(--ui-success-subtle);
+  --callout-border: var(--ui-success);
 }
 
-[data-theme='liquefy'] .alert-danger,
+[data-theme='liquefy'] .notice-danger,
 [data-theme='liquefy'] .callout-danger {
-  --bd-callout-bg: var(--ui-destructive-subtle);
-  --bd-callout-border: var(--ui-destructive);
+  --callout-bg: var(--ui-destructive-subtle);
+  --callout-border: var(--ui-destructive);
 }
 
 [data-theme='liquefy'] .liquefy-import-warning {
@@ -859,37 +751,36 @@
 }
 
 /* Navigation groups, tabs, pagination, and selectable rows */
-[data-theme='liquefy'] .nav-tabs {
+[data-theme='liquefy'] .tab-strip {
   border-bottom-color: var(--lq-quiet-line);
   gap: 0.25rem;
 }
 
-[data-theme='liquefy'] .nav-tabs .nav-link {
+[data-theme='liquefy'] .tab-strip .tab-button {
   color: var(--ui-secondary-foreground);
   border: 1px solid transparent;
   border-radius: 0.6rem 0.6rem 0 0;
 }
 
-[data-theme='liquefy'] .nav-tabs .nav-link:hover {
+[data-theme='liquefy'] .tab-strip .tab-button:hover {
   color: var(--lq-foreground);
   background: color-mix(in srgb, var(--lq-accent) 8%, transparent);
   border-color: var(--lq-quiet-line);
 }
 
-[data-theme='liquefy'] .nav-tabs .nav-link.active,
-[data-theme='liquefy'] .nav-tabs .nav-item.show .nav-link {
+[data-theme='liquefy'] .tab-strip .tab-button.active {
   color: var(--lq-foreground);
   background: var(--lq-regular-fill);
   border-color: var(--lq-regular-line) var(--lq-regular-line) transparent;
   box-shadow: inset 0 1px 0 var(--lq-glass-bright);
 }
 
-[data-theme='liquefy'] .pagination {
+[data-theme='liquefy'] .pager {
   gap: 0.35rem;
 }
 
-[data-theme='liquefy'] .page-item .page-link,
-[data-theme='liquefy'] .pagination button {
+[data-theme='liquefy'] .pager-entry .pager-control,
+[data-theme='liquefy'] .pager button {
   color: var(--lq-foreground);
   background: var(--lq-control-fill);
   border-color: var(--lq-control-line);
@@ -897,39 +788,39 @@
   box-shadow: inset 0 1px 0 var(--lq-glass-bright);
 }
 
-[data-theme='liquefy'] .page-item:not(.disabled) .page-link:hover,
-[data-theme='liquefy'] .pagination button:hover {
+[data-theme='liquefy'] .pager-entry:not(.disabled) .pager-control:hover,
+[data-theme='liquefy'] .pager button:hover {
   color: var(--lq-foreground);
   background: color-mix(in srgb, var(--lq-accent) 12%, var(--lq-control-fill));
   border-color: var(--lq-control-hover-line);
 }
 
-[data-theme='liquefy'] .page-item.active .page-link {
+[data-theme='liquefy'] .pager-entry.active .pager-control {
   color: var(--ui-primary-foreground);
   background: var(--lq-accent);
   border-color: color-mix(in srgb, var(--lq-accent) 72%, white);
 }
 
-[data-theme='liquefy'] .page-item.disabled .page-link {
+[data-theme='liquefy'] .pager-entry.disabled .pager-control {
   color: var(--lq-muted);
   background: color-mix(in srgb, var(--lq-solid-fill) 46%, transparent);
   border-color: var(--lq-quiet-line);
 }
 
-[data-theme='liquefy'] .list-group {
+[data-theme='liquefy'] .item-list {
   border-radius: var(--ui-radius-md);
   overflow: clip;
 }
 
-[data-theme='liquefy'] .list-group-item {
+[data-theme='liquefy'] .list-entry {
   color: var(--lq-foreground);
   background: color-mix(in srgb, var(--lq-regular-fill) 84%, transparent);
   border-color: var(--lq-quiet-line);
 }
 
-[data-theme='liquefy'] .list-group-item-action:hover,
-[data-theme='liquefy'] .list-group-item-action:focus,
-[data-theme='liquefy'] .list-group-item.active {
+[data-theme='liquefy'] .interactive-entry:hover,
+[data-theme='liquefy'] .interactive-entry:focus,
+[data-theme='liquefy'] .list-entry.active {
   color: var(--lq-foreground);
   background: color-mix(in srgb, var(--lq-accent) 12%, var(--lq-regular-fill));
   border-color: color-mix(in srgb, var(--lq-accent) 34%, var(--lq-regular-line));
@@ -974,13 +865,7 @@
   backdrop-filter: var(--liquefy-shell-filter);
 }
 
-/*
- * The legacy shell declares its navbar background and Bootstrap declares its
- * shadow utility as !important inside the legacy-bootstrap layer. Important layer
- * precedence is inverted, so keep the Liquefy surface overrides in that same
- * layer and win through the theme selector's higher specificity.
- */
-@layer legacy-bootstrap {
+@layer layout {
   [data-theme='liquefy'] .app-navbar {
     width: auto !important;
     background: var(--liquefy-shell-fill) !important;
@@ -992,12 +877,12 @@
   }
 }
 
-[data-theme='liquefy'] .navbar-brand {
+[data-theme='liquefy'] .shell-brand {
   color: var(--lq-foreground);
   letter-spacing: 0;
 }
 
-[data-theme='liquefy'] .navbar-brand:hover {
+[data-theme='liquefy'] .shell-brand:hover {
   color: var(--lq-accent);
 }
 
@@ -1078,7 +963,7 @@
   backdrop-filter: var(--liquefy-shell-filter);
 }
 
-[data-theme='liquefy'] .app-container > .flex-grow-1 {
+[data-theme='liquefy'] .app-container > .grow {
   padding-bottom: calc(var(--liquefy-footer-clearance) + env(safe-area-inset-bottom));
 }
 
@@ -1086,11 +971,11 @@
   display: none;
 }
 
-[data-theme='liquefy'] .footer a {
+[data-theme='liquefy'] .footer :is(a, .menu-caret) {
   color: var(--ui-secondary-foreground);
 }
 
-[data-theme='liquefy'] .footer a:hover {
+[data-theme='liquefy'] .footer :is(a, .menu-caret):hover {
   color: var(--lq-accent);
 }
 
@@ -1147,21 +1032,18 @@
   min-width: 0;
 }
 
-/* Radix dialog/sheet and Bootstrap-compatible modal/offcanvas contracts */
+/* Radix dialog/sheet and themed panels */
 [data-theme='liquefy'] [data-slot='dialog-overlay'],
 [data-theme='liquefy'] [data-slot='sheet-overlay'],
-[data-theme='liquefy'] .modal-backdrop,
-[data-theme='liquefy'] .offcanvas-backdrop {
+[data-theme='liquefy'] .dialog-shade {
   background: var(--ui-overlay) !important;
   -webkit-backdrop-filter: blur(4px);
   backdrop-filter: blur(4px);
 }
 
 [data-theme='liquefy'] [data-slot='dialog-content'],
-[data-theme='liquefy'] .modal-content,
-[data-theme='liquefy'] .compat-modal,
-[data-theme='liquefy'] .offcanvas,
-[data-theme='liquefy'] .compat-offcanvas {
+[data-theme='liquefy'] .dialog-panel,
+[data-theme='liquefy'] .app-dialog {
   color: var(--lq-foreground) !important;
   background: color-mix(in srgb, var(--lq-solid-fill) 68%, transparent) !important;
   border-color: var(--lq-regular-line) !important;
@@ -1173,12 +1055,12 @@
   backdrop-filter: blur(22px) saturate(1.55);
 }
 
-[data-theme='liquefy'] .modal-header,
-[data-theme='liquefy'] .modal-footer {
+[data-theme='liquefy'] .dialog-heading,
+[data-theme='liquefy'] .dialog-actions {
   border-color: var(--lq-quiet-line);
 }
 
-[data-theme='liquefy'] .modal-header,
+[data-theme='liquefy'] .dialog-heading,
 [data-theme='liquefy'] .shell-mobile-sheet-header {
   background: color-mix(in srgb, var(--lq-glass-soft) 74%, transparent);
 }
@@ -1218,7 +1100,7 @@
 }
 
 /* Confirmations opened from an already-visible admin dialog must sit above
-   that dialog rather than being trapped behind its Bootstrap-compatible layer. */
+   that dialog rather than being trapped behind its dialog layer. */
 [data-theme='liquefy'] .liquefy-confirm-dialog.lq-dialog {
   pointer-events: auto !important;
   z-index: 1070 !important;
@@ -1287,7 +1169,7 @@
   will-change: auto;
 }
 
-[data-theme='liquefy'] [data-slot='sheet-content'].song-detail-surface .btn-close {
+[data-theme='liquefy'] [data-slot='sheet-content'].song-detail-surface .dismiss-button {
   position: absolute !important;
   top: 1rem !important;
   right: 1rem !important;
@@ -1488,11 +1370,11 @@
   opacity: 1 !important;
 }
 
-[data-theme='liquefy'] .progress {
+[data-theme='liquefy'] .meter-track {
   background: color-mix(in srgb, var(--lq-solid-fill) 76%, transparent);
 }
 
-[data-theme='liquefy'] .progress-bar {
+[data-theme='liquefy'] .meter-fill {
   background-color: var(--lq-accent);
   box-shadow: 0 0 10px color-mix(in srgb, var(--lq-accent) 52%, transparent);
 }
@@ -1609,7 +1491,7 @@
     gap: 0.25rem;
   }
 
-  [data-theme='liquefy'] .shell-footer-controls > .col-auto {
+  [data-theme='liquefy'] .shell-footer-controls > .w-auto {
     padding-inline: 0;
   }
 
@@ -1655,9 +1537,7 @@
   }
 }
 
-/* Match the priority of Bootstrap spacing utilities without changing the
-   classic/Animal Island footer or the desktop layout. */
-@layer legacy-bootstrap {
+@layer layout {
   @media (max-width: 991.98px) {
     [data-theme='liquefy'] .shell-footer-layout {
       padding: 0.5rem 0.75rem !important;
@@ -1674,8 +1554,8 @@
 }
 
 @media (max-width: 575.98px) {
-  [data-theme='liquefy'] .card,
-  [data-theme='liquefy'] .alert,
+  [data-theme='liquefy'] .panel,
+  [data-theme='liquefy'] .notice,
   [data-theme='liquefy'] .callout {
     border-radius: 1rem;
   }
@@ -1691,16 +1571,16 @@
   }
 
   [data-theme='liquefy'] [data-slot='dialog-content'],
-  [data-theme='liquefy'] .compat-modal,
-  [data-theme='liquefy'] .modal-dialog {
+  [data-theme='liquefy'] .app-dialog,
+  [data-theme='liquefy'] .dialog-frame {
     max-width: calc(100vw - 1rem) !important;
   }
 
-  [data-theme='liquefy'] .pagination {
+  [data-theme='liquefy'] .pager {
     flex-wrap: wrap;
   }
 
-  [data-theme='liquefy'] .table-responsive {
+  [data-theme='liquefy'] .table-scroll {
     border-right: 0;
     border-left: 0;
     border-radius: 0;
@@ -1734,7 +1614,7 @@
 }
 
 [data-theme='liquefy'] [data-slot='tabs-content'][data-state='active'],
-[data-theme='liquefy'] .tab-pane.show.active {
+[data-theme='liquefy'] .tab-panel.active {
   animation: liquefy-tab-content-enter 190ms var(--lq-easing) both;
 }
 
@@ -1774,24 +1654,24 @@
 }
 
 [data-theme='liquefy'] [data-slot='tabs-trigger']::after,
-[data-theme='liquefy'] .nav-tabs .nav-link::after {
+[data-theme='liquefy'] .tab-strip .tab-button::after {
   transform: scaleX(0);
   transform-origin: center;
   transition: transform 180ms var(--lq-easing), opacity 180ms var(--lq-easing);
 }
 
 [data-theme='liquefy'] [data-slot='tabs-trigger'][data-state='active']::after,
-[data-theme='liquefy'] .nav-tabs .nav-link.active::after {
+[data-theme='liquefy'] .tab-strip .tab-button.active::after {
   transform: scaleX(1);
   opacity: 1;
 }
 
-[data-theme='liquefy'] .nav-tabs .nav-link {
+[data-theme='liquefy'] .tab-strip .tab-button {
   position: relative;
   transition: color 180ms var(--lq-easing), background-color 180ms var(--lq-easing), border-color 180ms var(--lq-easing);
 }
 
-[data-theme='liquefy'] .nav-tabs .nav-link::after {
+[data-theme='liquefy'] .tab-strip .tab-button::after {
   position: absolute;
   right: 0.55rem;
   bottom: 0.15rem;
@@ -1803,16 +1683,12 @@
 }
 
 [data-theme='liquefy'] [data-slot='dialog-overlay'][data-dialog-state='open'],
-[data-theme='liquefy'] [data-slot='sheet-overlay'][data-sheet-state='open'],
-[data-theme='liquefy'] .modal-backdrop.show,
-[data-theme='liquefy'] .offcanvas-backdrop.show {
+[data-theme='liquefy'] [data-slot='sheet-overlay'][data-sheet-state='open'] {
   animation: liquefy-overlay-enter 180ms ease-out both;
 }
 
 [data-theme='liquefy'] [data-slot='dialog-content'][data-dialog-state='open'],
-[data-theme='liquefy'] [data-slot='sheet-content'][data-sheet-state='open'],
-[data-theme='liquefy'] .modal.show .modal-dialog,
-[data-theme='liquefy'] .offcanvas.show {
+[data-theme='liquefy'] [data-slot='sheet-content'][data-sheet-state='open'] {
   animation: liquefy-surface-enter 220ms var(--lq-easing) both;
 }
 
@@ -1826,7 +1702,7 @@
 }
 
 [data-theme='liquefy'] [data-slot='dialog-close'],
-[data-theme='liquefy'] .btn-close,
+[data-theme='liquefy'] .dismiss-button,
 [data-theme='liquefy'] .lq-dialog__header > .lq-button,
 [data-theme='liquefy'] .lq-drawer__close {
   box-sizing: border-box;
@@ -1870,7 +1746,7 @@
 }
 
 [data-theme='liquefy'] [data-slot='dialog-close']:hover,
-[data-theme='liquefy'] .btn-close:hover,
+[data-theme='liquefy'] .dismiss-button:hover,
 [data-theme='liquefy'] .lq-dialog__header > .lq-button:hover,
 [data-theme='liquefy'] .lq-drawer__close:hover {
   background-color: color-mix(in srgb, var(--lq-accent) 18%, var(--lq-glass-soft)) !important;
@@ -1880,7 +1756,7 @@
 }
 
 [data-theme='liquefy'] [data-slot='dialog-close']:focus-visible,
-[data-theme='liquefy'] .btn-close:focus-visible,
+[data-theme='liquefy'] .dismiss-button:focus-visible,
 [data-theme='liquefy'] .lq-dialog__header > .lq-button:focus-visible,
 [data-theme='liquefy'] .lq-drawer__close:focus-visible {
   outline: 2px solid var(--ui-focus-ring);
@@ -1917,13 +1793,11 @@
   [data-theme='liquefy'] .pagination-view-transition,
   [data-theme='liquefy'] [data-pagination-page],
   [data-theme='liquefy'] [data-slot='tabs-content'][data-state='active'],
-  [data-theme='liquefy'] .tab-pane.show.active,
+  [data-theme='liquefy'] .tab-panel.active,
   [data-theme='liquefy'] [data-slot='dialog-overlay'][data-dialog-state='open'],
   [data-theme='liquefy'] [data-slot='sheet-overlay'][data-sheet-state='open'],
   [data-theme='liquefy'] [data-slot='dialog-content'][data-dialog-state='open'],
   [data-theme='liquefy'] [data-slot='sheet-content'][data-sheet-state='open'],
-  [data-theme='liquefy'] .modal.show .modal-dialog,
-  [data-theme='liquefy'] .offcanvas.show,
   [data-theme='liquefy'] .lq-dialog__backdrop,
   [data-theme='liquefy'] .lq-drawer__backdrop,
   [data-theme='liquefy'] .lq-dialog[data-open] {

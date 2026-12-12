@@ -56,41 +56,41 @@ export function OngekiRecentPage() {
         onPageChange={pageChanged}
       />
 
-      <div className="list-group gap-3 my-3">
+      <div className="item-list gap-4 my-4">
         {loading && (
-          <div className="card placeholder-wave user-select-none" aria-hidden="true">
-            <div className="card-header hstack gap-2" style={{ padding: 4 }}>
-              <div className="ratio ratio-1x1" style={{ width: 96, minWidth: 96 }}>
-                <span className="position-absolute placeholder" />
+          <div className="panel skeleton-wave select-none" aria-hidden="true">
+            <div className="panel-header inline-row gap-2" style={{ padding: 4 }}>
+              <div className="media-frame aspect-square" style={{ width: 96, minWidth: 96 }}>
+                <span className="absolute skeleton-block" />
               </div>
               <div className="overflow-hidden">
-                <div className="text-truncate fw-bold">
-                  <span className="placeholder" style={{ fontSize: 18, minWidth: 192 }} />
+                <div className="truncate font-bold">
+                  <span className="skeleton-block" style={{ fontSize: 18, minWidth: 192 }} />
                 </div>
-                <div className="text-truncate">
-                  <span className="placeholder" style={{ fontSize: 12, minWidth: 128 }} />
+                <div className="truncate">
+                  <span className="skeleton-block" style={{ fontSize: 12, minWidth: 128 }} />
                 </div>
               </div>
             </div>
-            <div className="card-body" style={{ paddingBottom: 0 }}>
-              <div className="row align-items-center">
-                <div className="col-12 col-md-6">
-                  <div className="row text-nowrap">
-                    <div className="col-6 text-end">
-                      <div className="placeholder" style={{ width: 96, height: 60 }} />
+            <div className="panel-body" style={{ paddingBottom: 0 }}>
+              <div className="flow-row items-center">
+                <div className="w-full md:w-1/2">
+                  <div className="flow-row truncate">
+                    <div className="w-1/2 text-end">
+                      <div className="skeleton-block" style={{ width: 96, height: 60 }} />
                     </div>
-                    <div className="col-6 align-items-center d-flex">
-                      <span className="placeholder" style={{ height: 64, width: 64, borderRadius: '50%' }} />
+                    <div className="w-1/2 items-center flex">
+                      <span className="skeleton-block" style={{ height: 64, width: 64, borderRadius: '50%' }} />
                     </div>
                   </div>
                 </div>
-                <div className="col-12 col-md-6">
-                  <span className="placeholder" style={{ height: 96, width: '100%' }} />
+                <div className="w-full md:w-1/2">
+                  <span className="skeleton-block" style={{ height: 96, width: '100%' }} />
                 </div>
               </div>
             </div>
-            <div className="card-footer bg-transparent text-end fw-bold">
-              <span className="placeholder" style={{ width: 175 }} />
+            <div className="panel-footer bg-transparent text-end font-bold">
+              <span className="skeleton-block" style={{ width: 175 }} />
             </div>
           </div>
         )}
@@ -109,7 +109,7 @@ export function OngekiRecentPage() {
         totalItems={totalElements}
         onPageChange={pageChanged}
       />
-      <div className="mb-3" />
+      <div className="mb-4" />
     </div>
   );
 }

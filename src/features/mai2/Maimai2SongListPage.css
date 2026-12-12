@@ -1,9 +1,3 @@
-.maimai2-song-list-page .accordion-collapse {
-  /* Bootstrap toggles display via .show; Tailwind's .collapse visibility
-     utility must not keep an expanded filter invisible. */
-  visibility: visible;
-}
-
 .maimai2-song-list-page .checkbox-btn {
   margin-right: 0.5rem;
 }
@@ -14,14 +8,14 @@
 }
 
 .maimai2-song-list-page .input-container:focus-within {
-  color: var(--bs-body-color);
-  background-color: var(--bs-body-bg);
+  color: var(--ui-foreground);
+  background-color: var(--ui-background);
   border-color: #86b7fe;
   outline: 0;
   box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
 }
 
-.maimai2-song-list-page .badge {
+.maimai2-song-list-page .tag {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -31,14 +25,14 @@
   font-size: 0.75rem;
 }
 
-.maimai2-song-list-page .card-btn {
+.maimai2-song-list-page .interactive-panel {
   user-select: none;
   -webkit-user-select: none;
   -webkit-touch-callout: none;
   transition: transform 0.1s;
 }
 
-.maimai2-song-list-page .text-nowrap {
+.maimai2-song-list-page .truncate {
   white-space: nowrap;
 }
 
@@ -145,11 +139,11 @@
   background: #fe6ffd;
 }
 
-.maimai2-song-list-page .text-muted {
+.maimai2-song-list-page .text-muted-foreground {
   opacity: 0.8;
 }
 
-.maimai2-song-list-page .d-flex.gap-2 {
+.maimai2-song-list-page .flex.gap-2 {
   gap: 0.8rem !important;
 }
 
@@ -162,10 +156,10 @@
   display: none;
 }
 
-.maimai2-song-list-page > .pagination {
+.maimai2-song-list-page > .pager {
   width: fit-content;
 }
 
-.maimai2-song-list-page .form-select.form-select-sm {
+.maimai2-song-list-page .choice-field.field-compact {
   width: 128px;
 }

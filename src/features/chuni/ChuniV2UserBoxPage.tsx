@@ -1,3 +1,4 @@
+import { ActionButton } from '@/components/shared/Actions';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { compareVersions } from 'compare-versions';
@@ -263,13 +264,13 @@ export function ChuniV2UserBoxPage() {
       <h1 className="page-heading">{t('ChuniV2.UserBoxPage.Title')}</h1>
 
       {supportsMate && (
-        <div className="row justify-content-start align-items-center g-1 mb-3">
-          <div className="col-auto">
+        <div className="flow-row justify-start items-center [--gutter:0.25rem] mb-4">
+          <div className="w-auto">
             <button className={`tab-selector${tab === 'equip' ? ' tab-selector-active' : ''}`} onClick={() => void selectTab('equip')}>
               {t('ChuniV2.UserBoxPage.TabEquip')}
             </button>
           </div>
-          <div className="col-auto">
+          <div className="w-auto">
             <button className={`tab-selector${tab === 'favorite' ? ' tab-selector-active' : ''}`} onClick={() => void selectTab('favorite')}>
               {t('ChuniV2.UserBoxPage.TabFavorite')}
             </button>
@@ -279,29 +280,29 @@ export function ChuniV2UserBoxPage() {
 
       {tab === 'favorite' && (
         <div className="chuni-v2-userbox-favorites">
-          <p className="small text-secondary">{t('ChuniV2.UserBoxPage.FavoriteTip')}</p>
-          <div className="row g-2 mb-3 row-cols-1 row-cols-md-2">
+          <p className="fine-print text-subdued">{t('ChuniV2.UserBoxPage.FavoriteTip')}</p>
+          <div className="flow-row [--gutter:0.5rem] mb-4 *:w-full md:*:w-1/2">
             {FAVORITE_KINDS.map((entry) => (
-              <div className="col" key={entry.kind}>
-                <div className="card p-0 h-100 favorite-card">
-                  <div className="card-header item-title text-light d-flex justify-content-center align-items-center py-1">
+              <div key={entry.kind}>
+                <div className="panel p-0 h-full favorite-card">
+                  <div className="panel-header item-title text-light flex justify-center items-center py-1">
                     <span className="m-0">{t(`ChuniV2.UserBoxPage.${entry.name}`)}</span>
                   </div>
-                  <div className="card-body">
-                    <p className="small text-secondary mb-2">
+                  <div className="panel-body">
+                    <p className="fine-print text-subdued mb-2">
                       {t('ChuniV2.UserBoxPage.FavoriteCount', { count: favorites[entry.kind]?.length ?? 0 })}
                     </p>
                     {favoriteImage(entry.kind, 0) !== null && (
-                      <div className="row g-1 mb-2">
+                      <div className="flow-row [--gutter:0.25rem] mb-2">
                         {(favorites[entry.kind] ?? []).map((itemId) => (
-                          <div className="col-4" key={itemId}>
-                            {enableImages && <img className="w-100" src={favoriteImage(entry.kind, itemId) ?? ''} alt="" />}
+                          <div className="w-1/3" key={itemId}>
+                            {enableImages && <img className="w-full" src={favoriteImage(entry.kind, itemId) ?? ''} alt="" />}
                           </div>
                         ))}
                       </div>
                     )}
-                    <button
-                      className="btn btn-primary btn-sm text-light"
+                    <ActionButton
+                      variant="primary" size="sm" className="text-light"
                       onClick={() => setSelection({
                         itemKind: entry.kind,
                         itemId: 0,
@@ -311,7 +312,7 @@ export function ChuniV2UserBoxPage() {
                       })}
                     >
                       {t('ChuniV2.UserBoxPage.FavoriteManage')}
-                    </button>
+                    </ActionButton>
                   </div>
                 </div>
               </div>
@@ -322,11 +323,11 @@ export function ChuniV2UserBoxPage() {
 
       <div hidden={tab !== 'equip'}>
         <div className="mb-2">
-          <div className="card p-0 overflow-hidden">
-            <div className="card-header item-title text-light d-flex justify-content-center align-items-center py-1">
+          <div className="panel p-0 overflow-hidden">
+            <div className="panel-header item-title text-light flex justify-center items-center py-1">
               <span className="m-0">{t('ChuniV2.UserBoxPage.Avatar')}</span>
             </div>
-            <div className="card-body">
+            <div className="panel-body">
               <div className="avatarPreview">
                 {profile && (
                   <div className="avatarContainer">
@@ -353,43 +354,43 @@ export function ChuniV2UserBoxPage() {
         </div>
 
         <div className="mb-2">
-          <div className="form-check form-check-inline form-switch">
+          <div className="check-row check-inline switch-row">
             <input
-              className="form-check-input"
+              className="check-input"
               type="checkbox"
               role="switch"
               id="showAllItemsSwitch"
               checked={showAllItems}
               onChange={(event) => setShowAllItems(event.target.checked)}
             />
-            <label className="form-check-label user-select-none" htmlFor="showAllItemsSwitch">
+            <label className="check-label select-none" htmlFor="showAllItemsSwitch">
               {t('ChuniV2.UserBoxPage.ShowAllItems')}
             </label>
           </div>
         </div>
 
-        <div className="row g-2 mb-3 row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-xl-4 userbox-custom-grid">
+        <div className="flow-row [--gutter:0.5rem] mb-4 *:w-full min-[36rem]:*:w-1/2 md:*:w-1/3 min-[75rem]:*:w-1/4 userbox-custom-grid">
           {profile && customItems.map((item) => (
-            <div className="col" key={item.name}>
-              <div className="card p-0">
-                <div className="card-header item-title text-light d-flex justify-content-center align-items-center py-1">
+            <div key={item.name}>
+              <div className="panel p-0">
+                <div className="panel-header item-title text-light flex justify-center items-center py-1">
                   <span className="m-0">{t(`ChuniV2.UserBoxPage.${item.name}`)}</span>
                 </div>
-                <div className="card-body text-center">
-                  <div><p className="text-truncate">{item.value}</p></div>
+                <div className="panel-body text-center">
+                  <div><p className="truncate">{item.value}</p></div>
                   <div className="item-body">
                     {enableImages && equipmentImage(item.name, profile) && (
                       <img src={equipmentImage(item.name, profile) ?? ''} alt="" />
                     )}
                   </div>
-                  <div className="hstack gap-2 mt-2">
-                    <button className="btn btn-primary btn-sm text-light" onClick={() => setSelection(item.selection)}>
+                  <div className="inline-row gap-2 mt-2">
+                    <ActionButton variant="primary" size="sm" className="text-light" onClick={() => setSelection(item.selection)}>
                       {t('ChuniV2.UserBoxPage.Change')}
-                    </button>
+                    </ActionButton>
                     {item.name === 'SystemVoice' && (
-                      <button className="btn btn-primary btn-sm text-light" onClick={previewVoice}>
+                      <ActionButton variant="primary" size="sm" className="text-light" onClick={previewVoice}>
                         {t('ChuniV2.UserBoxPage.Preview')}
-                      </button>
+                      </ActionButton>
                     )}
                   </div>
                 </div>
@@ -398,12 +399,12 @@ export function ChuniV2UserBoxPage() {
           ))}
         </div>
 
-        <h2 className="mb-3">{t('ChuniV2.UserBoxPage.SymbolChat')}</h2>
-        <ul className="nav nav-tabs mb-3" id="myTab" role="tablist">
+        <h2 className="mb-4">{t('ChuniV2.UserBoxPage.SymbolChat')}</h2>
+        <ul className="tab-strip mb-4" id="myTab" role="tablist">
           {SCENES.map((scene, index) => (
-            <li className="nav-item" role="presentation" key={scene}>
+            <li className="tab-item" role="presentation" key={scene}>
               <button
-                className={`nav-link${selectedScene === index + 1 ? ' active' : ''}`}
+                className={`tab-button${selectedScene === index + 1 ? ' active' : ''}`}
                 id={`scene-${index + 1}-tab`}
                 type="button"
                 role="tab"
@@ -417,28 +418,28 @@ export function ChuniV2UserBoxPage() {
         </ul>
 
         {symbolChatInfo.length > 0 && (
-          <div className="tab-content mb-3" id="myTabContent">
+          <div className="tab-panels mb-4" id="myTabContent">
             {SCENES.map((scene, sceneIndex) => (
               <div
-                className={`tab-pane${selectedScene === sceneIndex + 1 ? ' show active' : ''}`}
+                className={`tab-panel${selectedScene === sceneIndex + 1 ? ' active' : ''}`}
                 id={`scene-${sceneIndex + 1}-tab-pane`}
                 role="tabpanel"
                 tabIndex={sceneIndex}
                 key={scene}
               >
-                <div className="row g-2 row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-xl-4">
+                <div className="flow-row [--gutter:0.5rem] *:w-full min-[36rem]:*:w-1/2 md:*:w-1/3 min-[75rem]:*:w-1/4">
                   {Array.from({ length: 4 }, (_, orderId) => {
                     const master = symbolChat(sceneIndex + 1, orderId);
                     const equipped = symbolChatInfo.find(
                       (item) => item.sceneId === sceneIndex + 1 && item.orderId === orderId,
                     );
                     return (
-                      <div className="col" key={orderId}>
-                        <div className="card p-0">
-                          <div className="card-header item-title text-light d-flex justify-content-center align-items-center py-1">
+                      <div key={orderId}>
+                        <div className="panel p-0">
+                          <div className="panel-header item-title text-light flex justify-center items-center py-1">
                             <span className="m-0">{t('ChuniV2.UserBoxPage.Chat')} {orderId + 1}</span>
                           </div>
-                          <div className="card-body text-center">
+                          <div className="panel-body text-center">
                             <div className="symbol-chat-container">
                               <div className="symbol-chat-body">
                                 {enableImages && (
@@ -447,13 +448,13 @@ export function ChuniV2UserBoxPage() {
                                 <div className="symbol-chat-text">{master?.text ?? 'なし'}</div>
                               </div>
                             </div>
-                            <div className="hstack gap-2 mt-2">
-                              <button
-                                className="btn btn-primary btn-sm text-light"
+                            <div className="inline-row gap-2 mt-2">
+                              <ActionButton
+                                variant="primary" size="sm" className="text-light"
                                 onClick={() => equipped && setSymbolSelection(equipped)}
                               >
                                 {t('ChuniV2.UserBoxPage.Change')}
-                              </button>
+                              </ActionButton>
                             </div>
                           </div>
                         </div>

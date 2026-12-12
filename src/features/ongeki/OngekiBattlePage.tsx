@@ -72,7 +72,7 @@ export function OngekiBattlePage() {
   return (
     <div className="content">
       <h1 className="page-heading">{t('Ongeki.BattlePointPage.Title')}</h1>
-      <div className="alert alert-info">
+      <div className="notice notice-info">
         {t('Ongeki.BattlePointPage.TipLead')}
         <ul className="m-0 mt-2">
           <li>{t('Ongeki.BattlePointPage.Tip1')}</li>
@@ -81,8 +81,8 @@ export function OngekiBattlePage() {
       </div>
 
       {profile && (
-        <div className="card mb-4">
-          <div className="card-body">
+        <div className="panel mb-6">
+          <div className="panel-body">
             {t('Ongeki.BattlePointPage.BattlePoint')}
             {t('Common.Colon')}
             {profile.battlePoint}
@@ -90,42 +90,42 @@ export function OngekiBattlePage() {
         </div>
       )}
 
-      <div className="mb-3 d-flex align-items-center">
+      <div className="mb-4 flex items-center">
         <h2 className="mb-0">{t('Ongeki.BattlePointPage.BestBattleScore')}</h2>
       </div>
 
-      <div className="row mb-4 g-2">
+      <div className="flow-row mb-6 [--gutter:0.5rem]">
         {bpList.map((item, index) => (
-          <div className="col-12 col-md-6 col-xxl-4" key={`${item.musicId}-${item.level}-${index}`}>
-            <div className="card rating-card">
-              <div className="hstack">
+          <div className="w-full md:w-1/2 min-[87.5rem]:w-1/3" key={`${item.musicId}-${item.level}-${index}`}>
+            <div className="panel rating-card">
+              <div className="inline-row">
                 {enableImages && (
                   <img
-                    className="jacket rounded-start"
+                    className="jacket rounded-s-md"
                     src={assetsHost + `assets/ongeki/jacket/UI_Jacket_${padDigits(item.musicId, 4)}_S.webp`}
                     alt=""
                   />
                 )}
                 {item.musicId !== 0 && (
-                  <div className="card-body overflow-hidden py-0 px-2">
-                    <div className="text-truncate fw-bold m-0">
+                  <div className="panel-body overflow-hidden py-0 px-2">
+                    <div className="truncate font-bold m-0">
                       <span>#{index + 1}</span> {item.musicInfo ? item.musicInfo.name : `MusicID:${item.musicId}`}
                     </div>
-                    <div className="text-truncate">{item.value}</div>
+                    <div className="truncate">{item.value}</div>
                     {item.musicInfo && (
-                      <div className="text-truncate small d-flex gap-1 align-items-center">
+                      <div className="truncate fine-print flex gap-1 items-center">
                         {item.bossCardInfo && (
-                          <span className={attrClass(item.bossCardInfo.attribute) + ' badge rounded-pill'}>
+                          <span className={attrClass(item.bossCardInfo.attribute) + ' tag rounded-full'}>
                             Lv. {item.musicInfo.bossLevel ?? 'None'}
                           </span>
                         )}
-                        <span className="small">{levelName(item.level)}</span>
+                        <span className="fine-print">{levelName(item.level)}</span>
                       </div>
                     )}
                   </div>
                 )}
                 {item.musicId === 0 && (
-                  <div className="card-body overflow-hidden py-0 px-4 text-truncate">No Record</div>
+                  <div className="panel-body overflow-hidden py-0 px-6 truncate">No Record</div>
                 )}
               </div>
             </div>

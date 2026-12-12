@@ -1,7 +1,9 @@
+import { ActionButton, DismissButton } from '@/components/shared/Actions';
+import { RefreshCw } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router-dom';
-import { ArrowRepeat } from 'react-bootstrap-icons';
+
 import { Dialog, DialogClose, DialogContent, DialogTitle } from '@/components/ui/dialog';
 import { api } from '@/lib/api/client';
 import { dbGetAll } from '@/lib/db/db';
@@ -167,25 +169,25 @@ function CharacterDetailsModal({
     >
       <DialogContent
         aria-describedby={undefined}
-        className="chuni-v2-character-dialog d-block modal"
-        overlayClassName="chuni-v2-character-dialog-overlay modal-backdrop"
+        className="chuni-v2-character-dialog block dialog-viewport"
+        overlayClassName="chuni-v2-character-dialog-overlay dialog-shade"
         overlayUnstyled
         showCloseButton={false}
         unstyled
       >
-        <div className="modal-dialog modal-dialog-centered">
-          <div className="modal-content">
-            <div className="modal-header">
+        <div className="dialog-frame centered-frame">
+          <div className="dialog-panel">
+            <div className="dialog-heading">
               <DialogTitle asChild unstyled>
-                <h4 className="modal-title">{t('ChuniV2.CharacterPage.Details')}</h4>
+                <h4 className="dialog-caption">{t('ChuniV2.CharacterPage.Details')}</h4>
               </DialogTitle>
               <DialogClose asChild>
-                <button type="button" className="btn-close shadow-none" aria-label="Close" />
+                <DismissButton type="button" aria-label="Close" />
               </DialogClose>
             </div>
             {renderedCharacter && (
-              <div className="modal-body">
-                <table className="card-details-table table table-borderless table-sm table-striped align-middle text-center small">
+              <div className="dialog-body">
+                <table className="card-details-table data-table plain-table dense-table striped-rows align-middle text-center fine-print">
                   <tbody>
                     <tr>
                       <td>ID</td>
@@ -223,24 +225,24 @@ function CharacterDetailsModal({
                     </tr>
                   </tbody>
                 </table>
-                <div className="hstack gap-1 float-end">
+                <div className="inline-row gap-1 float-end">
                   {renderedCharacter.isValid ? (
-                    <button
+                    <ActionButton
                       type="button"
-                      className="btn btn-sm btn-primary"
+                      size="sm" variant="primary"
                       disabled={renderedCharacter.characterId === equippedIllustrationId}
                       onClick={() => onSet(renderedCharacter)}
                     >
                       {t('ChuniV2.CharacterPage.Set')}
-                    </button>
+                    </ActionButton>
                   ) : (
-                    <button
+                    <ActionButton
                       type="button"
-                      className="btn btn-sm btn-primary"
+                      size="sm" variant="primary"
                       onClick={() => onUnlock(renderedCharacter)}
                     >
                       {t('ChuniV2.CharacterPage.Unlock')}
-                    </button>
+                    </ActionButton>
                   )}
                 </div>
               </div>
@@ -476,7 +478,7 @@ export function ChuniV2CharacterPage() {
       {loadedOnce && (
         <ChuniV2Pagination
           current={currentPage}
-          listClassName="pagination pagination-sm justify-content-center mb-2"
+          listClassName="pager pager-compact justify-center mb-2"
           pageSize={PAGE_SIZE}
           totalItems={filteredIds.length}
           onPageChange={changePage}
@@ -489,13 +491,13 @@ export function ChuniV2CharacterPage() {
         aria-hidden={!filterOpen}
       >
         <div className="chuni-v2-character-filter-collapse-inner">
-          <div className="row mb-2 g-1">
-            <div className="col-12 col-sm-auto pt-1 me-3">
+          <div className="flow-row mb-2 [--gutter:0.25rem]">
+            <div className="w-full min-[36rem]:w-auto pt-1 me-4">
               {t('ChuniV2.CharacterPage.Acquisition')}
             </div>
-            <div className="col-12 col-sm">
-              <div className="row justify-content-start align-items-center g-1">
-                <div className="col-auto">
+            <div className="w-full min-[36rem]:flex-1">
+              <div className="flow-row justify-start items-center [--gutter:0.25rem]">
+                <div className="w-auto">
                   <input
                     className="checkbox checkbox-btn"
                     type="checkbox"
@@ -512,7 +514,7 @@ export function ChuniV2CharacterPage() {
                     {t('ChuniV2.CharacterPage.Acquired')}
                   </label>
                 </div>
-                <div className="col-auto">
+                <div className="w-auto">
                   <input
                     className="checkbox checkbox-btn"
                     type="checkbox"
@@ -533,17 +535,17 @@ export function ChuniV2CharacterPage() {
             </div>
           </div>
 
-          <div className="row mb-2 g-1">
-            <div className="col-12 col-sm-auto pt-1 me-3">
+          <div className="flow-row mb-2 [--gutter:0.25rem]">
+            <div className="w-full min-[36rem]:w-auto pt-1 me-4">
               {t('ChuniV2.CharacterPage.Version')}
             </div>
-            <div className="col-12 col-sm">
-              <div className="row justify-content-start align-items-center g-1">
+            <div className="w-full min-[36rem]:flex-1">
+              <div className="flow-row justify-start items-center [--gutter:0.25rem]">
                 {CHUNI_V2_CHARACTER_RELEASES.map(([releaseTag, releaseName], index) => (
-                  <div className="col-auto" key={releaseTag}>
+                  <div className="w-auto" key={releaseTag}>
                     <input
                       type="checkbox"
-                      className="form-check-input checkbox-btn"
+                      className="check-input checkbox-btn"
                       value={releaseTag}
                       id={`releaseTag${index}`}
                       checked={releaseChecked[index]}
@@ -565,11 +567,11 @@ export function ChuniV2CharacterPage() {
             </div>
           </div>
 
-          <div className="row mb-2 g-1">
-            <div className="col-12 p-0">
+          <div className="flow-row mb-2 [--gutter:0.25rem]">
+            <div className="w-full p-0">
               <input
                 type="text"
-                className="form-control form-control-sm"
+                className="field field-compact"
                 placeholder={t('ChuniV2.CharacterPage.SearchPlaceholder')}
                 value={searchTerm}
                 onChange={(event) => {
@@ -586,7 +588,7 @@ export function ChuniV2CharacterPage() {
         <div className="mb-2">
           <span>{t('ChuniV2.CharacterPage.TotalCharaNum', { num: filteredIds.length })}</span>
           <a
-            className="link-btn ms-3"
+            className="link-btn ms-4"
             aria-controls="filterCollapse"
             aria-expanded={filterOpen}
             onClick={() => setFilterOpen((open) => !open)}
@@ -598,7 +600,7 @@ export function ChuniV2CharacterPage() {
             )}
           </a>
           {!defaultFilter && (
-            <a className="link-btn ms-3" onClick={resetFilter}>
+            <a className="link-btn ms-4" onClick={resetFilter}>
               {t('ChuniV2.CharacterPage.ResetFilter')}
             </a>
           )}
@@ -606,21 +608,21 @@ export function ChuniV2CharacterPage() {
       )}
 
       <div>
-        <div className="row row-cols-2 row-cols-sm-3 row-cols-md-4 g-2 mb-2">
+        <div className="character-grid flow-row *:w-1/2 min-[36rem]:*:w-1/3 md:*:w-1/4 [--gutter:0.5rem] mb-2">
           {characters.map((character) => {
             const additionalImageCount = parseAdditionalCharacterImages(
               character.characterInfo.addImages,
             ).length;
             return (
-              <div className="col position-relative" key={character.characterInfo.id}>
+              <div className="relative" key={character.characterInfo.id}>
                 <div
-                  className={`card card-btn${
+                  className={`panel interactive-panel${
                     character.characterInfo.id === equippedCharacterId ? ' border-primary' : ''
                   }`}
                   onClick={() => setSelectedCharacterId(character.characterInfo.id)}
                 >
                   <div
-                    className={`card-body character-card${
+                    className={`panel-body character-card${
                       character.isValid ? '' : ' grayscale opacity-50'
                     }`}
                   >
@@ -633,7 +635,7 @@ export function ChuniV2CharacterPage() {
                     </div>
                     <div className="character-img">
                       <img
-                        className="w-100"
+                        className="w-full"
                         src={`${assetsHost}assets/chuni/chara/CHU_UI_Character_${characterImage(character.characterId)}_00.webp`}
                         alt=""
                         onError={(event) => {
@@ -647,9 +649,9 @@ export function ChuniV2CharacterPage() {
                 </div>
                 {additionalImageCount > 0 && (
                   <div className="image-switch" onClick={(event) => nextImage(event, character)}>
-                    <div className="badge rounded-pill bg-primary d-flex align-items-center gap-1">
+                    <div className="tag rounded-full bg-primary flex items-center gap-1">
                       +{additionalImageCount}
-                      <ArrowRepeat />
+                      <RefreshCw size="1em" />
                     </div>
                   </div>
                 )}
@@ -662,7 +664,7 @@ export function ChuniV2CharacterPage() {
       {loadedOnce && (
         <ChuniV2Pagination
           current={currentPage}
-          listClassName="pagination pagination-sm justify-content-center mb-2"
+          listClassName="pager pager-compact justify-center mb-2"
           pageSize={PAGE_SIZE}
           totalItems={filteredIds.length}
           onPageChange={changePage}

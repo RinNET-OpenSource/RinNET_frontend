@@ -2,8 +2,8 @@
  * RinNET UI semantic token contract.
  *
  * Theme implementations MUST provide every token below on their data-theme
- * root. Application code consumes only this vocabulary. Tailwind and Bootstrap
- * names belong in their adapters, never in a theme implementation.
+ * root. Application code consumes only this vocabulary. Tailwind names belong
+ * in its adapter, never in a theme implementation.
  *
  * Canvas and typography
  *   --ui-font-family

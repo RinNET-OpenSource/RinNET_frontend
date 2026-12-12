@@ -1,9 +1,10 @@
+import { ActionButton } from '@/components/shared/Actions';
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { marked } from 'marked';
 import DOMPurify from 'dompurify';
-import { BModal } from '@/components/shared/BModal';
+import { AppDialog } from '@/components/shared/AppDialog';
 import { Pagination } from '@/components/shared/Pagination';
 import { api } from '@/lib/api/client';
 import { notice } from '@/lib/message';
@@ -158,16 +159,16 @@ export function AnnouncementsPage() {
       <h1 className="page-heading">{t('AnnouncementsPage.Title')}</h1>
 
       {isAdmin() && (
-        <Link className="btn btn-sm btn-primary mb-2" to="edit">
+        <Link className="action action-compact action-primary mb-2" to="edit">
           {t('AnnouncementsPage.DraftNew')}
         </Link>
       )}
 
-      <div className="row mb-2 g-1">
-        <div className="col-12 col-sm">
-          <div className="row justify-content-start align-items-center g-1">
+      <div className="flow-row mb-2 [--gutter:0.25rem]">
+        <div className="w-full min-[36rem]:flex-1">
+          <div className="flow-row justify-start items-center [--gutter:0.25rem]">
             {chips.map(([value, label]) => (
-              <div className="col-auto" key={label}>
+              <div className="w-auto" key={label}>
                 <button
                   className={'tab-selector' + (type === value ? ' tab-selector-active' : '')}
                   onClick={() => setTypeFilter(value)}
@@ -188,63 +189,63 @@ export function AnnouncementsPage() {
       />
 
       {loading && (
-        <div className="placeholder-glow my-1">
+        <div className="skeleton-pulse my-1">
           <div>
-            <div className="placeholder fw-light text-secondary" style={{ width: '8em' }} />
+            <div className="skeleton-block font-light text-subdued" style={{ width: '8em' }} />
           </div>
           <div>
-            <h4 className="placeholder" style={{ width: '12em' }} />
+            <h4 className="skeleton-block" style={{ width: '12em' }} />
           </div>
         </div>
       )}
 
       {!loading && announcements && announcements.length === 0 && (
         <div>
-          <div className="card user-select-none mb-2">
-            <div className="card-body">没有公告</div>
+          <div className="panel select-none mb-2">
+            <div className="panel-body">没有公告</div>
           </div>
         </div>
       )}
 
       {!loading && announcements && announcements.length > 0 && (
         <div>
-          <div className="card user-select-none mb-2">
-            <ul className="list-group list-group-flush">
+          <div className="panel select-none mb-2">
+            <ul className="item-list inset-list">
               {announcements.map((announcement) => (
                 <li
                   key={announcement.id}
-                  className="list-group-item card-btn"
+                  className="list-entry interactive-panel"
                   onClick={() => showAnnouncement(announcement)}
                   onContextMenu={(e) => itemContext(e, announcement.id)}
                 >
-                  <div className="d-flex align-items-center gap-1 mb-1">
-                    <div className="fw-light small text-secondary">
+                  <div className="flex items-center gap-1 mb-1">
+                    <div className="font-light fine-print text-subdued">
                       {announcement.updatedAt.toLocaleDateString()}
                     </div>
-                    <span className={typeBadge[announcement.type] + ' badge rounded-pill'}>
+                    <span className={typeBadge[announcement.type] + ' tag rounded-full'}>
                       {t('AnnouncementsPage.' + typeToLabel(announcement.type))}
                     </span>
                     {isAdmin() && announcement.status === 'DRAFT' && (
-                      <span className="bg-secondary badge rounded-pill">{t('AnnouncementsPage.Draft')}</span>
+                      <span className="bg-subdued tag rounded-full">{t('AnnouncementsPage.Draft')}</span>
                     )}
                     {isAdmin() && announcement.status === 'EXPIRED' && (
-                      <span className="bg-danger badge rounded-pill">{t('AnnouncementsPage.Expired')}</span>
+                      <span className="bg-destructive tag rounded-full">{t('AnnouncementsPage.Expired')}</span>
                     )}
                     {announcement.priority > 0 && (
-                      <span className="bg-danger-subtle text-danger badge rounded-pill border-danger-subtle border-1 border-solid">
+                      <span className="bg-destructive-subtle text-destructive tag rounded-full border-error-soft border">
                         {t('AnnouncementsPage.Pinned')}
                       </span>
                     )}
                     {isAdmin() && (
-                      <button
-                        className="btn btn-outline-danger btn-sm ms-auto py-0"
+                      <ActionButton
+                        variant="outline-danger" size="sm" className="ms-auto py-0"
                         onClick={(e) => {
                           e.stopPropagation();
                           setDeleting(announcement);
                         }}
                       >
                         {t('AnnouncementsPage.Delete')}
-                      </button>
+                      </ActionButton>
                     )}
                   </div>
                   <h4 className="mb-1">{announcement.getLocalTitle(getCurrentLang())}</h4>
@@ -262,7 +263,7 @@ export function AnnouncementsPage() {
         onPageChange={pageChanged}
       />
 
-      <BModal
+      <AppDialog
         className="announcement-detail-dialog"
         open={!!detail}
         onClose={() => setDetail(null)}
@@ -278,22 +279,22 @@ export function AnnouncementsPage() {
             }}
           />
         )}
-      </BModal>
+      </AppDialog>
 
-      <BModal
+      <AppDialog
         open={!!deleting}
         onClose={() => setDeleting(null)}
         title={t('AnnouncementsPage.Delete')}
       >
         <form>
-          <div className="d-grid">
-            <p className="mb-3 ms-1">{t('AnnouncementsPage.DeleteTip')}</p>
-            <button type="button" className="btn btn-danger btn-sm" onClick={() => deleting && deleteAnnouncement(deleting)}>
+          <div className="grid">
+            <p className="mb-4 ms-1">{t('AnnouncementsPage.DeleteTip')}</p>
+            <ActionButton type="button" variant="danger" size="sm" onClick={() => deleting && deleteAnnouncement(deleting)}>
               {t('Common.OK')}
-            </button>
+            </ActionButton>
           </div>
         </form>
-      </BModal>
+      </AppDialog>
     </div>
   );
 }

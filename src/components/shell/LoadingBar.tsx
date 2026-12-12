@@ -28,11 +28,11 @@ export function LoadingBar({ inNavbar = false }: { inNavbar?: boolean }) {
 
   return (
     <div>
-      <div className="progress fixed-top" style={{ marginTop: '3.6rem' }}>
-        <div className="progress-bar indeterminate-front" role="progressbar" />
+      <div className="meter-track loading-line" style={{ marginTop: '3.6rem' }}>
+        <div className="meter-fill indeterminate-front" role="progressbar" />
       </div>
-      <div className="progress fixed-top bg-transparent" style={{ marginTop: '3.6rem' }}>
-        <div className="progress-bar indeterminate-back" role="progressbar" />
+      <div className="meter-track loading-line bg-transparent" style={{ marginTop: '3.6rem' }}>
+        <div className="meter-fill indeterminate-back" role="progressbar" />
       </div>
     </div>
   );

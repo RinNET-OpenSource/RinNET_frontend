@@ -246,7 +246,7 @@ export function OngekiSongListPage() {
     if (!dec || Number.parseFloat(dec) === 0) {
       if (fallback) {
         return (
-          <span key={key} className={'col-auto difficulty ' + cls + ' badge rounded-pill'}>
+          <span key={key} className={'w-auto difficulty ' + cls + ' tag rounded-full'}>
             {fallback}
           </span>
         );
@@ -254,7 +254,7 @@ export function OngekiSongListPage() {
       return null;
     }
     return (
-      <span key={key} className={'col-auto difficulty ' + cls + ' badge rounded-pill'}>
+      <span key={key} className={'w-auto difficulty ' + cls + ' tag rounded-full'}>
         {dec}
       </span>
     );
@@ -271,12 +271,12 @@ export function OngekiSongListPage() {
         onPageChange={pageChanged}
       />
 
-      <div className="row justify-content-start mb-2 g-2">
+      <div className="flow-row justify-start mb-2 [--gutter:0.5rem]">
         {GENRES.map((genre, i) => (
-          <div className="col-auto" key={genre}>
+          <div className="w-auto" key={genre}>
             <input
               type="checkbox"
-              className="form-check-input checkbox-btn"
+              className="check-input checkbox-btn"
               id={'genre' + i}
               checked={genreChecked[i]}
               onChange={() =>
@@ -288,10 +288,10 @@ export function OngekiSongListPage() {
             </label>
           </div>
         ))}
-        <div className="col-auto">
+        <div className="w-auto">
           <input
             type="checkbox"
-            className="form-check-input checkbox-btn"
+            className="check-input checkbox-btn"
             id="lunatic"
             checked={lunaticChecked}
             onChange={() => setLunaticChecked((v) => !v)}
@@ -302,12 +302,12 @@ export function OngekiSongListPage() {
         </div>
       </div>
 
-      <div className="form-control input-container mb-2 position-relative">
-        <div className="row g-2">
+      <div className="field input-container mb-2 relative">
+        <div className="flow-row [--gutter:0.5rem]">
           {patterns.map((pattern, i) => (
-            <div className="col-auto" key={i}>
+            <div className="w-auto" key={i}>
               <span
-                className="badge rounded-pill bg-primary cursor-pointer"
+                className="tag rounded-full bg-primary cursor-pointer"
                 onClick={() => onPatternClick(pattern)}
               >
                 {t('Ongeki.MusicList.PatternTypes.' + pattern.type)}
@@ -316,10 +316,10 @@ export function OngekiSongListPage() {
               </span>
             </div>
           ))}
-          <div className="col" style={{ minWidth: 100 }}>
+          <div className="min-w-0 flex-1" style={{ minWidth: 100 }}>
             <input
               ref={searchInputRef}
-              className="form-control-plaintext p-0"
+              className="plain-field p-0"
               placeholder={t('Ongeki.MusicList.Filter')}
               value={searchTerm}
               onChange={(e) => {
@@ -334,14 +334,14 @@ export function OngekiSongListPage() {
         </div>
         {showSuggestions && suggestions.length > 0 && (
           <div
-            className="position-absolute top-100 start-0 end-0 z-3 bg-[var(--bs-body-bg)] border border-[var(--bs-border-color)] rounded shadow"
+            className="absolute top-full start-0 end-0 z-3 bg-[var(--ui-background)] border border-[var(--ui-border)] rounded-md shadow-(--ui-shadow)"
             style={{ marginTop: 2 }}
           >
             {suggestions.map((s, i) => (
               <a
                 key={i}
-                className="d-block px-3 py-1 cursor-pointer text-decoration-none"
-                style={{ color: 'var(--bs-body-color)' }}
+                className="block px-4 py-1 cursor-pointer no-underline"
+                style={{ color: 'var(--ui-foreground)' }}
                 onMouseDown={(e) => {
                   e.preventDefault();
                   addPattern(s);
@@ -358,14 +358,14 @@ export function OngekiSongListPage() {
 
       {pageItems.map((item) => (
         <div
-          className="card-btn card mb-2 text-start user-select-none"
+          className="interactive-panel panel mb-2 text-start select-none"
           key={item.id}
           onClick={() => setDetailMusic(item)}
         >
-          <div className="song-info card-body hstack gap-2 p-0">
-            <div className="jacket-container ratio ratio-1x1">
+          <div className="song-info panel-body inline-row gap-2 p-0">
+            <div className="jacket-container media-frame aspect-square">
               <img
-                className="position-absolute rounded-start"
+                className="absolute rounded-s-md"
                 src={
                   (import.meta.env.VITE_ASSETS_HOST ?? 'https://rinnet.stehp.cn/') +
                   `assets/ongeki/jacket/UI_Jacket_${String(item.id).padStart(4, '0')}.webp`
@@ -374,15 +374,15 @@ export function OngekiSongListPage() {
               />
             </div>
             <div className="overflow-hidden">
-              <div className="song-info-title text-truncate fw-bold">
+              <div className="song-info-title truncate font-bold">
                 <span>
                   {item.id}.「{item.name}」
                 </span>
               </div>
-              <div className="song-info-artist text-truncate mb-1">
+              <div className="song-info-artist truncate mb-1">
                 <span>{item.artistName}</span>
               </div>
-              <div className="row m-0 align-items-center gap-2">
+              <div className="flow-row m-0 items-center gap-2">
                 {diffBadge(item.level0, 'difficulty-basic', 'l0')}
                 {diffBadge(item.level1, 'difficulty-advanced', 'l1')}
                 {diffBadge(item.level2, 'difficulty-expert', 'l2')}

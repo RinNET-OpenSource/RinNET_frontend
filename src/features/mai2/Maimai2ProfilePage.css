@@ -20,7 +20,7 @@
   display: block;
 }
 
-[data-theme='ba'] .maimai2-profile-table .list-group-item {
+[data-theme='ba'] .maimai2-profile-table .list-entry {
   display: grid;
   grid-template-columns: minmax(0, min(12rem, 45%)) minmax(0, 1fr);
   gap: .75rem;
@@ -29,7 +29,7 @@
   color: var(--ui-card-foreground);
 }
 
-[data-theme='ba'] .maimai2-profile-table .list-group-item:nth-child(even) {
+[data-theme='ba'] .maimai2-profile-table .list-entry:nth-child(even) {
   background-color: var(--ui-table-striped-background);
 }
 
@@ -41,4 +41,3 @@
   color: inherit;
   overflow-wrap: anywhere;
 }
-

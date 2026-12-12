@@ -1,3 +1,4 @@
+import { ActionButton, DismissButton } from '@/components/shared/Actions';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
@@ -36,9 +37,9 @@ function itemImage(itemKind: number, itemId: number): string | null {
 }
 
 function itemColumnClass(itemKind: number): string {
-  if (itemKind === 1 || itemKind === 13) return 'col-12 col-sm-6 col-lg-4';
-  if ([8, 9, 11].includes(itemKind)) return 'col-6 col-sm-4 col-lg-3';
-  return 'col-12';
+  if (itemKind === 1 || itemKind === 13) return 'w-full min-[36rem]:w-1/2 min-[62rem]:w-1/3';
+  if ([8, 9, 11].includes(itemKind)) return 'w-1/2 min-[36rem]:w-1/3 min-[62rem]:w-1/4';
+  return 'w-full';
 }
 
 export function ChuniV2UserBoxItemDialog({
@@ -137,33 +138,33 @@ export function ChuniV2UserBoxItemDialog({
     <Dialog open onOpenChange={(value) => !value && onClose()}>
       <DialogContent
         showCloseButton={false}
-        className="modal-content chuni-v2-userbox-dialog chuni-v2-userbox-item-dialog border-[1px] shadow-none"
+        className="dialog-panel chuni-v2-userbox-dialog chuni-v2-userbox-item-dialog border-[1px] shadow-none"
         onOpenAutoFocus={(event) => event.preventDefault()}
         overlayClassName="chuni-v2-userbox-dialog-overlay"
       >
-        <DialogTitle className="visually-hidden">
+        <DialogTitle className="sr-only">
           {t(favoriteMode ? 'ChuniV2.UserBoxPage.SelectFavorites' : 'ChuniV2.UserBoxPage.SelectItem')}
         </DialogTitle>
-        <div className="modal-body">
+        <div className="dialog-body">
           <div className="p-2 mb-2">
-            <button type="button" className="btn-close shadow-none float-end" aria-label="Close" onClick={onClose} />
-            <h3 className="modal-title">
+            <DismissButton type="button" className="float-end" aria-label="Close" onClick={onClose} />
+            <h3 className="dialog-caption">
               {t(favoriteMode ? 'ChuniV2.UserBoxPage.SelectFavorites' : 'ChuniV2.UserBoxPage.SelectItem')}
             </h3>
           </div>
           {favoriteMode && (
-            <p className="small text-secondary px-2 mb-1">
+            <p className="fine-print text-subdued px-2 mb-1">
               {t('ChuniV2.UserBoxPage.FavoriteTip')}
             </p>
           )}
           <ChuniV2Pagination
             current={currentPage}
-            listClassName="pagination pagination-sm justify-content-center mb-1"
+            listClassName="pager pager-compact justify-center mb-1"
             pageSize={PAGE_SIZE}
             totalItems={items.length}
             onPageChange={setCurrentPage}
           />
-          <div className="row p-2">
+          <div className="flow-row p-2">
             {pageItems.map((item) => {
               const selected = favoriteMode ? favoriteIds.includes(item.id) : selectedItem === item.id;
               const image = itemImage(selection.itemKind, item.id);
@@ -173,7 +174,7 @@ export function ChuniV2UserBoxItemDialog({
                   key={item.id}
                   onClick={() => toggle(item.id)}
                 >
-                  <p className="card-subtitle text-truncate">{item.name}</p>
+                  <p className="panel-subtitle truncate">{item.name}</p>
                   {image && (
                     <div className="item-body">
                       {enableImages && <img src={image} alt="" />}
@@ -185,19 +186,19 @@ export function ChuniV2UserBoxItemDialog({
           </div>
           <ChuniV2Pagination
             current={currentPage}
-            listClassName="pagination pagination-sm justify-content-center mb-1"
+            listClassName="pager pager-compact justify-center mb-1"
             pageSize={PAGE_SIZE}
             totalItems={items.length}
             onPageChange={setCurrentPage}
           />
-          <button
+          <ActionButton
             type="button"
-            className={`btn btn-sm btn-primary w-100 mt-2${saving ? ' disabled' : ''}`}
+            variant="primary" size="sm" className="w-full mt-2"
             disabled={saving}
             onClick={() => void apply()}
           >
             {t('Common.OK')}{favoriteMode && <span> ({favoriteIds.length})</span>}
-          </button>
+          </ActionButton>
         </div>
       </DialogContent>
     </Dialog>
@@ -255,27 +256,27 @@ export function ChuniV2SymbolChatDialog({
     <Dialog open onOpenChange={(value) => !value && onClose()}>
       <DialogContent
         showCloseButton={false}
-        className="modal-content chuni-v2-userbox-dialog chuni-v2-userbox-symbol-dialog border-[1px] shadow-none"
+        className="dialog-panel chuni-v2-userbox-dialog chuni-v2-userbox-symbol-dialog border-[1px] shadow-none"
         onOpenAutoFocus={(event) => event.preventDefault()}
         overlayClassName="chuni-v2-userbox-dialog-overlay"
       >
-        <DialogTitle className="visually-hidden">{t('ChuniV2.UserBoxPage.SelectItem')}</DialogTitle>
-        <div className="modal-body">
+        <DialogTitle className="sr-only">{t('ChuniV2.UserBoxPage.SelectItem')}</DialogTitle>
+        <div className="dialog-body">
           <div className="p-2 mb-2">
-            <button type="button" className="btn-close shadow-none float-end" aria-label="Close" onClick={onClose} />
-            <h3 className="modal-title">{t('ChuniV2.UserBoxPage.SelectItem')}</h3>
+            <DismissButton type="button" className="float-end" aria-label="Close" onClick={onClose} />
+            <h3 className="dialog-caption">{t('ChuniV2.UserBoxPage.SelectItem')}</h3>
           </div>
           <ChuniV2Pagination
             current={currentPage}
-            listClassName="pagination pagination-sm justify-content-center mb-1"
+            listClassName="pager pager-compact justify-center mb-1"
             pageSize={PAGE_SIZE}
             totalItems={items.length}
             onPageChange={setCurrentPage}
           />
-          <div className="row p-2">
+          <div className="flow-row p-2">
             {pageItems.map((item) => (
               <div
-                className={`item-card col-6 col-sm-4 col-lg-3 text-center my-1${selectedItem === item.id ? ' selected' : ''}`}
+                className={`item-card w-1/2 min-[36rem]:w-1/3 min-[62rem]:w-1/4 text-center my-1${selectedItem === item.id ? ' selected' : ''}`}
                 key={item.id}
                 onClick={() => setSelectedItem(item.id)}
               >
@@ -292,14 +293,14 @@ export function ChuniV2SymbolChatDialog({
           </div>
           <ChuniV2Pagination
             current={currentPage}
-            listClassName="pagination pagination-sm justify-content-center mb-1"
+            listClassName="pager pager-compact justify-center mb-1"
             pageSize={PAGE_SIZE}
             totalItems={items.length}
             onPageChange={setCurrentPage}
           />
-          <button type="button" className="btn btn-sm btn-primary w-100 mt-2" onClick={() => void apply()}>
+          <ActionButton type="button" size="sm" variant="primary" className="w-full mt-2" onClick={() => void apply()}>
             {t('Common.OK')}
-          </button>
+          </ActionButton>
         </div>
       </DialogContent>
     </Dialog>

@@ -1,7 +1,9 @@
+import { ActionButton } from '@/components/shared/Actions';
+import { ArrowRight } from 'lucide-react';
 import { useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowRight } from 'react-bootstrap-icons';
+
 import './HomePage.css';
 import { accountStore } from '@/lib/auth/account';
 import { useStore } from '@/lib/store';
@@ -78,10 +80,10 @@ export function HomePage() {
   }
 
   return (
-    <div className="home-page container-xxl p-0">
-      <div className="pt-3 px-0 px-sm-3">
-        <div className="home-hero row flex-sm-row-reverse justify-content-center">
-          <div className="logo-container col-sm position-relative">
+    <div className="home-page shell-width p-0">
+      <div className="pt-4 px-0 min-[36rem]:px-4">
+        <div className="home-hero flow-row min-[36rem]:flex-row-reverse justify-center">
+          <div className="logo-container min-[36rem]:flex-1 relative">
             <div
               ref={(el) => {
                 logoRefs.current[0] = el;
@@ -116,7 +118,7 @@ export function HomePage() {
               ref={(el) => {
                 logoRefs.current[1] = el;
               }}
-              className="h-100 w-100 position-absolute"
+              className="h-full w-full absolute"
             >
               {logoIsShow && (
                 <img
@@ -128,78 +130,78 @@ export function HomePage() {
               )}
             </div>
           </div>
-          <div className="home-intro col-12 col-sm-6">
-            <div className="text-center text-sm-start mb-0">
-              <h1 className="display-1 fw-semibold">
+          <div className="home-intro w-full min-[36rem]:w-1/2">
+            <div className="text-center min-[36rem]:text-start mb-0">
+              <h1 className="hero-display font-semibold">
                 {isBa ? <img className="ba-home-logo" src={brandLogo} alt="RinNET" width="334" height="199" /> : 'RinNET'}
               </h1>
             </div>
-            <div className="text-center text-sm-start mb-3">
-              <h2 className="lead text-secondary">{t('HomePage.Description')}</h2>
+            <div className="text-center min-[36rem]:text-start mb-4">
+              <h2 className="intro-copy text-subdued">{t('HomePage.Description')}</h2>
             </div>
-            <div className="text-center text-sm-start mb-3">
+            <div className="text-center min-[36rem]:text-start mb-4">
               {account ? (
-                <button className="home-action btn btn-primary col-12 col-sm-auto" onClick={() => navigate('/dashboard')}>
+                <ActionButton variant="primary" className="home-action w-full min-[36rem]:w-auto" onClick={() => navigate('/dashboard')}>
                   {t('HomePage.Dashboard')}
-                  {isBa && <ArrowRight aria-hidden="true" />}
-                </button>
+                  {isBa && <ArrowRight size="1em" aria-hidden="true" />}
+                </ActionButton>
               ) : (
-                <button className="home-action btn btn-primary col-12 col-sm-auto" onClick={() => navigate('/sign-in')}>
+                <ActionButton variant="primary" className="home-action w-full min-[36rem]:w-auto" onClick={() => navigate('/sign-in')}>
                   {t('HomePage.SignIn')}
-                  {isBa && <ArrowRight aria-hidden="true" />}
-                </button>
+                  {isBa && <ArrowRight size="1em" aria-hidden="true" />}
+                </ActionButton>
               )}
             </div>
           </div>
         </div>
         <hr />
-        <div className="home-connect mb-5">
-          <h2 className="mb-3 ps-0 fw-bold">{t('HomePage.Connect')}</h2>
+        <div className="home-connect mb-12">
+          <h2 className="mb-4 ps-0 font-bold">{t('HomePage.Connect')}</h2>
           <p dangerouslySetInnerHTML={{ __html: t('HomePage.EditSegatools') }} />
-          <div className={'card align-middle' + (isBa ? '' : ' bg-body-tertiary')}>
-            <div className="card-body">
+          <div className={'panel align-middle' + (isBa ? '' : ' bg-muted')}>
+            <div className="panel-body">
               <pre className="m-0" style={{ textWrap: 'inherit' }}>
                 <code data-lang="ini">{'[DNS]\n            default = aqua.naominet.live'}</code>
               </pre>
             </div>
           </div>
         </div>
-        <h2 className="mb-3 ps-0 fw-bold">{t('HomePage.SupportedGames')}</h2>
+        <h2 className="mb-4 ps-0 font-bold">{t('HomePage.SupportedGames')}</h2>
         <p>{t('HomePage.SupportedGamesDesc')}</p>
-        <ul className="home-support row mb-5 px-3">
-          <div className="col-12 col-lg-6">
-            <li className="mb-3 ps-0 fw-bold">{t('HomePage.FullSupport')}</li>
+        <ul className="home-support flow-row mb-12 px-4">
+          <div className="w-full min-[62rem]:w-1/2">
+            <li className="mb-4 ps-0 font-bold">{t('HomePage.FullSupport')}</li>
             <p>{t('HomePage.FullSupportDesc')}</p>
-            <ul className="list-group list-group-flush mb-3">
-              <li className="list-group-item game-item">
+            <ul className="item-list inset-list mb-4">
+              <li className="list-entry game-item">
                 O.N.G.E.K.I.
-                <span className="badge bg-primary rounded-pill">Re:Fresh</span>
+                <span className="tag bg-primary rounded-full">Re:Fresh</span>
               </li>
-              <li className="list-group-item game-item">
+              <li className="list-entry game-item">
                 CHUNITHM NEW
-                <span className="badge bg-primary rounded-pill">Verse</span>
+                <span className="tag bg-primary rounded-full">Verse</span>
               </li>
-              <li className="list-group-item game-item">
+              <li className="list-entry game-item">
                 Maimai DX
-                <span className="badge bg-primary rounded-pill">Prism Plus</span>
+                <span className="tag bg-primary rounded-full">Prism Plus</span>
               </li>
             </ul>
           </div>
-          <div className="col-12 col-lg-6">
-            <li className="mb-3 ps-0 fw-bold">{t('HomePage.LimitedSupport')}</li>
+          <div className="w-full min-[62rem]:w-1/2">
+            <li className="mb-4 ps-0 font-bold">{t('HomePage.LimitedSupport')}</li>
             <p>{t('HomePage.LimitedSupportDesc')}</p>
-            <ul className="list-group list-group-flush mb-3">
-              <li className="list-group-item game-item">
+            <ul className="item-list inset-list mb-4">
+              <li className="list-entry game-item">
                 Card Maker
-                <span className="badge bg-primary rounded-pill">1.39</span>
+                <span className="tag bg-primary rounded-full">1.39</span>
               </li>
-              <li className="list-group-item game-item">
+              <li className="list-entry game-item">
                 CHUNITHM
-                <span className="badge bg-primary rounded-pill">Paradise Lost</span>
+                <span className="tag bg-primary rounded-full">Paradise Lost</span>
               </li>
-              <li className="list-group-item game-item">
+              <li className="list-entry game-item">
                 Project DIVA Arcade
-                <span className="badge bg-primary rounded-pill">Future Tone</span>
+                <span className="tag bg-primary rounded-full">Future Tone</span>
               </li>
             </ul>
           </div>

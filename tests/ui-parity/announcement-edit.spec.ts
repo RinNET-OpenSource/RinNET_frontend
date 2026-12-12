@@ -55,7 +55,7 @@ async function settle(page: Page) {
   await page.getByRole('heading', { name: '撰写公告' }).waitFor({ state: 'visible', timeout: 30_000 });
   await expect(page.locator('textarea.announcement-content')).toHaveCount(2);
   await expect(page.locator('select')).toHaveCount(2);
-  await expect(page.locator('.progress.fixed-top')).toHaveCount(0, { timeout: 30_000 });
+  await expect(page.locator(':is(.progress.fixed-top, .loading-line)')).toHaveCount(0, { timeout: 30_000 });
   await page.evaluate(async () => { await document.fonts.ready; window.scrollTo(0, 0); });
 }
 

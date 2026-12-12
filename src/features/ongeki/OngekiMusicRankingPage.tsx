@@ -1,6 +1,7 @@
+import { ChevronDown, ChevronUp, Minus } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ChevronUp, ChevronDown, DashLg } from 'react-bootstrap-icons';
+
 import { api } from '@/lib/api/client';
 import { assetsHost, enableImages } from '@/lib/utils';
 import { padDigits } from '@/lib/format';
@@ -22,7 +23,7 @@ export function OngekiMusicRankingPage() {
     <div className="content">
       <h1 className="page-heading">{t('Ongeki.MusicRankingPage.Title')}</h1>
 
-      <table className="table table-hover">
+      <table className="data-table highlight-rows">
         <colgroup>
           <col style={{ width: '2rem' }} />
           <col style={{ width: 'auto' }} />
@@ -42,8 +43,8 @@ export function OngekiMusicRankingPage() {
                 {i > 2 && <span className="ranking-text">{item.ranking}.</span>}
               </th>
               <td>
-                <div className="row align-items-center g-2">
-                  <div className="col-auto">
+                <div className="flow-row items-center [--gutter:0.5rem]">
+                  <div className="w-auto">
                     {enableImages && (
                       <img
                         className={
@@ -58,17 +59,17 @@ export function OngekiMusicRankingPage() {
                       />
                     )}
                   </div>
-                  <div className={'col text-truncate' + (i <= 2 ? ' fw-bold' : '')}>
+                  <div className={'min-w-0 flex-1 truncate' + (i <= 2 ? ' font-bold' : '')}>
                     {item.music?.name ?? '？？？'}
                   </div>
                 </div>
               </td>
-              <td className="text-nowrap text-end">
-                <div className="d-flex align-items-center justify-content-end gap-2">
+              <td className="truncate text-end">
+                <div className="flex items-center justify-end gap-2">
                   {item.playCount}
-                  {item.state === 1 && <ChevronUp style={{ color: 'deepskyblue' }} />}
-                  {item.state === -1 && <ChevronDown style={{ color: 'red' }} />}
-                  {item.state === 0 && <DashLg />}
+                  {item.state === 1 && <ChevronUp size="1em" style={{ color: 'deepskyblue' }} />}
+                  {item.state === -1 && <ChevronDown size="1em" style={{ color: 'red' }} />}
+                  {item.state === 0 && <Minus size="1em" />}
                 </div>
               </td>
             </tr>

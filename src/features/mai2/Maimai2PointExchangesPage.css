@@ -42,7 +42,7 @@
   font-size: 0.85rem;
 }
 
-.maimai2-point-exchanges-page .badge {
+.maimai2-point-exchanges-page .tag {
   padding: 4px 8px;
   font-weight: 500;
   border-radius: 4px;
@@ -51,25 +51,12 @@
   transition: all 0.2s ease;
 }
 
-.maimai2-point-exchanges-page .pagination {
-  --bs-pagination-bg: #212529;
-  --bs-pagination-border-color: #495057;
-  --bs-pagination-color: #fff;
-  --bs-pagination-hover-bg: #2c3034;
-  --bs-pagination-hover-border-color: #6c757d;
-  --bs-pagination-hover-color: #fff;
-  --bs-pagination-focus-bg: #2c3034;
-  --bs-pagination-focus-color: #fff;
-  --bs-pagination-disabled-bg: #1a1d20;
-  --bs-pagination-disabled-color: #6c757d;
-  --bs-pagination-disabled-border-color: #495057;
-}
 
-.maimai2-point-exchanges-page .page-link {
+.maimai2-point-exchanges-page .pager-control {
   cursor: pointer;
 }
 
-.maimai2-point-exchanges-page .page-item.active .page-link {
+.maimai2-point-exchanges-page .pager-entry.active .pager-control {
   background-color: #0d6efd;
   border-color: #0d6efd;
 }
@@ -85,9 +72,9 @@
 .maimai2-point-exchanges-page .bg-mile { background-color: rgb(202, 57, 0); box-shadow: 0 2px 4px rgba(140, 201, 179, 0.3); }
 .maimai2-point-exchanges-page .bg-kaleidxScopeKey { background: linear-gradient(135deg, #c5a1cf 0%, #a5c8d9 100%); box-shadow: 0 2px 4px rgba(197, 161, 207, 0.3); }
 .maimai2-point-exchanges-page .bg-dxpass { background: linear-gradient(135deg, #ffd93d 0%, #9b59b6 100%); box-shadow: 0 2px 4px rgba(255, 217, 61, 0.25); color: rgba(255, 255, 255, 0.75); }
-.maimai2-point-exchanges-page .bg-secondary { background-color: #9aa5b1; box-shadow: 0 2px 4px rgba(154, 165, 177, 0.3); }
+.maimai2-point-exchanges-page .bg-subdued { background-color: #9aa5b1; box-shadow: 0 2px 4px rgba(154, 165, 177, 0.3); }
 
-.maimai2-point-exchanges-page .badge:hover {
+.maimai2-point-exchanges-page .tag:hover {
   transform: translateY(-1px);
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
   filter: brightness(1.05);
@@ -108,24 +95,23 @@
   outline: 0;
 }
 
-.maimai2-point-exchange-outer-dialog .modal-dialog,
-.maimai2-point-exchange-confirm-dialog .modal-dialog {
+.maimai2-point-exchange-outer-dialog .dialog-frame,
+.maimai2-point-exchange-confirm-dialog .dialog-frame {
   pointer-events: none;
 }
 
-.maimai2-point-exchange-outer-dialog .modal-content,
-.maimai2-point-exchange-confirm-dialog .modal-content {
+.maimai2-point-exchange-outer-dialog .dialog-panel,
+.maimai2-point-exchange-confirm-dialog .dialog-panel {
   pointer-events: auto;
 }
 
-.maimai2-point-exchange-confirm-dialog .modal-header { border-bottom-color: #495057; }
-.maimai2-point-exchange-confirm-dialog .modal-footer {
+.maimai2-point-exchange-confirm-dialog .dialog-heading { border-bottom-color: #495057; }
+.maimai2-point-exchange-confirm-dialog .dialog-actions {
   padding: 0.75rem;
   border-top-color: #495057;
 }
-.maimai2-point-exchange-confirm-dialog .btn-close-white { filter: invert(1) grayscale(100%) brightness(200%); }
 
 @media (max-width: 768px) {
-  .maimai2-point-exchanges-page .card-title { font-size: 1rem; }
+  .maimai2-point-exchanges-page .panel-title { font-size: 1rem; }
   .maimai2-point-exchanges-page .item-details { font-size: 0.75rem; }
 }

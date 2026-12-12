@@ -38,15 +38,15 @@
   gap: 0;
   font-size: 1rem;
   line-height: 1.5;
-  border-radius: var(--bs-border-radius-lg);
+  border-radius: var(--ui-radius-lg);
 }
 
-.chuni-v2-rival-remove-dialog .modal-header {
+.chuni-v2-rival-remove-dialog .dialog-heading {
   padding: 1rem;
-  border-bottom: var(--bs-border-width) solid var(--bs-border-color);
+  border-bottom: var(--ui-border-width) solid var(--ui-border);
 }
 
-.chuni-v2-rival-remove-dialog .modal-body {
+.chuni-v2-rival-remove-dialog .dialog-body {
   padding: 1rem;
   font-size: 1rem;
 }

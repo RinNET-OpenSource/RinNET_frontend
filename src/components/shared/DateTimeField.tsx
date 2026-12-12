@@ -7,7 +7,7 @@ import { useTheme } from '@/lib/theme';
  *
  * Each interface style gets its own control: Animal Island UI ships a themed
  * picker pair, Liquid Glass has its own text field, and the classic theme keeps
- * the browser's native control with the Bootstrap input classes.
+ * the browser's native control.
  */
 interface DateTimeFieldProps {
   /** Value in the native `datetime-local` format, `YYYY-MM-DDTHH:mm`. */
@@ -33,7 +33,7 @@ export function DateTimeField({ value, onChange, disabled, label }: DateTimeFiel
 
   if (family === 'animal-island') {
     return (
-      <div className="d-flex flex-wrap gap-1" role="group" aria-label={label}>
+      <div className="flex flex-wrap gap-1" role="group" aria-label={label}>
         <DatePicker
           size="small"
           value={date || null}
@@ -68,7 +68,7 @@ export function DateTimeField({ value, onChange, disabled, label }: DateTimeFiel
 
   return (
     <input
-      className="form-control form-control-sm"
+      className="field field-compact"
       type="datetime-local"
       value={value}
       disabled={disabled}

@@ -61,9 +61,9 @@ export function OngekiProfilePage() {
 
   return (
     <div className="content ongeki-profile-page">
-      <div className="d-flex flex-column align-items-center">
-        <div className="col-12 col-sm-8 col-md-6 col-lg-7 col-xl-6">
-          <div className="user-data-container p-0 m-3 mb-0">
+      <div className="flex flex-col items-center">
+        <div className="w-full min-[36rem]:w-2/3 md:w-1/2 min-[62rem]:w-7/12 min-[75rem]:w-1/2">
+          <div className="user-data-container p-0 m-4 mb-0">
             <div
               className="trophy-bg"
               style={{
@@ -174,7 +174,7 @@ export function OngekiProfilePage() {
                     alt=""
                   />
                   {Number.isFinite(profile.highestRating) && (
-                    <div className="rating-highest text-nowrap">
+                    <div className="rating-highest truncate">
                       (Max: {(profile.highestRating / 100).toFixed(2)})
                     </div>
                   )}
@@ -269,7 +269,7 @@ export function OngekiProfilePage() {
               className="chara-back"
               style={{ backgroundImage: `url(${assetsHost}assets/ongeki/back_character.webp)` }}
             />
-            <table className="profile-table table table-borderless m-0">
+            <table className="profile-table data-table plain-table m-0">
               <tbody>
                 <tr>
                   <th>{t('Ongeki.ProfilePage.TotalPlayCount')}</th>

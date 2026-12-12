@@ -211,14 +211,14 @@ export function OngekiCardItem({
   const totalStars = item.cardInfo?.rarity === 'N' ? 11 : 5;
 
   return (
-    <div className="card-rotator w-100">
+    <div className="card-rotator w-full">
       {item?.cardId === 0 && (
         <div
-          className="card-container user-select-none grayscale"
+          className="card-container select-none grayscale"
           style={{ backgroundImage: `url(${assetsHost}assets/ongeki/card-bg/UI_Card_BG_N_00.webp)` }}
         >
           <div
-            className="w-100 h-100 card-none"
+            className="w-full h-full card-none"
             style={{
               backgroundImage: `url(${assetsHost}assets/ongeki/card-chara-p/UI_Card_Chara_100001_P.webp)`,
             }}
@@ -227,15 +227,15 @@ export function OngekiCardItem({
       )}
       {item?.cardId !== 0 && !item?.cardInfo && (
         <div
-          className="card-container user-select-none grayscale"
+          className="card-container select-none grayscale"
           style={{ backgroundImage: getCardBackground(item, holo) }}
         >
-          <div className="w-100 h-100 d-flex align-items-center justify-content-center" />
+          <div className="w-full h-full flex items-center justify-center" />
         </div>
       )}
       {item?.cardInfo && (
         <div
-          className="card-container user-select-none"
+          className="card-container select-none"
           style={{ backgroundImage: getCardBackground(item, holo) }}
         >
           {showElements && (item.cardInfo.rarity === 'N' || item.cardInfo.rarity === 'R') && (
@@ -243,7 +243,7 @@ export function OngekiCardItem({
           )}
           <div className="card-chara" style={{ backgroundImage: getChara(item) }} />
           {holo && (
-            <div style={holoSheetStyle1} className="position-absolute w-100 h-100">
+            <div style={holoSheetStyle1} className="absolute w-full h-full">
               <div
                 className="card-holo-bg"
                 style={{ WebkitMaskImage: getHoloBGMask(item, showElements), maskImage: getHoloBGMask(item, showElements) }}
@@ -258,7 +258,7 @@ export function OngekiCardItem({
             <div className="card-frame" style={{ backgroundImage: getFrame(item) }} />
           )}
           {holo && (
-            <div style={holoSheetStyle2} className="position-absolute w-100 h-100">
+            <div style={holoSheetStyle2} className="absolute w-full h-full">
               {!(item.cardInfo.rarity === 'N' || item.cardInfo.rarity === 'R') && (
                 <div className="card-frame" style={{ backgroundImage: getHoloFrame(item) }} />
               )}
@@ -273,7 +273,7 @@ export function OngekiCardItem({
             </div>
           )}
           {showElements && (
-            <div className="position-absolute w-100 h-100">
+            <div className="absolute w-full h-full">
               <div>
                 {ATTR_IMG[item.cardInfo.attribute] && (
                   <img className="card-attribute" src={assetsHost + `assets/ongeki/gameUi/${ATTR_IMG[item.cardInfo.attribute]}.webp`} alt="" />

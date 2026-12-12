@@ -1,3 +1,4 @@
+import { ActionButton } from '@/components/shared/Actions';
 import { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -217,34 +218,34 @@ export function SignUpPage() {
   }
 
   return (
-    <div className="d-flex justify-content-center">
-      <div className="card authorization-card col-12 mb-5">
-        <div className="pt-2 pt-lg-4 px-3 px-sm-5 mb-3">
-          <div className="mb-4">
-            <div className="fs-1 fw-bold">RinNET</div>
-            <div className="fs-5 fw-bold">{t('SignUpPage.Title')}</div>
+    <div className="flex justify-center">
+      <div className="panel authorization-card w-full mb-12">
+        <div className="pt-2 min-[62rem]:pt-6 px-4 min-[36rem]:px-12 mb-4">
+          <div className="mb-6">
+            <div className="text-[clamp(1.75rem,3.4vw,2.5rem)] font-bold">RinNET</div>
+            <div className="text-xl font-bold">{t('SignUpPage.Title')}</div>
           </div>
           {type && token && (
-            <div className="callout callout-info py-3" role="alert">
+            <div className="callout callout-info py-4" role="alert">
               {t('SignUpPage.BindTip', { type: tokenTypes.get(type) })}
             </div>
           )}
           <form onSubmit={(e) => void onSubmit(e)}>
-            <div className="d-grid gap-1 small fw-bold mb-3">
-              <div className="position-relative">
-                <label htmlFor="name" className="form-label small">
+            <div className="grid gap-1 fine-print font-bold mb-4">
+              <div className="relative">
+                <label htmlFor="name" className="field-label fine-print">
                   {t('SignUpPage.Nickname')}
                 </label>
                 <input
                   type="text"
-                  className={'form-control form-control-sm' + (touched.name && !nameValid ? ' is-invalid' : '')}
+                  className={'field field-compact' + (touched.name && !nameValid ? ' has-error' : '')}
                   id="name"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   onBlur={() => touch('name')}
                 />
                 {touched.name && !nameValid && (
-                  <div className="invalid-tooltip d-block">
+                  <div className="field-error-popup block">
                     {!name ? (
                       <div>{t('SignUpPage.NicknameErrors.Required')}</div>
                     ) : name.length < 4 ? (
@@ -257,20 +258,20 @@ export function SignUpPage() {
               </div>
 
               <div>
-                <label htmlFor="userName" className="form-label small">
+                <label htmlFor="userName" className="field-label fine-print">
                   {t('SignUpPage.Username')}
                 </label>
-                <div className="input-group input-group-sm has-validation">
+                <div className="field-group field-group-compact">
                   <input
                     type="text"
-                    className={'form-control form-control-sm' + (touched.username && !usernameValid ? ' is-invalid' : '')}
+                    className={'field field-compact' + (touched.username && !usernameValid ? ' has-error' : '')}
                     id="userName"
                     value={username}
                     onChange={(e) => setUsername(e.target.value)}
                     onBlur={() => touch('username')}
                   />
                   {touched.username && !usernameValid && (
-                    <div className="invalid-tooltip d-block">
+                    <div className="field-error-popup block">
                       {!username ? (
                         <div>{t('SignUpPage.UsernameErrors.Required')}</div>
                       ) : username.length < 3 ? (
@@ -282,20 +283,20 @@ export function SignUpPage() {
                       )}
                     </div>
                   )}
-                  <button className="input-group-btn btn btn-primary" type="button" onClick={() => void doCheckUsername()}>
+                  <ActionButton variant="primary" className="auth-field-action" type="button" onClick={() => void doCheckUsername()}>
                     {t('SignUpPage.Check')}
-                  </button>
+                  </ActionButton>
                 </div>
               </div>
 
               <div>
-                <label htmlFor="email" className="form-label small">
+                <label htmlFor="email" className="field-label fine-print">
                   {t('SignUpPage.EmailAddress')}
                 </label>
-                <div className="input-group input-group-sm has-validation">
+                <div className="field-group field-group-compact">
                   <input
                     type="email"
-                    className={'form-control form-control-sm' + (touched.email && !emailValid ? ' is-invalid' : '')}
+                    className={'field field-compact' + (touched.email && !emailValid ? ' has-error' : '')}
                     id="email"
                     value={email}
                     disabled={emailLocked}
@@ -303,7 +304,7 @@ export function SignUpPage() {
                     onBlur={() => touch('email')}
                   />
                   {touched.email && !emailValid && (
-                    <div className="invalid-tooltip d-block">
+                    <div className="field-error-popup block">
                       {!email ? (
                         <div>{t('SignUpPage.EmailErrors.Required')}</div>
                       ) : email.length > 40 ? (
@@ -313,20 +314,20 @@ export function SignUpPage() {
                       )}
                     </div>
                   )}
-                  <button className="input-group-btn btn btn-primary" type="button" disabled={emailLocked} onClick={() => void doCheckEmail()}>
+                  <ActionButton variant="primary" className="auth-field-action" type="button" disabled={emailLocked} onClick={() => void doCheckEmail()}>
                     {t('SignUpPage.Check')}
-                  </button>
+                  </ActionButton>
                 </div>
               </div>
 
               <div>
-                <label htmlFor="verifyCode" className="form-label small">
+                <label htmlFor="verifyCode" className="field-label fine-print">
                   {t('SignUpPage.VerificationCode')}
                 </label>
-                <div className="input-group input-group-sm has-validation">
+                <div className="field-group field-group-compact">
                   <input
                     type="text"
-                    className={'form-control form-control-sm' + (touched.verifyCode && !codeValid ? ' is-invalid' : '')}
+                    className={'field field-compact' + (touched.verifyCode && !codeValid ? ' has-error' : '')}
                     id="verifyCode"
                     value={verifyCode}
                     maxLength={8}
@@ -334,31 +335,31 @@ export function SignUpPage() {
                     onBlur={() => touch('verifyCode')}
                   />
                   {touched.verifyCode && !codeValid && (
-                    <div className="invalid-tooltip d-block">
+                    <div className="field-error-popup block">
                       <div>{t('SignUpPage.VerificationCodeErrors.Length')}</div>
                     </div>
                   )}
-                  <button className="input-group-btn btn btn-primary" type="button" onClick={() => void sendCode()} disabled={cooldown > 0}>
+                  <ActionButton variant="primary" className="auth-field-action" type="button" onClick={() => void sendCode()} disabled={cooldown > 0}>
                     {cooldown > 0 ? cooldown : t('SignUpPage.Send')}
-                  </button>
+                  </ActionButton>
                 </div>
               </div>
 
               <div>
-                <label htmlFor="password" className="form-label small">
+                <label htmlFor="password" className="field-label fine-print">
                   {t('SignUpPage.Password')}
                 </label>
-                <div className="input-group input-group-sm has-validation">
+                <div className="field-group field-group-compact">
                   <input
                     type="password"
-                    className={'form-control form-control-sm' + (touched.password && !passwordValid ? ' is-invalid' : '')}
+                    className={'field field-compact' + (touched.password && !passwordValid ? ' has-error' : '')}
                     id="password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     onBlur={() => touch('password')}
                   />
                   {touched.password && !passwordValid && (
-                    <div className="invalid-tooltip d-block">
+                    <div className="field-error-popup block">
                       {!password ? (
                         <div>{t('SignUpPage.PasswordErrors.Required')}</div>
                       ) : password.length < 8 ? (
@@ -371,15 +372,15 @@ export function SignUpPage() {
                 </div>
               </div>
               <div>
-                <label htmlFor="confirmPassword" className="form-label small">
+                <label htmlFor="confirmPassword" className="field-label fine-print">
                   {t('SignUpPage.ConfirmPassword')}
                 </label>
-                <div className="input-group input-group-sm has-validation">
+                <div className="field-group field-group-compact">
                   <input
                     type="password"
                     className={
-                      'form-control form-control-sm' +
-                      (touched.confirmPassword && confirmPassword !== password && passwordValid ? ' is-invalid' : '')
+                      'field field-compact' +
+                      (touched.confirmPassword && confirmPassword !== password && passwordValid ? ' has-error' : '')
                     }
                     id="confirmPassword"
                     value={confirmPassword}
@@ -387,7 +388,7 @@ export function SignUpPage() {
                     onBlur={() => touch('confirmPassword')}
                   />
                   {touched.confirmPassword && confirmPassword !== password && passwordValid && (
-                    <div className="invalid-tooltip d-block">
+                    <div className="field-error-popup block">
                       <div>{t('SignUpPage.PasswordErrors.Confirm')}</div>
                     </div>
                   )}
@@ -395,61 +396,61 @@ export function SignUpPage() {
               </div>
 
               {eulaLoading ? (
-                <div className="alert alert-secondary py-2 my-2 fw-normal" role="status">
+                <div className="notice notice-secondary py-2 my-2 font-normal" role="status">
                   正在加载最终用户许可协议…
                 </div>
               ) : eulaLoadError ? (
-                <div className="alert alert-danger py-2 my-2 fw-normal" role="alert">
+                <div className="notice notice-danger py-2 my-2 font-normal" role="alert">
                   <div>无法加载最终用户许可协议，暂时无法注册。</div>
-                  <button className="btn btn-sm btn-outline-danger mt-2" type="button" onClick={() => void loadEula()}>
+                  <ActionButton size="sm" variant="outline-danger" className="mt-2" type="button" onClick={() => void loadEula()}>
                     重新加载
-                  </button>
+                  </ActionButton>
                 </div>
               ) : eula ? (
-                <div className="border rounded p-2 my-2 fw-normal">
-                  <div className="fw-bold">{eula.title}（版本 {eula.version}）</div>
+                <div className="border rounded-md p-2 my-2 font-normal">
+                  <div className="font-bold">{eula.title}（版本 {eula.version}）</div>
                   <details className="my-2">
                     <summary className="text-primary">查看协议正文</summary>
-                    <article className="p-2 small" dangerouslySetInnerHTML={{ __html: eulaHtml }} />
+                    <article className="p-2 fine-print" dangerouslySetInnerHTML={{ __html: eulaHtml }} />
                   </details>
-                  <label className="form-check">
+                  <label className="check-row">
                     <input
-                      className="form-check-input"
+                      className="check-input"
                       type="checkbox"
                       checked={acceptEula}
                       onChange={(e) => setAcceptEula(e.target.checked)}
                     />
-                    <span className="form-check-label">我已阅读并同意当前版本的最终用户许可协议</span>
+                    <span className="check-label">我已阅读并同意当前版本的最终用户许可协议</span>
                   </label>
                 </div>
               ) : null}
-              <button
+              <ActionButton
                 type="submit"
-                className="btn btn-primary btn-sm my-2"
+                variant="primary" size="sm" className="my-2"
                 disabled={eulaLoading || eulaLoadError || submitting}
               >
                 {t('SignUpPage.SignUp')}
-              </button>
-              <div className="fw-normal d-flex align-items-center justify-content-center">
+              </ActionButton>
+              <div className="font-normal flex items-center justify-center">
                 {t('SignUpPage.SignInTip')}
-                <button type="button" className="btn btn-link btn-sm text-decoration-none p-0" onClick={navigateToSignIn}>
+                <ActionButton type="button" variant="link" size="sm" className="no-underline p-0" onClick={navigateToSignIn}>
                   {t('SignUpPage.SignIn')}
-                </button>
+                </ActionButton>
               </div>
               {(!type || !token) && (
                 <>
-                  <div className="row justify-content-center align-items-center m-0 mb-2">
-                    <hr className="col m-0" />
-                    <div className="col-auto">{t('SignInPage.Or')}</div>
-                    <hr className="col m-0" />
+                  <div className="flow-row justify-center items-center m-0 mb-2">
+                    <hr className="min-w-0 flex-1 m-0" />
+                    <div className="w-auto">{t('SignInPage.Or')}</div>
+                    <hr className="min-w-0 flex-1 m-0" />
                   </div>
                   {providers.map((provider) => (
-                    <button type="button" key={provider} className="btn btn-theme" onClick={() => getSignInUrl(provider)}>
+                    <ActionButton type="button" key={provider} variant="neutral" onClick={() => getSignInUrl(provider)}>
                       <svg className="oauth-icon" viewBox="0 0 16 16">
                         <use href={`assets/${provider}.svg#icon`} />
                       </svg>
                       {t('OAuth.ContinueWith', { type: tokenTypes.get(provider) })}
-                    </button>
+                    </ActionButton>
                   ))}
                 </>
               )}

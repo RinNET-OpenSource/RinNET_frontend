@@ -1,3 +1,5 @@
+import { ActionButton } from '@/components/shared/Actions';
+import { CircleCheck, Gift, Inbox, NotebookText, RefreshCw } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { api } from '@/lib/api/client';
@@ -148,9 +150,9 @@ export function Maimai2ServerMissionsPage() {
             </div>
           </div>
           <div className="points-actions">
-            <button className="btn btn-primary btn-sm" onClick={() => setExchangeOpen(true)}>
-              <i className="bi bi-gift" />兑换
-            </button>
+            <ActionButton variant="primary" size="sm" onClick={() => setExchangeOpen(true)}>
+              <Gift size="1em" />兑换
+            </ActionButton>
           </div>
         </div>
 
@@ -158,20 +160,20 @@ export function Maimai2ServerMissionsPage() {
           <div className="missions-section">
             <div className="section-header">
               <h3>任务列表</h3>
-              <div className="form-check form-switch hide-completed-toggle">
+              <div className="check-row switch-row hide-completed-toggle">
                 <input
-                  className="form-check-input"
+                  className="check-input"
                   type="checkbox"
                   role="switch"
                   id="hideCompleted"
                   checked={hideCompleted}
                   onChange={(event) => setHideCompleted(event.target.checked)}
                 />
-                <label className="form-check-label" htmlFor="hideCompleted">隐藏已完成任务</label>
+                <label className="check-label" htmlFor="hideCompleted">隐藏已完成任务</label>
               </div>
-              <button className="btn btn-sm btn-outline-primary" onClick={() => void loadMissions(aimeId)}>
-                <i className="bi bi-arrow-repeat" /> 刷新
-              </button>
+              <ActionButton size="sm" variant="outline-primary" onClick={() => void loadMissions(aimeId)}>
+                <RefreshCw size="1em" /> 刷新
+              </ActionButton>
             </div>
 
             {missions.length > 0 ? (
@@ -186,7 +188,7 @@ export function Maimai2ServerMissionsPage() {
                       <div className="mission-header">
                         <div className="mission-title-wrapper">
                           {completed && (
-                            <span className="completed-tag"><i className="bi bi-check-circle-fill" /> 已完成</span>
+                            <span className="completed-tag"><CircleCheck size="1em" /> 已完成</span>
                           )}
                           <h4 className="mission-title">{mission.missionTitle}</h4>
                         </div>
@@ -210,9 +212,9 @@ export function Maimai2ServerMissionsPage() {
                                 <div className="condition-desc">{condition.description}</div>
                                 <div className="progress-container">
                                   <div className="progress-wrapper">
-                                    <div className="progress">
+                                    <div className="meter-track">
                                       <div
-                                        className={`progress-bar ${condition.isDone ? 'bg-success' : 'bg-warning'}`}
+                                        className={`meter-fill ${condition.isDone ? 'bg-success' : 'bg-warning'}`}
                                         style={{ width: `${(condition.current / condition.total) * 100}%` }}
                                         aria-valuenow={condition.current}
                                         aria-valuemax={condition.total}
@@ -240,7 +242,7 @@ export function Maimai2ServerMissionsPage() {
                 })}
               </div>
             ) : (
-              <div className="empty-state"><i className="bi bi-inbox" /><p>暂无可用任务</p></div>
+              <div className="empty-state"><Inbox size="1em" /><p>暂无可用任务</p></div>
             )}
           </div>
 
@@ -249,22 +251,22 @@ export function Maimai2ServerMissionsPage() {
               <h3>任务点数变更记录</h3>
               <div className="changelog-controls">
                 <span className="total-count">共 {pointLogTotal} 条记录</span>
-                <button className="btn btn-sm btn-outline-primary" onClick={() => void loadPoints(aimeId, pointLogPage)}>
-                  <i className="bi bi-arrow-repeat" /> 刷新
-                </button>
+                <ActionButton size="sm" variant="outline-primary" onClick={() => void loadPoints(aimeId, pointLogPage)}>
+                  <RefreshCw size="1em" /> 刷新
+                </ActionButton>
               </div>
             </div>
             {pointLogs[0] && <div className="points-summary" />}
             {pointLogs.length > 0 ? (
               <div className="changelog-table-container">
-                <table className="table table-hover">
+                <table className="data-table highlight-rows">
                   <thead><tr><th>时间</th><th>原因</th><th>变更数量</th></tr></thead>
                   <tbody>
                     {pointLogs.map((log, index) => (
                       <tr key={`${log.recordDate}-${index}`}>
                         <td>{formatDateTime(log.recordDate)}</td>
                         <td>{log.reason}</td>
-                        <td className={log.changedAmount > 0 ? 'text-success' : log.changedAmount < 0 ? 'text-danger' : ''}>
+                        <td className={log.changedAmount > 0 ? 'text-success' : log.changedAmount < 0 ? 'text-destructive' : ''}>
                           {log.changedAmount > 0 && <span>+</span>}{log.changedAmount}
                         </td>
                       </tr>
@@ -273,21 +275,21 @@ export function Maimai2ServerMissionsPage() {
                 </table>
               </div>
             ) : (
-              <div className="empty-state"><i className="bi bi-journal-text" /><p>暂无变更记录</p></div>
+              <div className="empty-state"><NotebookText size="1em" /><p>暂无变更记录</p></div>
             )}
 
             {pointLogTotal > PAGE_SIZE && (
               <div className="pagination-container">
                 <nav aria-label="变更记录分页">
-                  <ul className="pagination justify-content-center">
-                    <li className={`page-item${pointLogPage === 0 ? ' disabled' : ''}`}>
-                      <a className="page-link" onClick={() => pointLogPage > 0 && void loadPoints(aimeId, pointLogPage - 1)}>上一页</a>
+                  <ul className="pager justify-center">
+                    <li className={`pager-entry${pointLogPage === 0 ? ' disabled' : ''}`}>
+                      <button type="button" className="pager-control" disabled={pointLogPage === 0} onClick={() => void loadPoints(aimeId, pointLogPage - 1)}>上一页</button>
                     </li>
-                    <li className="page-item active">
-                      <span className="page-link">第 {pointLogPage + 1} 页 / 共 {totalPages} 页</span>
+                    <li className="pager-entry active">
+                      <span className="pager-control">第 {pointLogPage + 1} 页 / 共 {totalPages} 页</span>
                     </li>
-                    <li className={`page-item${pointLogPage >= totalPages - 1 ? ' disabled' : ''}`}>
-                      <a className="page-link" onClick={() => pointLogPage < totalPages - 1 && void loadPoints(aimeId, pointLogPage + 1)}>下一页</a>
+                    <li className={`pager-entry${pointLogPage >= totalPages - 1 ? ' disabled' : ''}`}>
+                      <button type="button" className="pager-control" disabled={pointLogPage >= totalPages - 1} onClick={() => void loadPoints(aimeId, pointLogPage + 1)}>下一页</button>
                     </li>
                   </ul>
                 </nav>

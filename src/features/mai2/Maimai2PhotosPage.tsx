@@ -54,17 +54,17 @@ export function Maimai2PhotosPage() {
       />
 
       {loaded && photos.length === 0 && (
-        <div className="alert alert-info">{t('Maimai2.PhotosPage.NotOwned')}</div>
+        <div className="notice notice-info">{t('Maimai2.PhotosPage.NotOwned')}</div>
       )}
 
-      <div className="container">
-        <div className="row mb-4 g-2">
+      <div className="page-width">
+        <div className="flow-row mb-6 [--gutter:0.5rem]">
           {photos.map((item) => (
-            <div className="col-12 col-xl-6" key={`${item.playlogId}-${item.trackNo}`}>
-              <div className="card">
-                <img src={item.fileName} className="card-img-top" alt="右键して遊戏の写真を保存する" />
-                <div className="card-footer">
-                  <div className="d-flex justify-content-between">
+            <div className="w-full min-[75rem]:w-1/2" key={`${item.playlogId}-${item.trackNo}`}>
+              <div className="panel">
+                <img src={item.fileName} className="panel-cover" alt="右键して遊戏の写真を保存する" />
+                <div className="panel-footer">
+                  <div className="flex justify-between">
                     <div>{String(item.uploadDate)}</div>
                     <span className="no-wrap">TRACK {item.trackNo}</span>
                   </div>

@@ -4,7 +4,7 @@ import { assetsHost } from '@/lib/utils';
 /** 等价旧版 not-found.component */
 export function NotFoundPage() {
   return (
-    <div className="not-found position-relative">
+    <div className="not-found relative">
       <img className="not-found-img cannot-drag" src="/assets/not_found.webp" alt="" />
       <div className="turtle">
         <img

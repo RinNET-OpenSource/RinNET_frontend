@@ -124,7 +124,7 @@ test('renders the KOP leaderboard and switches editions', async ({ page }) => {
   await expect(page.locator('#kop-tournament-select')).toBeVisible();
   await expect(page.locator('#kop-tournament-select option')).toHaveCount(2);
   await page.selectOption('#kop-tournament-select', String(previousTournament.tournamentId));
-  await expect(page.locator('.kop-ranking-page .card')).toContainText('没有正在进行的排名。');
+  await expect(page.locator('.kop-ranking-page .panel')).toContainText('没有正在进行的排名。');
   expect(rankingTournamentIds).toContain(previousTournament.tournamentId);
 });
 
@@ -148,5 +148,5 @@ test('KOP page shows the empty-edition state', async ({ page }) => {
   await page.route('**/api/game/maimai2/kop/current', (route) => route.fulfill({ json: null }));
   await page.goto('/mai2/kop');
 
-  await expect(page.locator('.kop-ranking-page .card')).toContainText('当前没有配置 KOP 届次。');
+  await expect(page.locator('.kop-ranking-page .panel')).toContainText('当前没有配置 KOP 届次。');
 });

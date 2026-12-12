@@ -1,15 +1,9 @@
+import { ActionButton, DismissButton } from '@/components/shared/Actions';
+import { Clipboard, Eye, EyeOff, Info, SquarePlus, TriangleAlert } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { SHA256, enc } from 'crypto-js';
-import {
-  ExclamationTriangleFill,
-  InfoCircleFill,
-  Eye,
-  EyeSlash,
-  Clipboard,
-  PlusSquareDotted,
-} from 'react-bootstrap-icons';
-import { BModal } from '@/components/shared/BModal';
+import { AppDialog } from '@/components/shared/AppDialog';
 import { api } from '@/lib/api/client';
 import { notice } from '@/lib/message';
 import { StatusCode } from '@/lib/models';
@@ -334,11 +328,11 @@ export function KeychipPage() {
 
   const eyeControls = (keychip: UiKeychip) => (
     <>
-      <div className="ms-2 p-0 user-select-none cursor-pointer d-flex align-items-center" onClick={() => toggleHidden(keychip)}>
-        {hiddenMap[keychip.id] ?? true ? <Eye /> : <EyeSlash />}
+      <div className="ms-2 p-0 select-none cursor-pointer flex items-center" onClick={() => toggleHidden(keychip)}>
+        {hiddenMap[keychip.id] ?? true ? <Eye size="1em" /> : <EyeOff size="1em" />}
       </div>
-      <div className="ms-2 p-0 user-select-none cursor-pointer d-flex align-items-center" onClick={() => copyKeychip(keychip)}>
-        <Clipboard />
+      <div className="ms-2 p-0 select-none cursor-pointer flex items-center" onClick={() => copyKeychip(keychip)}>
+        <Clipboard size="1em" />
       </div>
     </>
   );
@@ -347,13 +341,13 @@ export function KeychipPage() {
     <article className="game-version-panel" key={version.game}>
       <div className="game-version-heading">
         <strong>{t('KeychipPage.GameVersions.' + version.game)}</strong>
-        <button
+        <ActionButton
           type="button"
-          className="btn btn-sm btn-outline-primary game-version-edit"
+          size="sm" variant="outline-primary" className="game-version-edit"
           onClick={() => openGameVersionEditor(keychip, version)}
         >
           {t('KeychipPage.GameVersions.Edit')}
-        </button>
+        </ActionButton>
       </div>
       <div className="game-version-effective-label game-version-label">
         {t('KeychipPage.GameVersions.Effective')}
@@ -361,7 +355,7 @@ export function KeychipPage() {
       <div className="game-version-values">
         <div className="game-version-row">
           <span className="game-version-label">{t('KeychipPage.GameVersions.ROM')}</span>
-          <span className="game-version-value font-monospace">{version.effective.romVersion}</span>
+          <span className="game-version-value font-mono">{version.effective.romVersion}</span>
           {version.source.romVersion !== version.source.dataVersion && (
             <span className="game-version-source-per-value">
               {t(sourceKey(version.source.romVersion))}
@@ -370,7 +364,7 @@ export function KeychipPage() {
         </div>
         <div className="game-version-row">
           <span className="game-version-label">{t('KeychipPage.GameVersions.Data')}</span>
-          <span className="game-version-value font-monospace">{version.effective.dataVersion}</span>
+          <span className="game-version-value font-mono">{version.effective.dataVersion}</span>
           {version.source.romVersion !== version.source.dataVersion && (
             <span className="game-version-source-per-value">
               {t(sourceKey(version.source.dataVersion))}
@@ -397,26 +391,26 @@ export function KeychipPage() {
           <code data-lang="ini">{'[keychip]\n  id=XXXX-XXXXXXXXXXX'}</code>
         </pre>
       </div>
-      <div className="hstack alert alert-danger" role="alert">
-        <ExclamationTriangleFill className="me-2" />
+      <div className="inline-row notice notice-danger" role="alert">
+        <TriangleAlert size="1em" className="me-2" />
         <div>{t('KeychipPage.Warning2')}</div>
       </div>
-      <div className="hstack alert alert-info" role="alert">
-        <InfoCircleFill className="me-2" />
+      <div className="inline-row notice notice-info" role="alert">
+        <Info size="1em" className="me-2" />
         <div>{t('KeychipPage.Warning1')}</div>
       </div>
-      <h2 className="mb-3 mt-4">{t('KeychipPage.MyKeychips')}</h2>
-      <div className="hstack alert alert-warning" role="alert">
-        <ExclamationTriangleFill className="me-2" />
+      <h2 className="mb-4 mt-6">{t('KeychipPage.MyKeychips')}</h2>
+      <div className="inline-row notice notice-warning" role="alert">
+        <TriangleAlert size="1em" className="me-2" />
         <div>{t('KeychipPage.Warning3')}</div>
       </div>
 
       {keychipLoaded && (
-        <div className="row px-2 mb-3">
+        <div className="flow-row px-2 mb-4">
           {keychips.map((keychip) => (
-            <div className="col-lg-6 p-1" key={keychip.id}>
-              <div className="card">
-                <div className="card-header keychip-card-header">
+            <div className="min-[62rem]:w-1/2 p-1" key={keychip.id}>
+              <div className="panel">
+                <div className="panel-header keychip-card-header">
                   <div className="keychip-card-title">
                     <span>
                       {keychip.id}
@@ -425,24 +419,24 @@ export function KeychipPage() {
                     </span>
                   </div>
                   {keychip.whiteListed && (
-                    <span className="badge text-bg-primary ms-2">{t('KeychipPage.Whitelisted')}</span>
+                    <span className="tag tone-primary ms-2">{t('KeychipPage.Whitelisted')}</span>
                   )}
                   <div className="ms-auto">
-                    <button className="btn btn-close" onClick={() => setRemoving(keychip)} />
+                    <DismissButton onClick={() => setRemoving(keychip)} />
                   </div>
                 </div>
-                <div className="card-body">
-                  <div className="mb-2 fw-bold">
+                <div className="panel-body">
+                  <div className="mb-2 font-bold">
                     {t('KeychipPage.KeychipId')}
                     {t('Common.Colon')}
                   </div>
-                  <div className="hstack mb-2">
-                    <div className="font-monospace">{idDisplay(keychip)}</div>
+                  <div className="inline-row mb-2">
+                    <div className="font-mono">{idDisplay(keychip)}</div>
                     {eyeControls(keychip)}
                   </div>
                   <div>
                     <a
-                      className="card-link cursor-pointer"
+                      className="text-primary cursor-pointer"
                       onClick={() => {
                         setRenameInput(keychip.placeName);
                         setRenaming(keychip);
@@ -452,7 +446,7 @@ export function KeychipPage() {
                     </a>
                   </div>
                   {!!keychip.gameVersions?.length && (
-                    <section className="game-versions mt-3" aria-label={t('KeychipPage.GameVersions.title')}>
+                    <section className="game-versions mt-4" aria-label={t('KeychipPage.GameVersions.title')}>
                       <h3 className="game-versions-title">{t('KeychipPage.GameVersions.title')}</h3>
                       <div className="game-version-grid">
                         {keychip.gameVersions.map((version) => gameVersionPanel(keychip, version))}
@@ -463,10 +457,10 @@ export function KeychipPage() {
               </div>
             </div>
           ))}
-          <div className="col p-1">
-            <div className="card h-100 card-btn" onClick={genKeychip}>
-              <div className="card-body d-flex justify-content-center align-items-center fs-4 text-secondary user-select-none">
-                <PlusSquareDotted className="me-2" />
+          <div className="min-w-0 flex-1 p-1">
+            <div className="panel h-full interactive-panel" onClick={genKeychip}>
+              <div className="panel-body flex justify-center items-center text-2xl text-subdued select-none">
+                <SquarePlus size="1em" className="me-2" />
                 <div>{t('KeychipPage.Generate')}</div>
               </div>
             </div>
@@ -478,51 +472,51 @@ export function KeychipPage() {
         <h5>{t('KeychipPage.WhitelistTipHeader')}</h5>
         <p className="m-0" dangerouslySetInnerHTML={{ __html: t('KeychipPage.WhitelistTipContent') }} />
       </div>
-      <h2 className="mb-3 mt-4">{t('KeychipPage.TrustedKeychips')}</h2>
-      <div className="hstack alert alert-warning" role="alert">
-        <ExclamationTriangleFill className="me-2" />
+      <h2 className="mb-4 mt-6">{t('KeychipPage.TrustedKeychips')}</h2>
+      <div className="inline-row notice notice-warning" role="alert">
+        <TriangleAlert size="1em" className="me-2" />
         <div>{t('KeychipPage.Warning4')}</div>
       </div>
 
       {trustKeychipLoaded && (
-        <div className="row px-2 mb-3">
+        <div className="flow-row px-2 mb-4">
           {trustKeychips.map((keychip) => (
-            <div className="col-lg-6 p-1" key={keychip.id}>
-              <div className="card trusted-keychip-card">
-                <div className="card-header keychip-card-header">
+            <div className="min-[62rem]:w-1/2 p-1" key={keychip.id}>
+              <div className="panel trusted-keychip-card">
+                <div className="panel-header keychip-card-header">
                   <div className="keychip-card-title">
                     {keychip.id}
                     {t('Common.Colon')}
                     {keychip.placeName}
                   </div>
                   <div className="ms-auto">
-                    <button className="btn btn-close" onClick={() => setUntrusting(keychip)} />
+                    <DismissButton onClick={() => setUntrusting(keychip)} />
                   </div>
                 </div>
-                <div className="card-body">
-                  <div className="mb-2 fw-bold">
+                <div className="panel-body">
+                  <div className="mb-2 font-bold">
                     {t('KeychipPage.KeychipId')}
                     {t('Common.Colon')}
                   </div>
-                  <div className="mb-3 hstack align-items-center">
-                    <div className="font-monospace align-middle">{idDisplay(keychip)}</div>
+                  <div className="mb-4 inline-row">
+                    <div className="font-mono align-middle">{idDisplay(keychip)}</div>
                     {eyeControls(keychip)}
                   </div>
-                  <div className="mb-2 fw-bold">
+                  <div className="mb-2 font-bold">
                     {t('KeychipPage.Owner')}
                     {t('Common.Colon')}
                   </div>
-                  <div className="hstack align-items-center">
-                    <div className="font-monospace align-middle">{keychip.user.name}</div>
+                  <div className="inline-row">
+                    <div className="font-mono align-middle">{keychip.user.name}</div>
                   </div>
                 </div>
               </div>
             </div>
           ))}
-          <div className="col p-1">
-            <div className="card h-100 card-btn" onClick={() => setTrustModalOpen(true)}>
-              <div className="card-body d-flex justify-content-center align-items-center fs-4 text-secondary user-select-none">
-                <PlusSquareDotted className="me-2" />
+          <div className="min-w-0 flex-1 p-1">
+            <div className="panel h-full interactive-panel" onClick={() => setTrustModalOpen(true)}>
+              <div className="panel-body flex justify-center items-center text-2xl text-subdued select-none">
+                <SquarePlus size="1em" className="me-2" />
                 <div>{t('KeychipPage.AddToTrust')}</div>
               </div>
             </div>
@@ -531,84 +525,84 @@ export function KeychipPage() {
       )}
 
       {/* 移除机台 */}
-      <BModal open={!!removing} onClose={() => setRemoving(null)} title={t('KeychipPage.Remove')}>
+      <AppDialog open={!!removing} onClose={() => setRemoving(null)} title={t('KeychipPage.Remove')}>
         <form>
-          <div className="d-grid">
-            <p className="mb-3 ms-1">{t('KeychipPage.RemoveMessage')}</p>
-            <button type="button" className="btn btn-danger btn-sm" onClick={() => removing && onRemoveKeychip(removing)}>
+          <div className="grid">
+            <p className="mb-4 ms-1">{t('KeychipPage.RemoveMessage')}</p>
+            <ActionButton type="button" variant="danger" size="sm" onClick={() => removing && onRemoveKeychip(removing)}>
               {t('Common.OK')}
-            </button>
+            </ActionButton>
           </div>
         </form>
-      </BModal>
+      </AppDialog>
 
       {/* 重命名 */}
-      <BModal open={!!renaming} onClose={() => setRenaming(null)} title={t('KeychipPage.Rename')}>
+      <AppDialog open={!!renaming} onClose={() => setRenaming(null)} title={t('KeychipPage.Rename')}>
         <form
           onSubmit={(e) => {
             e.preventDefault();
             onRenameSubmit();
           }}
         >
-          <div className="d-grid">
+          <div className="grid">
             <input
               type="text"
-              className="form-control mb-3"
+              className="field mb-4"
               placeholder="机台名"
               value={renameInput}
               onChange={(e) => setRenameInput(e.target.value)}
             />
-            <button type="submit" className="btn btn-primary btn-sm">
+            <ActionButton type="submit" variant="primary" size="sm">
               {t('Common.OK')}
-            </button>
+            </ActionButton>
           </div>
         </form>
-      </BModal>
+      </AppDialog>
 
       {/* 取消信任 */}
-      <BModal open={!!untrusting} onClose={() => setUntrusting(null)} title={t('KeychipPage.Untrust')}>
+      <AppDialog open={!!untrusting} onClose={() => setUntrusting(null)} title={t('KeychipPage.Untrust')}>
         <form>
-          <div className="d-grid">
-            <p className="mb-3 ms-1">{t('KeychipPage.UntrustMessage')}</p>
-            <button type="button" className="btn btn-danger btn-sm" onClick={() => untrusting && onUntrustKeychip(untrusting)}>
+          <div className="grid">
+            <p className="mb-4 ms-1">{t('KeychipPage.UntrustMessage')}</p>
+            <ActionButton type="button" variant="danger" size="sm" onClick={() => untrusting && onUntrustKeychip(untrusting)}>
               {t('Common.OK')}
-            </button>
+            </ActionButton>
           </div>
         </form>
-      </BModal>
+      </AppDialog>
 
       {/* 添加信任机台 */}
-      <BModal open={trustModalOpen} onClose={() => setTrustModalOpen(false)} title={t('KeychipPage.AddToTrust')}>
+      <AppDialog open={trustModalOpen} onClose={() => setTrustModalOpen(false)} title={t('KeychipPage.AddToTrust')}>
         <form
           onSubmit={(e) => {
             e.preventDefault();
             onTrustKeychipSubmit();
           }}
         >
-          <div className="d-grid">
+          <div className="grid">
             <input
               type="text"
-              className="form-control mb-3"
+              className="field mb-4"
               placeholder="KeychipId"
               value={trustIdInput}
               onChange={(e) => setTrustIdInput(e.target.value)}
             />
-            <button type="submit" className="btn btn-primary btn-sm" disabled={!checkKeychipIdValid(trustIdInput)}>
+            <ActionButton type="submit" variant="primary" size="sm" disabled={!checkKeychipIdValid(trustIdInput)}>
               {t('Common.OK')}
-            </button>
+            </ActionButton>
           </div>
         </form>
-      </BModal>
+      </AppDialog>
 
       {/* 游戏版本编辑器 */}
-      <BModal open={!!editor} onClose={() => setEditor(null)}>
+      <AppDialog open={!!editor} onClose={() => setEditor(null)}>
         {editor && (
           <div className="game-version-modal">
-            <div className="modal-header">
-              <h4 id="keychipGameVersionModalTitle" className="modal-title">
+            <div className="dialog-heading">
+              <h4 id="keychipGameVersionModalTitle" className="dialog-caption">
                 {t('KeychipPage.GameVersions.' + editor.version.game)} · {t('KeychipPage.GameVersions.title')}
               </h4>
-              <button type="button" className="btn-close" aria-label="Close" onClick={() => setEditor(null)} />
+              <DismissButton type="button" aria-label="Close" onClick={() => setEditor(null)} />
             </div>
             <form
               onSubmit={(e) => {
@@ -616,19 +610,19 @@ export function KeychipPage() {
                 saveGameVersion();
               }}
             >
-              <div className="modal-body">
-                <section className="game-version-observed mb-4">
+              <div className="dialog-body">
+                <section className="game-version-observed mb-6">
                   <h5>{t('KeychipPage.GameVersions.Observed')}</h5>
                   <div className="game-version-modal-grid">
                     <div>
                       <div className="game-version-label">{t('KeychipPage.GameVersions.ROM')}</div>
-                      <div className="game-version-value observed-rom font-monospace">
+                      <div className="game-version-value observed-rom font-mono">
                         {editor.version.observed.romVersion ?? '—'}
                       </div>
                     </div>
                     <div>
                       <div className="game-version-label">{t('KeychipPage.GameVersions.Data')}</div>
-                      <div className="game-version-value observed-data font-monospace">
+                      <div className="game-version-value observed-data font-mono">
                         {editor.version.observed.dataVersion ?? '—'}
                       </div>
                     </div>
@@ -638,12 +632,12 @@ export function KeychipPage() {
                   <h5>{t('KeychipPage.GameVersions.Manual')}</h5>
                   <div className="game-version-modal-grid">
                     <div>
-                      <label className="form-label game-version-label" htmlFor="manualRomVersion">
+                      <label className="field-label game-version-label" htmlFor="manualRomVersion">
                         {t('KeychipPage.GameVersions.ROM')}
                       </label>
                       <input
                         id="manualRomVersion"
-                        className="form-control font-monospace"
+                        className="field font-mono"
                         type="text"
                         required
                         autoComplete="off"
@@ -652,18 +646,18 @@ export function KeychipPage() {
                         onBlur={() => setVersionTouched(true)}
                       />
                       {versionTouched && !GAME_VERSION_PATTERN.test(romVersion) && (
-                        <div id="manualRomVersionError" className="invalid-feedback d-block game-version-format-error" role="alert">
+                        <div id="manualRomVersionError" className="field-error block game-version-format-error" role="alert">
                           {t('KeychipPage.GameVersions.VersionFormat')}
                         </div>
                       )}
                     </div>
                     <div>
-                      <label className="form-label game-version-label" htmlFor="manualDataVersion">
+                      <label className="field-label game-version-label" htmlFor="manualDataVersion">
                         {t('KeychipPage.GameVersions.Data')}
                       </label>
                       <input
                         id="manualDataVersion"
-                        className="form-control font-monospace"
+                        className="field font-mono"
                         type="text"
                         required
                         autoComplete="off"
@@ -672,7 +666,7 @@ export function KeychipPage() {
                         onBlur={() => setVersionTouched(true)}
                       />
                       {versionTouched && !GAME_VERSION_PATTERN.test(dataVersion) && (
-                        <div id="manualDataVersionError" className="invalid-feedback d-block game-version-format-error" role="alert">
+                        <div id="manualDataVersionError" className="field-error block game-version-format-error" role="alert">
                           {t('KeychipPage.GameVersions.VersionFormat')}
                         </div>
                       )}
@@ -680,11 +674,11 @@ export function KeychipPage() {
                   </div>
                 </section>
               </div>
-              <div className="modal-footer game-version-actions">
+              <div className="dialog-actions game-version-actions">
                 {editor.version.manual.romVersion !== null && editor.version.manual.dataVersion !== null && (
-                  <button
+                  <ActionButton
                     type="button"
-                    className="btn btn-danger me-auto game-version-restore"
+                    variant="danger" className="me-auto game-version-restore"
                     disabled={mutationPending}
                     onClick={requestClearGameVersion}
                   >
@@ -693,19 +687,19 @@ export function KeychipPage() {
                         ? 'KeychipPage.GameVersions.RestoreConfirm'
                         : 'KeychipPage.GameVersions.RestoreAutomatic',
                     )}
-                  </button>
+                  </ActionButton>
                 )}
-                <button type="button" className="btn btn-secondary" onClick={() => setEditor(null)}>
+                <ActionButton type="button" variant="secondary" onClick={() => setEditor(null)}>
                   {t('KeychipPage.GameVersions.Cancel')}
-                </button>
-                <button type="submit" className="btn btn-primary" disabled={mutationPending}>
+                </ActionButton>
+                <ActionButton type="submit" variant="primary" disabled={mutationPending}>
                   {t('KeychipPage.GameVersions.Save')}
-                </button>
+                </ActionButton>
               </div>
             </form>
           </div>
         )}
-      </BModal>
+      </AppDialog>
     </div>
   );
 }

@@ -7,14 +7,14 @@ export type ToastColor = 'danger' | 'warning' | 'success' | null;
 export interface Toast {
   id: number;
   text: string;
-  classname: string | null;
+  tone: ToastColor;
 }
 
 export const toastStore = createStore<Toast[]>([]);
 let nextId = 1;
 
-export function showToast(text: string, classname: string | null = null) {
-  toastStore.set([...toastStore.get(), { id: nextId++, text, classname }]);
+export function showToast(text: string, tone: ToastColor = null) {
+  toastStore.set([...toastStore.get(), { id: nextId++, text, tone }]);
 }
 
 export function removeToast(toast: Toast) {
@@ -25,15 +25,4 @@ export function clearToasts() {
   toastStore.set([]);
 }
 
-/** 等价旧版 MessageService.notice(message, color) */
-export function notice(message: string, color: ToastColor = null) {
-  if (color === 'danger') {
-    showToast(message, 'text-bg-danger');
-  } else if (color === 'warning') {
-    showToast(message, 'text-bg-warning');
-  } else if (color === 'success') {
-    showToast(message, 'text-bg-success');
-  } else {
-    showToast(message);
-  }
-}
+export const notice = showToast;

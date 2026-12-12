@@ -60,8 +60,8 @@ async function install(context: BrowserContext, theme: 'light' | 'dark') {
 async function settle(page: Page) {
   await page.locator('h1.page-heading').waitFor({ state: 'visible', timeout: 30_000 });
   await expect(page.locator('.rival-id-card')).toHaveCount(1);
-  await expect(page.locator('.card-footer .btn-danger')).toHaveCount(rivals.length, { timeout: 30_000 });
-  await expect(page.locator('.progress.fixed-top')).toHaveCount(0, { timeout: 30_000 });
+  await expect(page.locator(':is(.card-footer .btn-danger, .panel-footer .action-danger)')).toHaveCount(rivals.length, { timeout: 30_000 });
+  await expect(page.locator(':is(.progress.fixed-top, .loading-line)')).toHaveCount(0, { timeout: 30_000 });
   await page.evaluate(async () => {
     await document.fonts.ready;
     await Promise.all(Array.from(document.images, (image) => image.decode().catch(() => undefined)));

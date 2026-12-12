@@ -1,3 +1,4 @@
+import { ActionButton } from '@/components/shared/Actions';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { DateTimeField } from '@/components/shared/DateTimeField';
@@ -240,16 +241,16 @@ export function OngekiEventAdmin() {
 
   return (
     <div className="ongeki-event-admin">
-      <p className="text-secondary small">{t('Ongeki.EventAdmin.Description')}</p>
-      {error && <div className="alert alert-danger" role="alert">{error}</div>}
-      {loading && <p className="text-secondary">{t('Ongeki.EventsPage.Loading')}</p>}
+      <p className="text-subdued fine-print">{t('Ongeki.EventAdmin.Description')}</p>
+      {error && <div className="notice notice-danger" role="alert">{error}</div>}
+      {loading && <p className="text-subdued">{t('Ongeki.EventsPage.Loading')}</p>}
       {!loading && events.length === 0 && (
-        <div className="alert alert-info" role="status">{t('Ongeki.EventAdmin.Empty')}</div>
+        <div className="notice notice-info" role="status">{t('Ongeki.EventAdmin.Empty')}</div>
       )}
 
       {events.length > 0 && (
-        <div className="table-responsive" role="region" aria-label={t('Ongeki.EventsPage.Title')} tabIndex={0}>
-          <table className="table table-hover align-middle mb-0">
+        <div className="table-scroll" role="region" aria-label={t('Ongeki.EventsPage.Title')} tabIndex={0}>
+          <table className="data-table highlight-rows align-middle mb-0">
             <thead>
               <tr>
                 <th scope="col">{t('Ongeki.EventAdmin.Column.Event')}</th>
@@ -273,10 +274,10 @@ export function OngekiEventAdmin() {
                     <td>{event.id}</td>
                     <td>
                       {event.chapterName || '—'}
-                      <span className="text-secondary small ms-1">({event.chapterId})</span>
+                      <span className="text-subdued fine-print ms-1">({event.chapterId})</span>
                     </td>
                     <td>
-                      <span className={`badge ${event.type === 2 ? 'text-bg-warning' : 'text-bg-info'}`}>
+                      <span className={`tag ${event.type === 2 ? 'tone-warning' : 'tone-info'}`}>
                         {labelKey ? t(labelKey) : t('Ongeki.EventAdmin.UnknownType', { type: event.type })}
                       </span>
                     </td>
@@ -284,22 +285,22 @@ export function OngekiEventAdmin() {
                     <td>{formatDateTime(event.startDate)}</td>
                     <td>{formatDateTime(event.endDate)}</td>
                     <td>
-                      <button
+                      <ActionButton
                         type="button"
-                        className={`btn btn-sm me-1 ${eventEditorOpen ? 'btn-primary' : 'btn-outline-primary'}`}
+                        size="sm" variant={eventEditorOpen ? 'primary' : 'outline-primary'} className="me-1"
                         aria-expanded={eventEditorOpen}
                         onClick={() => openEventEditor(event)}
                       >
                         {t('Ongeki.EventAdmin.Edit')}
-                      </button>
-                      <button
+                      </ActionButton>
+                      <ActionButton
                         type="button"
-                        className={`btn btn-sm ${musicEditorOpen ? 'btn-primary' : 'btn-outline-secondary'}`}
+                        size="sm" variant={musicEditorOpen ? 'primary' : 'outline-secondary'}
                         aria-expanded={musicEditorOpen}
                         onClick={() => openMusicEditor(event)}
                       >
                         {t('Ongeki.EventAdmin.SongButton', { count: event.songCount })}
-                      </button>
+                      </ActionButton>
                     </td>
                   </tr>
                 );
@@ -310,16 +311,16 @@ export function OngekiEventAdmin() {
       )}
 
       {editing && editor?.mode === 'event' && draft && (
-        <div className="ongeki-event-editor border rounded p-3 mt-3">
-          <h3 className="h6 mb-3">{t('Ongeki.EventAdmin.EditTitle', { name: editingTitle })}</h3>
-          <div className="d-flex flex-wrap align-items-end gap-3">
+        <div className="ongeki-event-editor border rounded-md p-4 mt-4">
+          <h3 className="text-base mb-4">{t('Ongeki.EventAdmin.EditTitle', { name: editingTitle })}</h3>
+          <div className="flex flex-wrap items-end gap-4">
             <div>
-              <label className="form-label small mb-1" htmlFor="ongeki-event-type">
+              <label className="field-label fine-print mb-1" htmlFor="ongeki-event-type">
                 {t('Ongeki.EventAdmin.Column.Type')}
               </label>
               <select
                 id="ongeki-event-type"
-                className="form-select form-select-sm"
+                className="choice-field field-compact"
                 style={{ width: '9rem' }}
                 value={draft.type}
                 disabled={savingEvent}
@@ -336,14 +337,14 @@ export function OngekiEventAdmin() {
               </select>
             </div>
             <div>
-              <label className="form-label small mb-1" htmlFor="ongeki-event-kop">
+              <label className="field-label fine-print mb-1" htmlFor="ongeki-event-kop">
                 {t('Ongeki.EventAdmin.Column.Kop')}
               </label>
               <input
                 id="ongeki-event-kop"
                 type="number"
                 min="0"
-                className="form-control form-control-sm"
+                className="field field-compact"
                 style={{ width: '6rem' }}
                 value={draft.kopId}
                 disabled={savingEvent || draft.type !== 2}
@@ -351,7 +352,7 @@ export function OngekiEventAdmin() {
               />
             </div>
             <div>
-              <span className="form-label small mb-1 d-block">{t('Ongeki.EventAdmin.Column.Start')}</span>
+              <span className="field-label fine-print mb-1 block">{t('Ongeki.EventAdmin.Column.Start')}</span>
               <DateTimeField
                 value={draft.startDate}
                 label={`${editingTitle} ${t('Ongeki.EventAdmin.Column.Start')}`}
@@ -360,7 +361,7 @@ export function OngekiEventAdmin() {
               />
             </div>
             <div>
-              <span className="form-label small mb-1 d-block">{t('Ongeki.EventAdmin.Column.End')}</span>
+              <span className="field-label fine-print mb-1 block">{t('Ongeki.EventAdmin.Column.End')}</span>
               <DateTimeField
                 value={draft.endDate}
                 label={`${editingTitle} ${t('Ongeki.EventAdmin.Column.End')}`}
@@ -369,23 +370,23 @@ export function OngekiEventAdmin() {
               />
             </div>
           </div>
-          <div className="d-flex flex-wrap align-items-center gap-2 mt-3">
-            <button
+          <div className="flex flex-wrap items-center gap-2 mt-4">
+            <ActionButton
               type="button"
-              className="btn btn-primary btn-sm"
+              variant="primary" size="sm"
               disabled={savingEvent}
               onClick={() => void saveEvent(editing)}
             >
               {savingEvent ? t('Ongeki.EventAdmin.Saving') : t('Ongeki.EventAdmin.Save')}
-            </button>
-            <button
+            </ActionButton>
+            <ActionButton
               type="button"
-              className="btn btn-outline-secondary btn-sm"
+              variant="outline-secondary" size="sm"
               disabled={savingEvent}
               onClick={() => setEditor(null)}
             >
               {t('Ongeki.EventAdmin.Cancel')}
-            </button>
+            </ActionButton>
           </div>
           {/* animal-island 主题的日期/时间弹层需要下方留白，否则会被裁掉 */}
           <div className="ongeki-event-editor-spacer" aria-hidden="true" />
@@ -393,17 +394,17 @@ export function OngekiEventAdmin() {
       )}
 
       {editing && editor?.mode === 'music' && (
-        <div className="ongeki-music-editor border rounded p-3 mt-3">
-          <h3 id="ongeki-music-editor-title" className="h6 mb-3">
+        <div className="ongeki-music-editor border rounded-md p-4 mt-4">
+          <h3 id="ongeki-music-editor-title" className="text-base mb-4">
             {t('Ongeki.EventAdmin.MusicTitle', { name: editingTitle })}
           </h3>
-          {loadingSongs && <p className="text-secondary small mb-2">{t('Ongeki.EventAdmin.LoadingSongs')}</p>}
+          {loadingSongs && <p className="text-subdued fine-print mb-2">{t('Ongeki.EventAdmin.LoadingSongs')}</p>}
           {!loadingSongs && songs.length === 0 && (
-            <p className="text-secondary small mb-2">{t('Ongeki.EventAdmin.NoSongs')}</p>
+            <p className="text-subdued fine-print mb-2">{t('Ongeki.EventAdmin.NoSongs')}</p>
           )}
           {!loadingSongs && songs.length > 0 && (
-            <div className="table-responsive mb-2" role="region" aria-labelledby="ongeki-music-editor-title" tabIndex={0}>
-              <table className="table table-sm align-middle mb-0">
+            <div className="table-scroll mb-2" role="region" aria-labelledby="ongeki-music-editor-title" tabIndex={0}>
+              <table className="data-table dense-table align-middle mb-0">
                 <thead>
                   <tr>
                     <th scope="col" style={{ width: '4rem' }}>#</th>
@@ -418,12 +419,12 @@ export function OngekiEventAdmin() {
                     <tr key={song.musicId}>
                       <th scope="row">{index + 1}</th>
                       <td>
-                        <span className="text-secondary me-2">{song.musicId}</span>
+                        <span className="text-subdued me-2">{song.musicId}</span>
                         {song.name || t('Ongeki.EventsPage.UnknownSong')}
                       </td>
                       <td>
                         <select
-                          className="form-select form-select-sm"
+                          className="choice-field field-compact"
                           style={{ width: '9rem' }}
                           aria-label={`${song.musicId} ${t('Ongeki.EventsPage.Difficulty')}`}
                           value={song.level}
@@ -441,13 +442,13 @@ export function OngekiEventAdmin() {
                       </td>
                       <td>{song.chartLevel || '—'}</td>
                       <td>
-                        <button
+                        <ActionButton
                           type="button"
-                          className="btn btn-outline-danger btn-sm"
+                          variant="outline-danger" size="sm"
                           onClick={() => removeSong(song.musicId)}
                         >
                           {t('Ongeki.EventAdmin.Remove')}
-                        </button>
+                        </ActionButton>
                       </td>
                     </tr>
                   ))}
@@ -455,40 +456,40 @@ export function OngekiEventAdmin() {
               </table>
             </div>
           )}
-          <div className="d-flex flex-wrap align-items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <input
               type="number"
               min="1"
-              className="form-control form-control-sm"
+              className="field field-compact"
               style={{ width: '9rem' }}
               placeholder={t('Ongeki.EventAdmin.MusicIdPlaceholder')}
               aria-label={t('Ongeki.EventAdmin.MusicIdPlaceholder')}
               value={newSongId}
               onChange={(input) => setNewSongId(input.target.value)}
             />
-            <button
+            <ActionButton
               type="button"
-              className="btn btn-outline-primary btn-sm"
+              variant="outline-primary" size="sm"
               onClick={() => addSong(editing.id)}
             >
               {t('Ongeki.EventAdmin.Add')}
-            </button>
-            <button
+            </ActionButton>
+            <ActionButton
               type="button"
-              className="btn btn-primary btn-sm"
+              variant="primary" size="sm"
               disabled={savingSongs}
               onClick={() => void saveSongs(editing)}
             >
               {savingSongs ? t('Ongeki.EventAdmin.Saving') : t('Ongeki.EventAdmin.SaveSongs')}
-            </button>
-            <button
+            </ActionButton>
+            <ActionButton
               type="button"
-              className="btn btn-outline-secondary btn-sm"
+              variant="outline-secondary" size="sm"
               disabled={savingSongs}
               onClick={() => setEditor(null)}
             >
               {t('Ongeki.EventAdmin.Cancel')}
-            </button>
+            </ActionButton>
           </div>
         </div>
       )}

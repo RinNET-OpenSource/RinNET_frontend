@@ -23,12 +23,12 @@ export function ChuniV2ProfilePage() {
   return (
     <>
       <h1 className="page-heading">{t('ChuniV2.ProfilePage.Title')}</h1>
-      <div className="card">
-        <div className="card-body">
-          <h5 className="card-title mb-3">{t('ChuniV2.ProfilePage.Overview')}</h5>
-          {profile && <div className="card-subtitle mb-3">{profile.userName}</div>}
+      <div className="panel">
+        <div className="panel-body">
+          <h5 className="panel-title mb-4">{t('ChuniV2.ProfilePage.Overview')}</h5>
+          {profile && <div className="panel-subtitle mb-4">{profile.userName}</div>}
           {profile && (
-            <table className="table table-striped table-borderless">
+            <table className="data-table striped-rows plain-table">
               <tbody>
                 <tr>
                   <th>{t('ChuniV2.ProfilePage.Level')}</th>
@@ -69,11 +69,11 @@ export function ChuniV2ProfilePage() {
         </div>
       </div>
 
-      <div className="card mt-3">
-        <div className="card-body">
-          <h5 className="card-title mb-3">{t('ChuniV2.ProfilePage.ScoreStatistics')}</h5>
+      <div className="panel mt-4">
+        <div className="panel-body">
+          <h5 className="panel-title mb-4">{t('ChuniV2.ProfilePage.ScoreStatistics')}</h5>
           {profile && (
-            <table className="table table-striped table-borderless">
+            <table className="data-table striped-rows plain-table">
               <tbody>
                 <tr>
                   <th>{t('ChuniV2.ProfilePage.TotalHighScore')}</th>

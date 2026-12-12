@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { BModal } from '@/components/shared/BModal';
+import { AppDialog } from '@/components/shared/AppDialog';
 import { assetsHost, enableImages } from '@/lib/utils';
 import { padDigits } from '@/lib/format';
 import { toBattleSprite, toTechSprite, toLevelDecimal } from './pipes';
@@ -49,9 +49,9 @@ export function OngekiRecentItem({ playLog }: { playLog: PlayerPlaylog }) {
   const platinumStars = playLog.platinumScoreStar ?? 0;
 
   return (
-    <div className="card ongeki-recent-item">
-      <div className="recent-song-info card-header hstack gap-2">
-        <div className="jacket-container ratio ratio-1x1">
+    <div className="panel ongeki-recent-item">
+      <div className="recent-song-info panel-header inline-row gap-2">
+        <div className="jacket-container media-frame aspect-square">
           {enableImages && (
             <img
               className="jacket"
@@ -61,10 +61,10 @@ export function OngekiRecentItem({ playLog }: { playLog: PlayerPlaylog }) {
           )}
         </div>
         <div className="overflow-hidden">
-          <div className="song-info-title text-truncate fw-bold">
+          <div className="song-info-title truncate font-bold">
             <span>{playLog.songInfo != null ? playLog.songInfo.name : `MusicID:${playLog.musicId}`}</span>
           </div>
-          <div className="song-info-artist text-truncate">
+          <div className="song-info-artist truncate">
             <span>
               {playLog.songInfo != null
                 ? playLog.songInfo.artistName
@@ -72,17 +72,17 @@ export function OngekiRecentItem({ playLog }: { playLog: PlayerPlaylog }) {
             </span>
           </div>
           <div>
-            <span className={'difficulty ' + diffClass[DIFF_NAMES[level]] + ' badge rounded-pill'}>
+            <span className={'difficulty ' + diffClass[DIFF_NAMES[level]] + ' tag rounded-full'}>
               {DIFF_NAMES[level]} {levelData ? toLevelDecimal(levelData) ?? 'None' : 'None'}
             </span>
           </div>
         </div>
       </div>
-      <div className="play-result card-body">
-        <div className="row align-items-center">
-          <div className="score-area col-12 col-md-6">
-            <div className="row text-nowrap">
-              <div className="col-6 col-sm-3 col-md-6 col-lg-3 text-end">
+      <div className="play-result panel-body">
+        <div className="flow-row items-center">
+          <div className="score-area w-full md:w-1/2">
+            <div className="flow-row truncate">
+              <div className="w-1/2 min-[36rem]:w-1/4 md:w-1/2 min-[62rem]:w-1/4 text-end">
                 <div className="item-header battle-item-header">
                   <span>BATTLE SCORE</span>
                 </div>
@@ -98,7 +98,7 @@ export function OngekiRecentItem({ playLog }: { playLog: PlayerPlaylog }) {
                   <span className="score-font-small">.{padDigits(playLog.overDamage % 100, 2)}%</span>
                 </div>
               </div>
-              <div className="col-6 col-sm-3 col-md-6 col-lg-3 align-items-center d-flex">
+              <div className="w-1/2 min-[36rem]:w-1/4 md:w-1/2 min-[62rem]:w-1/4 items-center flex">
                 {enableImages && (
                   <img
                     className="score-stamp"
@@ -107,7 +107,7 @@ export function OngekiRecentItem({ playLog }: { playLog: PlayerPlaylog }) {
                   />
                 )}
               </div>
-              <div className="col-6 col-sm-3 col-md-6 col-lg-3 text-end">
+              <div className="w-1/2 min-[36rem]:w-1/4 md:w-1/2 min-[62rem]:w-1/4 text-end">
                 <div className="item-header technical-item-header">
                   <span>TECHNICAL SCORE</span>
                 </div>
@@ -132,7 +132,7 @@ export function OngekiRecentItem({ playLog }: { playLog: PlayerPlaylog }) {
                   <div className="score-font-large platinum-score">{playLog.platinumScore}</div>
                 </div>
               </div>
-              <div className="col-6 col-sm-3 col-md-6 col-lg-3 align-items-center d-flex" style={{ maxWidth: 150 }}>
+              <div className="w-1/2 min-[36rem]:w-1/4 md:w-1/2 min-[62rem]:w-1/4 items-center flex" style={{ maxWidth: 150 }}>
                 {enableImages && (
                   <img
                     className="score-stamp"
@@ -142,8 +142,8 @@ export function OngekiRecentItem({ playLog }: { playLog: PlayerPlaylog }) {
                 )}
               </div>
             </div>
-            <div className="row row-cols-2 align-items-center">
-              <div className="col-6 col-sm-auto col-md-6 col-xl-auto text-end">
+            <div className="flow-row *:w-1/2 items-center">
+              <div className="w-1/2 min-[36rem]:w-auto md:w-1/2 min-[75rem]:w-auto text-end">
                 {enableImages && (
                   <img
                     className="score-honor"
@@ -155,7 +155,7 @@ export function OngekiRecentItem({ playLog }: { playLog: PlayerPlaylog }) {
                   />
                 )}
               </div>
-              <div className="col-6 col-sm-auto col-md-6 col-xl-auto text-start">
+              <div className="w-1/2 min-[36rem]:w-auto md:w-1/2 min-[75rem]:w-auto text-start">
                 {enableImages && (
                   <img
                     className="score-honor"
@@ -171,13 +171,13 @@ export function OngekiRecentItem({ playLog }: { playLog: PlayerPlaylog }) {
               </div>
             </div>
           </div>
-          <div className="col-12 col-md-6">
-            <div className="battle-area row">
-              <div className="col-6">
+          <div className="w-full md:w-1/2">
+            <div className="battle-area flow-row">
+              <div className="w-1/2">
                 <div className="recent-chara-container">
-                  <div className="chara-center position-relative">
+                  <div className="chara-center relative">
                     <img
-                      className="chara-center-img position-absolute"
+                      className="chara-center-img absolute"
                       src={
                         assetsHost +
                         `assets/ongeki/card-icon/UI_Card_Icon_${padDigits(playLog.cardInfo2?.id ?? 0, 6)}.webp`
@@ -185,14 +185,14 @@ export function OngekiRecentItem({ playLog }: { playLog: PlayerPlaylog }) {
                       alt=""
                     />
                     <OngekiCardLevel
-                      className="chara-center-level position-absolute"
+                      className="chara-center-level absolute"
                       level={playLog.cardLevel2}
                       attribute={playLog.cardInfo2?.attribute ?? 'Fire'}
                     />
                   </div>
-                  <div className="chara-side position-relative">
+                  <div className="chara-side relative">
                     <img
-                      className="chara-side-img position-absolute"
+                      className="chara-side-img absolute"
                       src={
                         assetsHost +
                         `assets/ongeki/card-icon/UI_Card_Icon_${padDigits(playLog.cardInfo1?.id ?? 0, 6)}.webp`
@@ -200,14 +200,14 @@ export function OngekiRecentItem({ playLog }: { playLog: PlayerPlaylog }) {
                       alt=""
                     />
                     <OngekiCardLevel
-                      className="chara-side-level position-absolute"
+                      className="chara-side-level absolute"
                       level={playLog.cardLevel1}
                       attribute={playLog.cardInfo1?.attribute ?? 'Fire'}
                     />
                   </div>
-                  <div className="chara-side position-relative">
+                  <div className="chara-side relative">
                     <img
-                      className="chara-side-img position-absolute"
+                      className="chara-side-img absolute"
                       src={
                         assetsHost +
                         `assets/ongeki/card-icon/UI_Card_Icon_${padDigits(playLog.cardInfo3?.id ?? 0, 6)}.webp`
@@ -215,15 +215,15 @@ export function OngekiRecentItem({ playLog }: { playLog: PlayerPlaylog }) {
                       alt=""
                     />
                     <OngekiCardLevel
-                      className="chara-side-level position-absolute"
+                      className="chara-side-level absolute"
                       level={playLog.cardLevel3}
                       attribute={playLog.cardInfo3?.attribute ?? 'Fire'}
                     />
                   </div>
                 </div>
               </div>
-              <div className="col-6">
-                <div className="boss position-relative">
+              <div className="w-1/2">
+                <div className="boss relative">
                   <img
                     className="boss-img"
                     alt=""
@@ -233,7 +233,7 @@ export function OngekiRecentItem({ playLog }: { playLog: PlayerPlaylog }) {
                     }
                   />
                   <OngekiCardLevel
-                    className="boss-level position-absolute"
+                    className="boss-level absolute"
                     level={playLog.bossLevel}
                     attribute={ATTR_NAMES[playLog.bossAttribute] ?? 'Fire'}
                   />
@@ -243,13 +243,13 @@ export function OngekiRecentItem({ playLog }: { playLog: PlayerPlaylog }) {
           </div>
         </div>
       </div>
-      <div className="card-footer fw-bold">
+      <div className="panel-footer font-bold">
         <div className="float-start">
           <a className="text-primary cursor-pointer" onClick={() => setDetailsOpen(true)}>
             {t('Ongeki.RecentPage.Details')}
           </a>
         </div>
-        <div className="float-start ms-3">
+        <div className="float-start ms-4">
           <a
             className="text-primary cursor-pointer"
             onClick={() => playLog.songInfo && setRankingMusic(playLog.songInfo)}
@@ -262,13 +262,13 @@ export function OngekiRecentItem({ playLog }: { playLog: PlayerPlaylog }) {
         </div>
       </div>
 
-      <BModal
+      <AppDialog
         open={detailsOpen}
         onClose={() => setDetailsOpen(false)}
         title={t('Ongeki.RecentPage.Details')}
         className="ongeki-judgement-dialog"
       >
-        <table className="judge-table table table-borderless table-sm table-striped table-dark align-middle">
+        <table className="judge-table data-table plain-table dense-table striped-rows dark-table align-middle">
           <tbody>
             <tr>
               <td className="combo">COMBO</td>
@@ -322,7 +322,7 @@ export function OngekiRecentItem({ playLog }: { playLog: PlayerPlaylog }) {
             </tr>
           </tbody>
         </table>
-      </BModal>
+      </AppDialog>
 
       <OngekiSongScoreRanking
         music={rankingMusic}

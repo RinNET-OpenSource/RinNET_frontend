@@ -14,11 +14,11 @@
 }
 
 .game-versions {
-  color: var(--bs-body-color);
+  color: var(--ui-foreground);
 }
 
 .game-versions-title {
-  color: var(--bs-emphasis-color, var(--bs-body-color));
+  color: var(--ui-emphasis, var(--ui-foreground));
   font-size: 1rem;
   margin-bottom: 0.5rem;
 }
@@ -37,10 +37,10 @@
 }
 
 .game-version-panel {
-  background: var(--bs-tertiary-bg, var(--bs-body-bg));
-  border: 1px solid var(--bs-border-color);
-  border-radius: var(--bs-border-radius);
-  color: var(--bs-body-color);
+  background: var(--ui-muted-surface, var(--ui-background));
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius-md);
+  color: var(--ui-foreground);
   padding: 0.75rem;
 }
 
@@ -52,7 +52,7 @@
 }
 
 .game-version-heading {
-  color: var(--bs-emphasis-color, var(--bs-body-color));
+  color: var(--ui-emphasis, var(--ui-foreground));
   justify-content: space-between;
   margin-bottom: 0.625rem;
 }
@@ -74,11 +74,11 @@
 .game-version-label,
 .game-version-source-combined,
 .game-version-source-per-value {
-  color: var(--bs-secondary-color, var(--bs-secondary));
+  color: var(--ui-secondary-foreground, var(--ui-secondary));
 }
 
 .game-version-value {
-  color: var(--bs-emphasis-color, var(--bs-body-color));
+  color: var(--ui-emphasis, var(--ui-foreground));
   font-weight: 600;
   min-width: 0;
   overflow-wrap: anywhere;
@@ -91,7 +91,7 @@
 }
 
 .game-version-source-combined {
-  border-top: 1px solid var(--bs-border-color);
+  border-top: 1px solid var(--ui-border);
   font-size: 0.75rem;
   justify-content: space-between;
   margin-top: 0.5rem;
@@ -99,33 +99,33 @@
 }
 
 .game-version-modal {
-  color: var(--bs-body-color);
+  color: var(--ui-foreground);
 }
 
 .game-version-modal h4,
 .game-version-modal h5 {
-  color: var(--bs-emphasis-color, var(--bs-body-color));
+  color: var(--ui-emphasis, var(--ui-foreground));
 }
 
 .game-version-observed {
-  background: var(--bs-tertiary-bg, var(--bs-body-bg));
-  border: 1px solid var(--bs-border-color);
-  border-radius: var(--bs-border-radius);
+  background: var(--ui-muted-surface, var(--ui-background));
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius-md);
   padding: 0.75rem;
 }
 
-.game-version-actions .btn {
+.game-version-actions .action {
   font-weight: 600;
 }
 
-.modal-footer {
+.dialog-actions {
   display: flex;
   flex-shrink: 0;
   flex-wrap: wrap;
   align-items: center;
   justify-content: flex-end;
   padding: 0.75rem 1rem;
-  border-top: var(--bs-border-width) solid var(--bs-border-color);
+  border-top: var(--ui-border-width) solid var(--ui-border);
 }
 
 @media (max-width: 575.98px) {
@@ -139,7 +139,7 @@
     flex-direction: column;
   }
 
-  .game-version-actions .btn,
+  .game-version-actions .action,
   .game-version-actions .game-version-restore {
     margin: 0 !important;
     width: 100%;
