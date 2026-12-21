@@ -1,0 +1,11 @@
+[
+  { "musicId": 3018, "name": "PEACE BREAKER", "artistName": "Omnipotenx", "genre": "VARIETY", "constants": [4, 7.5, 13.8, 15.3] },
+  { "musicId": 3076, "name": "Blur ℃ircuit", "artistName": "Ryo Fukuda", "genre": "ORIGINAL", "constants": [3, 7, 13.9, 15.1] },
+  { "musicId": 3077, "name": "EVERYTHING I CAN LAYER", "artistName": "Alicemetix", "genre": "ORIGINAL", "constants": [5, 9, 14.2, 15.3] },
+  { "musicId": 3078, "name": "星界のプレアデス", "artistName": "Snail's House", "genre": "ORIGINAL", "constants": [1, 4, 9, 13, 15.6] },
+  { "musicId": 3080, "name": "The Cursed Doll", "artistName": "清風明月（Drop×葉月ゆら）", "genre": "GEKICHUMA", "constants": [2, 5, 10.2, 13.6] },
+  { "musicId": 3081, "name": "oboro", "artistName": "ヒゲドライバー", "genre": "GEKICHUMA", "constants": [3, 6, 10.7, 13.7] },
+  { "musicId": 3082, "name": "Glitter-Glitter", "artistName": "曲：睦月周平／歌：星咲 あかり(CV：赤尾 ひかる)", "genre": "GEKICHUMA", "constants": [2, 6, 10.1, 13] },
+  { "musicId": 3083, "name": "Zitronectar", "artistName": "Reku Mochizuki", "genre": "GEKICHUMA", "constants": [4, 7.5, 12.2, 14.7] },
+  { "musicId": 3084, "name": "Earthly Light", "artistName": "曲：ヘリP／歌：Trium Tone＆⊿TRiEDGE", "genre": "GEKICHUMA", "constants": [3, 6, 10.8, 14.8] }
+]

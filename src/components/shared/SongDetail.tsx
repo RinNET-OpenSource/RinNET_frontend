@@ -1,5 +1,5 @@
 import type { ComponentProps, CSSProperties, ReactNode } from 'react';
-import { Square } from 'lucide-react';
+import { Music2, Square } from 'lucide-react';
 import { SheetClose, SheetContent, SheetTitle } from '@/components/ui/sheet';
 import { DismissButton } from '@/components/shared/Actions';
 import { cn, enableImages } from '@/lib/utils';
@@ -8,7 +8,8 @@ import '@/styles/song-detail.css';
 type SongDetailProps = Pick<ComponentProps<typeof SheetContent>, 'className' | 'overlayClassName' | 'onOpenAutoFocus'> & {
   title: string;
   artist: string;
-  jacket: string;
+  jacket: string | undefined;
+  imageReferrerPolicy?: ComponentProps<'img'>['referrerPolicy'];
   genre?: string;
   onImageError?: ComponentProps<'img'>['onError'];
   children: ReactNode;
@@ -16,7 +17,7 @@ type SongDetailProps = Pick<ComponentProps<typeof SheetContent>, 'className' | '
 
 /** Keep the close control outside the scroll area in every game. */
 export function SongDetailContent({
-  title, artist, jacket, genre, onImageError, children, className, overlayClassName, onOpenAutoFocus,
+  title, artist, jacket, genre, onImageError, imageReferrerPolicy, children, className, overlayClassName, onOpenAutoFocus,
 }: SongDetailProps) {
   const handleOpenAutoFocus: NonNullable<SongDetailProps['onOpenAutoFocus']> = (event) => {
     if (onOpenAutoFocus) {
@@ -44,11 +45,20 @@ export function SongDetailContent({
       <div className="drawer-body">
         <div
           className="music-info-container"
-          style={{ '--jacket-img': enableImages ? `url(${jacket})` : 'none' } as CSSProperties}
+          style={{ '--jacket-img': enableImages && jacket ? `url(${jacket})` : 'none' } as CSSProperties}
         >
-          {enableImages && (
-            <img className="music-img rounded-md" src={jacket} onError={onImageError} alt="" />
-          )}
+          {enableImages &&
+            (jacket ? (
+              <img
+                className="music-img rounded-md"
+                referrerPolicy={imageReferrerPolicy}
+                src={jacket}
+                onError={onImageError}
+                alt=""
+              />
+            ) : (
+              <Music2 className="mx-auto my-4" size={42} aria-hidden="true" />
+            ))}
           <div className="song-detail-hero-copy wrap-anywhere">
             <SheetTitle unstyled asChild>
               <h5 className="music-title panel-title mb-1 font-bold">{title}</h5>
