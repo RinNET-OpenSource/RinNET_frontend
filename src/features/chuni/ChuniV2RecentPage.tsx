@@ -8,7 +8,7 @@ import { notice } from '@/lib/message';
 import { useStore } from '@/lib/store';
 import { getCurrentUser, loadUser } from '@/lib/user';
 import { assetsHost, enableImages } from '@/lib/utils';
-import { padDigits } from '@/lib/format';
+import { ChuniJacket } from './ChuniJacket';
 import { ChuniV2Pagination } from './ChuniV2Pagination';
 import { ChuniV2SongScoreRanking } from './ChuniV2SongScoreRanking';
 import type { ChuniV2Music, ChuniV2PlayLog } from './models';
@@ -203,13 +203,7 @@ export function ChuniV2RecentPage() {
                 <div className="relative">
                   <div className="flex rounded-t-md [--gutter:0px] flex-nowrap">
                     <div>
-                      {enableImages && (
-                        <img
-                          className="jacket"
-                          src={`${assetsHost}assets/chuni/jacket/CHU_UI_Jacket_${padDigits(item.musicId, 4)}.webp`}
-                          alt=""
-                        />
-                      )}
+                      <ChuniJacket musicId={item.musicId} className="jacket" />
                     </div>
                     <div className="grow overflow-hidden">
                       <div className="info-container">
