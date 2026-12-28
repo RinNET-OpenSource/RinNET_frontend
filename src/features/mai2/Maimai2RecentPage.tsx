@@ -8,7 +8,10 @@ import { notice } from '@/lib/message';
 import { useStore } from '@/lib/store';
 import { getCurrentUser, loadUser } from '@/lib/user';
 import { assetsHost, enableImages } from '@/lib/utils';
+import { PlaylogImage } from './PlaylogImage';
 import { Maimai2Pagination } from './Maimai2Pagination';
+import { Maimai2PlaylogPreview } from './Maimai2PlaylogPreview';
+import { combos, syncs, dxStars, isUtage, jacketUrl, judgments, placementLabel, scoreRanks } from './playlog';
 import { Maimai2SongDetail } from './Maimai2SongDetail';
 import type { Maimai2Music, Maimai2Playlog } from './models';
 import './Maimai2RecentPage.css';
@@ -28,15 +31,6 @@ const difficultyClasses = [
   'difficulty-remaster',
 ] as const;
 
-function jacketId(input: number): string {
-  return input.toString().slice(-4).padStart(6, '0');
-}
-
-function imageFallback(event: React.SyntheticEvent<HTMLImageElement>) {
-  const fallback = `${assetsHost}assets/mai2/jacket/UI_Jacket_000000.webp`;
-  if (event.currentTarget.src !== fallback) event.currentTarget.src = fallback;
-}
-
 function comboIcon(status: number): string {
   return ['', 'music_icon_fc', 'music_icon_fcp', 'music_icon_ap', 'music_icon_app'][status] ?? '';
 }
@@ -46,26 +40,13 @@ function syncIcon(status: number): string {
 }
 
 function rankIcon(rank: number): string {
-  return [
-    'music_icon_d', 'music_icon_c', 'music_icon_b', 'music_icon_bb', 'music_icon_bbb',
-    'music_icon_a', 'music_icon_aa', 'music_icon_aaa', 'music_icon_s', 'music_icon_sp',
-    'music_icon_ss', 'music_icon_ssp', 'music_icon_sss', 'music_icon_sssp',
-  ][rank] ?? '';
-}
-
-function dxScoreStar(item: Maimai2Playlog): string {
-  const theoryDeluxe = item.totalCombo * 3;
-  if (item.deluxscore >= theoryDeluxe * 0.97) return '⭐⭐⭐⭐⭐';
-  if (item.deluxscore >= theoryDeluxe * 0.95) return '⭐⭐⭐⭐';
-  if (item.deluxscore >= theoryDeluxe * 0.93) return '⭐⭐⭐';
-  if (item.deluxscore >= theoryDeluxe * 0.9) return '⭐⭐';
-  if (item.deluxscore >= theoryDeluxe * 0.85) return '⭐';
-  return 'DXScore';
+  const label = scoreRanks[rank];
+  return label ? `music_icon_${label.toLowerCase().replace('+', 'p')}` : '';
 }
 
 function DifficultyBadge({ item }: { item: Maimai2Playlog }) {
   if (!item.songInfo) return null;
-  if (item.level === 9) {
+  if (isUtage(item.level, item.musicId)) {
     return <span className="difficulty difficulty-utage tag rounded-full">U﹒TA﹒GE</span>;
   }
   const label = difficultyLabels[item.level];
@@ -103,16 +84,7 @@ function DetailValue({ label, color, children }: { label: string; color?: string
 }
 
 function JudgmentRows({ item }: { item: Maimai2Playlog }) {
-  const rows: Array<[string, number, number, number, number, number]> = [
-    ['TAP', item.tapCriticalPerfect, item.tapPerfect, item.tapGreat, item.tapGood, item.tapMiss],
-    ['HOLD', item.holdCriticalPerfect, item.holdPerfect, item.holdGreat, item.holdGood, item.holdMiss],
-    ['SLIDE', item.slideCriticalPerfect, item.slidePerfect, item.slideGreat, item.slideGood, item.slideMiss],
-  ];
-  if (item.isTouch) {
-    rows.push(['TOUCH', item.touchCriticalPerfect, item.touchPerfect, item.touchGreat, item.touchGood, item.touchMiss]);
-  }
-  rows.push(['BREAK', item.breakCriticalPerfect, item.breakPerfect, item.breakGreat, item.breakGood, item.breakMiss]);
-  return rows.map(([label, ...values]) => (
+  return judgments(item).map(([label, present, ...values]) => label === 'TOUCH' && !present ? null : (
     <tr key={label}>
       <td>{label}</td>
       {values.map((value, index) => <td key={index}>{value}</td>)}
@@ -166,9 +138,12 @@ export function Maimai2RecentPage() {
 
       <div className="record flex flex-col gap-4">
         {recent.map((item, index) => {
-          const hasCombo = item.comboStatus !== 0;
+          const combo = comboIcon(item.comboStatus);
+          const sync = syncIcon(item.syncStatus);
+          const placement = placementLabel(item);
+          const rank = rankIcon(item.scoreRank);
           const hasMultiplayer = item.playerNum > 1;
-          const showClear = !hasCombo && !hasMultiplayer && item.isClear;
+          const showClear = !combo && !hasMultiplayer && item.isClear;
           const expanded = expandedIndex === index;
           return (
             <div className="panel" key={`${item.playlogId}-${item.musicId}-${index}`}>
@@ -183,11 +158,10 @@ export function Maimai2RecentPage() {
                 <div className="block gap-2 flex items-center">
                   <div>
                     {enableImages && (
-                      <img
+                      <PlaylogImage
                         className="song-jacket cover-full"
-                        src={`${assetsHost}assets/mai2/jacket/UI_Jacket_${jacketId(item.musicId)}.webp`}
-                        onError={imageFallback}
-                        alt=""
+                        src={jacketUrl(item.musicId)}
+                        fallback={<span className="song-jacket grid place-items-center text-xs">NO IMAGE</span>}
                       />
                     )}
                   </div>
@@ -208,11 +182,13 @@ export function Maimai2RecentPage() {
                             </div>
                           </div>
                           <div className="recent-rank-icon absolute">
-                            <img
-                              className="rank-icon"
-                              src={`${assetsHost}assets/mai2/common/${rankIcon(item.scoreRank)}.webp`}
-                              alt=""
-                            />
+                            {rank && (
+                              <PlaylogImage
+                                className="rank-icon"
+                                src={`${assetsHost}assets/mai2/common/${rank}.webp`}
+                                alt={scoreRanks[item.scoreRank]}
+                              />
+                            )}
                           </div>
                         </div>
                       </div>
@@ -224,24 +200,24 @@ export function Maimai2RecentPage() {
                   <div className="flow-row justify-between items-center no-wrap">
                     <div className="w-auto">
                       <div className="flex flex-row gap-2" style={{ alignItems: 'center' }}>
-                        {hasCombo && (
+                        {combo && (
                           <div className="min-w-0 flex-1 ms-1">
-                            <img className="honor-img" src={`${assetsHost}assets/mai2/common/${comboIcon(item.comboStatus)}.webp`} alt="" />
+                            <PlaylogImage className="honor-img" src={`${assetsHost}assets/mai2/common/${combo}.webp`} alt={combos[item.comboStatus][1]} />
                           </div>
                         )}
-                        {hasMultiplayer && (
-                          <>
-                            <div className="min-w-0 flex-1">
-                              <img className="honor-img" src={`${assetsHost}assets/mai2/common/${syncIcon(item.syncStatus)}.webp`} alt="" />
-                            </div>
-                            <div className="min-w-0 flex-1">
-                              <img className="rival-img" src={`${assetsHost}assets/mai2/common/${item.vsRank === 0 ? '1st' : '2nd'}.webp`} alt="" />
-                            </div>
-                          </>
+                        {hasMultiplayer && sync && (
+                          <div className="min-w-0 flex-1">
+                            <PlaylogImage className="honor-img" src={`${assetsHost}assets/mai2/common/${sync}.webp`} alt={syncs[item.syncStatus][1]} />
+                          </div>
+                        )}
+                        {placement && (
+                          <div className="min-w-0 flex-1">
+                            <PlaylogImage className="rival-img" src={`${assetsHost}assets/mai2/common/${placement}.webp`} alt={placement} />
+                          </div>
                         )}
                         {showClear && (
                           <div className="min-w-0 flex-1 ms-2">
-                            <img className="clear-img" src={`${assetsHost}assets/mai2/common/clear.webp`} alt="" />
+                            <PlaylogImage className="clear-img" src={`${assetsHost}assets/mai2/common/clear.webp`} alt="CLEAR" />
                           </div>
                         )}
                       </div>
@@ -251,7 +227,7 @@ export function Maimai2RecentPage() {
                         <span className="text-end mx-1">
                           {item.deluxscore}/<span style={{ fontSize: '0.75rem' }}>{item.totalCombo * 3}</span>
                         </span>
-                        <span className="text-end tiny-text mx-1">{dxScoreStar(item)}</span>
+                        <span className="text-end tiny-text mx-1">{'⭐'.repeat(dxStars(item)) || 'DXScore'}</span>
                       </div>
                     </div>
                   </div>
@@ -292,11 +268,12 @@ export function Maimai2RecentPage() {
               </div>
 
               <div className="panel-footer">
-                <div className="flex justify-between">
-                  <div className="items-center flex">{new Date(item.userPlayDate).toLocaleString()}</div>
-                  <div>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>{new Date(item.userPlayDate).toLocaleString()}</div>
+                  <div className="ms-auto flex flex-wrap justify-end gap-2">
+                    <Maimai2PlaylogPreview item={item} />
                     {item.songInfo && (
-                      <ActionButton variant="secondary" size="sm" className="me-2" type="button" onClick={() => setDetailMusic(item.songInfo ?? null)}>
+                      <ActionButton variant="secondary" size="sm" type="button" onClick={() => setDetailMusic(item.songInfo ?? null)}>
                         {t('Maimai2.RecentPage.ShowData')}
                       </ActionButton>
                     )}
