@@ -8,6 +8,7 @@ import { notice } from '@/lib/message';
 import { getCurrentUser, loadUser } from '@/lib/user';
 import { assetsHost, enableImages } from '@/lib/utils';
 import type { Maimai2Music } from './models';
+import { musicDetailEntries } from './music-catalog';
 import type {
   ApiResponse,
   Maimai2Circle,
@@ -210,7 +211,6 @@ export function Maimai2CirclePage() {
         ...music,
         name: typeof music.name === 'string' ? music.name : '',
         artistName: typeof music.artistName === 'string' ? music.artistName : '',
-        details: Array.isArray(music.details) ? music.details : [],
       } as Maimai2Music : null);
     } catch {
       setChallengeMusic(null);
@@ -267,8 +267,8 @@ export function Maimai2CirclePage() {
     : t(value ? 'Maimai2.CirclePage.Claimed' : 'Maimai2.CirclePage.Pending');
 
   const challengeId = userCircleInfo?.circleChallenge?.musicId ?? userCircleInfo?.userCircleChallenge?.musicId ?? 0;
-  const levelSummary = challengeMusic?.details
-    ?.filter((detail): detail is NonNullable<typeof detail> => Boolean(detail))
+  const levelSummary = musicDetailEntries(challengeMusic?.details)
+    .map(([, detail]) => detail)
     .sort((left, right) => left.diff - right.diff)
     .map((detail) => {
       const labels = ['Basic', 'Advanced', 'Expert', 'Master', 'ReMaster', 'Utage'];
@@ -277,7 +277,7 @@ export function Maimai2CirclePage() {
         : `${t('Maimai2.CirclePage.Diff')} ${detail.diff}`;
       return `${label} ${(detail.levelDecimal / 10).toFixed(1)}`;
     })
-    .join(' / ') ?? '';
+    .join(' / ');
 
   async function submitEditor() {
     if (!editorCircle) return;

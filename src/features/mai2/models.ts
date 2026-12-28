@@ -87,7 +87,7 @@ export interface Maimai2Music {
   genreId: number;
   romVersion: number;
   addVersion: number;
-  details: Array<Maimai2MusicDetail | null>;
+  details: Partial<Record<number, Maimai2MusicDetail | null>>;
 }
 
 export interface Maimai2SongRecord {
