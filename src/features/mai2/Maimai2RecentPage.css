@@ -1,4 +1,9 @@
 .maimai2-recent-page .record { display: flex; }
+.maimai2-recent-page .record img[hidden] { display: none; }
+.maimai2-recent-page .record span:is(.honor-img, .rival-img, .clear-img, .rank-icon) {
+  white-space: nowrap;
+  font-weight: bold;
+}
 
 .maimai2-recent-page .song-jacket {
   min-width: 20%;

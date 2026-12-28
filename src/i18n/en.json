@@ -734,6 +734,7 @@
       "Title": "Play Record",
       "DXScore": "DX Score",
       "Detailed": "Show Detail",
+      "GenerateReplica": "Generate replica",
       "ShowData": "Music Data"
     },
     "PhotosPage": {

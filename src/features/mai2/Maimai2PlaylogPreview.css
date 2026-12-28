@@ -1,0 +1,405 @@
+/* Theme borders shrink the 480px record. Glass filters also change image rasterization. */
+[data-theme] .mai2-preview-dialog[data-slot="dialog-content"] {
+  border-width: 0 !important;
+  border-radius: 0 !important;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.mai2-preview-dialog {
+  width: min(480px, 100vw - 12px);
+  max-width: none;
+  max-height: calc(100dvh - 16px);
+  display: block;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  color: white;
+}
+
+.mai2-preview-dialog > [data-slot="dialog-close"] {
+  color: white;
+  top: 8px;
+  right: 1px;
+  width: clamp(24px, 6vw, 30px);
+  height: clamp(24px, 6vw, 30px);
+  display: grid;
+  place-items: center;
+  background: #146dba;
+  border-radius: 50%;
+}
+
+.mai2-preview-dialog .log-frame {
+  max-height: inherit;
+  container-type: inline-size;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: #51bcf3;
+}
+
+.mai2-playlog {
+  position: relative;
+  isolation: isolate;
+  width: 480px;
+  padding: 10px;
+  overflow: hidden;
+  /* Fit the 480px record to the scroll area. tan(atan2(w, h)) gives a unitless w/h. */
+  zoom: tan(atan2(100cqi, 480px));
+  color: #000;
+  background: #51bcf3;
+  text-align: left;
+  font: 14px/19.2px "ヒラギノ角ゴ Pro W3", "メイリオ", Meiryo, "ＭＳ Ｐゴシック", "MS P Gothic", sans-serif;
+  -webkit-font-smoothing: auto;
+  -moz-osx-font-smoothing: auto;
+  letter-spacing: normal;
+  color-scheme: light;
+}
+
+.mai2-playlog img[hidden] { display: none; }
+.mai2-playlog img:not([hidden]) { display: inline-block; vertical-align: middle; }
+.mai2-playlog .log-background { position: absolute; inset: -227px 0 auto; z-index: -1; }
+.mai2-playlog .log-title {
+  width: 410px;
+  margin: 0 25px 23.6px;
+  vertical-align: top;
+}
+.mai2-playlog span.log-title {
+  display: block;
+  border: 6px solid white;
+  border-radius: 24px;
+  background: radial-gradient(#298beb 4px, transparent 4.5px) 0 0/20px 20px,
+              radial-gradient(#298beb 4px, transparent 4.5px) 10px 10px/20px 20px #187de4;
+  color: white;
+  font-size: 18px;
+  line-height: 35px;
+  font-weight: 900;
+  text-align: center;
+  text-shadow: 1px 1px white;
+}
+
+.mai2-playlog .log-track {
+  position: relative;
+  height: 34px;
+  display: flex;
+  align-items: end;
+  gap: 5px;
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+}
+.mai2-playlog .log-track > img { height: 24px; margin-bottom: -1px; }
+.mai2-playlog .log-track > div {
+  margin-left: auto;
+  position: relative;
+  width: 260px;
+  text-align: center;
+  color: black;
+  font-size: 11px;
+  font-weight: normal;
+  height: 34px;
+  line-height: 38px;
+}
+.mai2-playlog .log-track > div img { position: absolute; inset: auto 0 0; z-index: -1; }
+.mai2-playlog .log-track strong { margin-right: 11px; color: #e60000; letter-spacing: normal; }
+.mai2-playlog .log-utage { position: absolute; top: 30%; left: 19%; width: 56px; height: 26px; font-size: 12px; }
+.mai2-playlog .log-utage span { position: absolute; top: 9%; left: 15%; width: 40px; text-align: center; }
+
+.mai2-playlog [data-diff="basic"] { --fill: #45c124; --edge: #025235; }
+.mai2-playlog [data-diff="advanced"] { --fill: #ffba01; --edge: #c7450c; }
+.mai2-playlog [data-diff="expert"] { --fill: #ff7b7b; --edge: #c02138; }
+.mai2-playlog [data-diff="master"] { --fill: #9f51dc; --edge: #67148d; }
+.mai2-playlog [data-diff="remaster"] { --fill: #dbaaff; --edge: #8c2cd5; }
+.mai2-playlog [data-diff="utage"] { --fill: #ff6ffd; --edge: #d00bb1; }
+.mai2-playlog :is(.log-result, .log-player) {
+  position: relative;
+  background: var(--fill, #eaeaea);
+  box-shadow: 1px 3px var(--edge, #0006);
+  border-radius: 10px;
+}
+
+.mai2-playlog :is(.log-song, .log-awards, .log-details, .log-toggle),
+.mai2-playlog .log-player > div:last-child {
+  background: white;
+  box-shadow: 1px 3px #0006;
+  border-radius: 5px;
+}
+
+.mai2-playlog .log-result { padding: 4px; margin-top: 2px; }
+.mai2-playlog .log-song {
+  margin: 17px 60px 5px 5px;
+  padding: 5px 5px 5px 10px;
+  font-size: 13px;
+  word-break: break-all;
+}
+.mai2-playlog .log-level {
+  position: absolute;
+  overflow: hidden;
+  top: 9px;
+  right: 9px;
+  width: 45px;
+  height: 43px;
+  padding-top: 17px;
+  text-align: center;
+  border-radius: 5px;
+}
+.mai2-playlog .log-level img { position: absolute; inset: 0; }
+.mai2-playlog .log-level span { position: relative; }
+.mai2-playlog .log-overview { position: relative; display: flex; padding: 5px 5px 17px; }
+.mai2-playlog .log-jacket {
+  display: grid;
+  place-items: center;
+  width: 192px;
+  height: 192px;
+  border: 1px solid black;
+  color: #777;
+}
+.mai2-playlog .log-jacket:not(:has(img:not([hidden]))) { background: #efefef; }
+.mai2-playlog .log-jacket img { width: 190px; height: 190px; object-fit: cover; }
+.mai2-playlog .log-kind { position: absolute; inset: 0 auto auto 0; height: 16px; font-size: 10px; }
+.mai2-playlog .log-results { width: 250px; overflow: hidden; color: white; }
+.mai2-playlog .log-label {
+  width: 135px;
+  padding: 3px 15px;
+  border-radius: 0 10px 10px 0;
+  background: #4c4c4c80;
+  font: bold 10px/10px sans-serif;
+}
+.mai2-playlog .log-label img { width: 100px; vertical-align: top; }
+.mai2-playlog .log-achievement {
+  position: absolute;
+  top: 43px;
+  right: 100px;
+  width: 150px;
+  text-align: right;
+  line-height: 0;
+  font-size: 29px;
+  text-shadow: 1px 1px black, -1px -1px black, -1px 1px black, 1px -1px black, 0 1px black, 0 -1px black, -1px 0 black, 1px 0 black;
+}
+.mai2-playlog .log-achievement span { font-size: 20px; line-height: 19.2px; }
+.mai2-playlog .log-new { position: absolute; top: 27px; right: 100px; width: 73px; color: #ff7800; font: bold 10px/12px sans-serif; }
+.mai2-playlog .log-rank { position: absolute; top: 10px; right: 5px; width: 87px; font: bold 28px/38px sans-serif; text-align: center; }
+.mai2-playlog .log-divider {
+  float: right;
+  width: 380px;
+  max-width: none;
+  margin-top: 48px;
+}
+.mai2-playlog .log-awards {
+  height: 80px;
+  margin: 58px 0 3px 5px;
+  padding: 5px;
+  color: #ed7800;
+  font-weight: bold;
+}
+.mai2-playlog .log-score {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  border-radius: 5px;
+  padding: 5px;
+  height: 29px;
+  background: #424242;
+  box-shadow: 1px 1px #0006;
+  color: white;
+  font-weight: normal;
+}
+.mai2-playlog .log-awards .log-score { padding-right: 10px; font-size: 15px; }
+.mai2-playlog .log-awards .log-score > img:first-child { width: 80px; }
+.mai2-playlog .log-score:has(.log-stars) { border-bottom-right-radius: 0; }
+.mai2-playlog .log-score .log-new { top: 78px; right: 16px; }
+.mai2-playlog .log-stars { position: absolute; right: 9px; top: 112px; height: 14px; color: #ffc633; }
+.mai2-playlog .log-awards > :is(img,span) { height: 35px; margin: 5px; }
+.mai2-playlog .log-awards > .log-place { float: right; height: 28px; margin: 13px 15px 5px 5px; }
+
+.mai2-playlog .log-details { margin-top: 10px; background: #eaeaea; padding-block: 5px 10px; }
+.mai2-playlog .log-tour { line-height: 0; }
+.mai2-playlog .log-tour-line { width: 450px; height: 9.375px; margin: 5px; }
+.mai2-playlog .log-members { display: flex; justify-content: center; padding-inline: 5px; }
+.mai2-playlog .log-member {
+  width: 19%;
+  min-height: 105px;
+  position: relative;
+  font-size: 12px;
+  line-height: 19.2px;
+  text-align: center;
+}
+.mai2-playlog .log-portrait-frame { position: absolute; left: 8px; top: 15px; width: 73px; }
+/* Scale the crop and its rim about the center of the member slot, as in DX NET. */
+.mai2-playlog .log-portrait-anchor {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: scale(0.5);
+}
+.mai2-playlog .log-portrait {
+  position: absolute;
+  top: -12px;
+  left: -71px;
+  width: 144px;
+  height: 145px;
+  font-size: 24px;
+  display: grid;
+  place-items: center;
+  border-radius: 100px;
+  border: 5px solid white;
+  background: #83dbf8;
+  overflow: hidden;
+}
+.mai2-playlog .log-portrait img { position: absolute; top: -30px; left: -61px; width: 256px; height: 256px; max-width: none; }
+.mai2-playlog .log-awakening { position: absolute; top: 4px; left: 3px; height: 25px; font-size: 11px; }
+.mai2-playlog .log-awakening img { height: 25px; }
+.mai2-playlog .log-awakening > span:last-child { position: absolute; left: 25px; top: 2.5px; }
+.mai2-playlog .log-awakening > span:first-child {
+  display: block;
+  width: 46px;
+  line-height: 25px;
+  padding-left: 5px;
+  text-align: left;
+  color: #dd8700;
+  background: white;
+  border-radius: 12px;
+  font-size: 17px;
+}
+.mai2-playlog .log-member-level { position: absolute; top: 86px; left: 11px; width: 70px; background: #4bbbf5; color: white; border-radius: 10px; box-shadow: 1px 3px #0006; font-size: 13px; }
+.mai2-playlog .log-heading, .mai2-playlog .log-breakdown, .mai2-playlog .log-max {
+  display: flex;
+  justify-content: space-between;
+}
+.mai2-playlog .log-heading { height: 30px; padding-right: 5px; font-weight: bold; }
+.mai2-playlog .log-heading > img { height: 26px; }
+.mai2-playlog .log-timing {
+  display: flex;
+  width: 200px;
+  height: 25px;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 1px 2px #0006;
+  font-size: 12px;
+  font-weight: normal;
+}
+.mai2-playlog .log-timing > span { width: 96px; text-align: right; padding-top: 5px; }
+.mai2-playlog .log-timing > span > * { float: left; height: 10px; margin: -2px 0 0 10px; }
+.mai2-playlog .log-breakdown { padding: 5px; }
+.mai2-playlog table {
+  width: 300px;
+  word-break: normal;
+  border: 2px solid #3e9cf5;
+  border-radius: 5px;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: white;
+  text-align: right;
+  font-size: 11px;
+  font-weight: bold;
+  line-height: 14px;
+}
+.mai2-playlog :is(td, th) { border: 1px solid #c0e5f7; padding: 4px 5px; }
+.mai2-playlog tbody th { white-space: nowrap; }
+.mai2-playlog th { padding-block: 3px; font-size: 8px; line-height: 8px; color: #4762b1; text-align: right; }
+.mai2-playlog thead th { text-align: center; font-size: 7px; height: 25px; }
+.mai2-playlog th img { height: 8px; max-width: none; }
+.mai2-playlog th:nth-child(2) img { height: 15px; }
+.mai2-playlog th:nth-child(3) img { height: 6px; }
+.mai2-playlog td { min-width: 48px; height: 24px; }
+.mai2-playlog tr > :nth-child(2) { color: #ffbc09; }
+.mai2-playlog tr > :nth-child(3) { color: #ff9d00; }
+.mai2-playlog tr > :nth-child(4) { color: #f75ea3; }
+.mai2-playlog tr > :nth-child(5) { color: #2fca4c; }
+.mai2-playlog tr > :nth-child(6) { color: #8c8c8c; }
+.mai2-playlog tbody tr:nth-child(odd) { background: #e1f1f9; }
+
+.mai2-playlog .log-rating { width: 142px; position: relative; font-size: 11px; padding-top: 3px; }
+.mai2-playlog .log-rating > img:first-child { height: 30px; }
+.mai2-playlog .log-rating > .log-rating-value { position: absolute; top: 7px; left: 24.25px; width: 73px; text-align: right; color: white; font-size: 16px; line-height: 21px; }
+.mai2-playlog .log-rating > span:first-child {
+  display: inline-block;
+  width: 103px;
+  padding: 5px;
+  color: white;
+  background: #424242;
+  border-radius: 5px;
+  font: bold 9px/20px sans-serif;
+}
+.mai2-playlog .log-rating > .log-rating-change { position: absolute; right: 0; top: 10px; height: 20px; }
+.mai2-playlog .log-rating > div { position: absolute; right: 0; top: 30px; min-width: 35.75px; white-space: nowrap; }
+.mai2-playlog .log-max { padding: 0 5px; gap: 5px; }
+.mai2-playlog .log-max > div:first-child { width: 50%; }
+.mai2-playlog .log-max > div:last-child { flex: 1; }
+.mai2-playlog .log-max img { height: 20px; }
+.mai2-playlog .log-toggle { display: flex; align-items: center; justify-content: space-between; padding: 5px 5px 5px 15px; margin-top: 10px; word-break: break-all; }
+.mai2-playlog .log-toggle button { flex: none; cursor: pointer; }
+.mai2-playlog .log-toggle:not(:has(.log-player)) > div { align-self: flex-start; padding-top: 5px; }
+.mai2-playlog .log-toggle button img { height: 30px; }
+.mai2-playlog .log-toggle:has(.log-player) { padding: 5px; border: 2px solid black; background: #fff9; }
+.mai2-playlog .log-toggle:has(.log-player) button { align-self: flex-start; margin-top: 15px; line-height: 0; }
+.mai2-playlog .log-player { display: inline-block; vertical-align: top; width: 120px; padding: 3px; font-size: 11px; line-height: 16px; margin-top: 3px; }
+.mai2-playlog .log-player[data-diff] { margin-top: 2px; padding: 4px; }
+.mai2-playlog .log-player:not([data-diff]) { position: static; border-radius: 5px; }
+.mai2-playlog .log-player-heading { display: flex; height: 16px; }
+.mai2-playlog .log-player-heading img { height: 16px; }
+.mai2-playlog .log-player-heading img:last-child { margin-left: auto; }
+.mai2-playlog .log-player[data-diff] img:last-child { height: 14px; }
+.mai2-playlog .log-player > div:last-child { padding: 3px; line-height: 19.2px; text-align: center; }
+
+/* Keep the layout and its labels legible when images are disabled or fail to load. */
+.mai2-playlog .log-track > span:first-child:not(.log-utage) {
+  padding: 2px 5px;
+  border-radius: 5px;
+  background: var(--fill);
+  box-shadow: 0 2px var(--edge);
+  text-shadow: 1px 1px var(--edge);
+}
+.mai2-playlog .log-track > div:not(:has(img:not([hidden]))) { height: 26px; line-height: 26px; background: white; border-radius: 13px; box-shadow: 1px 3px #0006; }
+.mai2-playlog span.log-kind, .mai2-playlog .log-level:not(:has(img:not([hidden]))) { background: white; border-radius: 5px; }
+.mai2-playlog .log-level:not(:has(img:not([hidden])))::before {
+  content: "LEVEL";
+  position: absolute;
+  inset: 0 0 auto;
+  border-radius: 5px 5px 0 0;
+  color: white;
+  background: #424242;
+  font: bold 10px/16px sans-serif;
+}
+.mai2-playlog span.log-rank {
+  text-align: center;
+  color: #ffbd28;
+  font-weight: 900;
+  font-style: italic;
+  -webkit-text-stroke: 1px white;
+  filter: drop-shadow(1px 2px #be5100);
+}
+.mai2-playlog span.log-new {
+  text-shadow: 0 1px white, 1px 0 white, 0 -1px white, -1px 0 white;
+  white-space: nowrap;
+  font-size: 9px;
+  text-align: center;
+}
+.mai2-playlog .log-utage:not(:has(img:not([hidden]))) { background: #c925a6; border: 1px solid white; border-radius: 6px; }
+.mai2-playlog .log-tour:not(:has(.log-tour-line:not([hidden]))) { padding-top: 19.375px; }
+.mai2-playlog .log-tour > span { min-height: 26px; }
+.mai2-playlog span.log-medal {
+  display: inline-block;
+  width: 67px;
+  line-height: 35px;
+  text-align: center;
+  border-radius: 12px;
+  background: #f4fce5;
+  color: #188100;
+  font-size: 17px;
+  vertical-align: middle;
+}
+.mai2-playlog span.log-medal ~ span.log-medal { background: #e9f9ff; color: #137bcc; }
+.mai2-playlog .log-awards span.log-medal:empty { background: #b2b2b2; }
+.mai2-playlog .log-heading > span, .mai2-playlog .log-tour > span {
+  width: 208px;
+  display: block;
+  line-height: 22px;
+  font-weight: bold;
+  padding-left: 20px;
+  background: #45c3f6;
+  border-radius: 0 15px 15px 0;
+  box-shadow: 1px 3px #0003;
+  color: white;
+  text-shadow: 1px 1px #333;
+}
+.mai2-playlog .log-toggle button span { display: block; width: 66px; border-radius: 6px; background: #1786d8; color: white; font: bold 12px/30px sans-serif; }

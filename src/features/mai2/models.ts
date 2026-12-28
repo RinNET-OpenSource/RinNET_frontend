@@ -114,7 +114,11 @@ export interface Maimai2SongRanking {
   score: number;
 }
 
-export interface Maimai2Playlog {
+// Some recent-play responses include the character slots from the full playlog.
+type CharacterSlot = 1 | 2 | 3 | 4 | 5;
+type PlaylogCharacters = Partial<Record<`character${'Id' | 'Level' | 'Awakening'}${CharacterSlot}`, number>>;
+
+export interface Maimai2Playlog extends PlaylogCharacters {
   orderId: number;
   playlogId: number;
   songInfo?: Maimai2Music;
