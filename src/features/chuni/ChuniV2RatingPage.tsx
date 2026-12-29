@@ -5,8 +5,8 @@ import { dbGetByKey } from '@/lib/db/db';
 import { api } from '@/lib/api/client';
 import { notice } from '@/lib/message';
 import { getCurrentUser, loadUser } from '@/lib/user';
-import { assetsHost, enableImages } from '@/lib/utils';
-import { formatNumber, padDigits } from '@/lib/format';
+import { formatNumber } from '@/lib/format';
+import { ChuniJacket } from './ChuniJacket';
 import type { ChuniV2Profile, ChuniV2RatingItem } from './models';
 import { ChuniV2SongScoreRanking } from './ChuniV2SongScoreRanking';
 import type { ChuniV2Song } from './song-models';
@@ -53,13 +53,7 @@ function RatingRecord({
         tabIndex={item.musicId !== 0 ? 0 : undefined}
       >
         <div className="inline-row">
-          {enableImages && (
-            <img
-              className="jacket rounded-s-md"
-              src={`${assetsHost}assets/chuni/jacket/CHU_UI_Jacket_${padDigits(item.musicId, 4)}.webp`}
-              alt=""
-            />
-          )}
+          <ChuniJacket musicId={item.musicId} className="jacket rounded-s-md" />
           {item.musicId !== 0 ? (
             <div className="panel-body overflow-hidden py-0 px-2">
               <div className="truncate font-bold m-0">

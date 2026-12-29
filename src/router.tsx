@@ -188,6 +188,12 @@ export const router = createBrowserRouter([
           { index: true, element: <Navigate to="profile" replace /> },
           { path: 'profile', element: <ChuniV2ProfilePage />, handle: { title: 'Profile' } },
           { path: 'rating', element: <ChuniV2RatingPage />, handle: { title: 'Rating' } },
+          {
+            path: 'trophies',
+            lazy: () => import('@/features/chuni/trophies/ChuniV2TrophyPage'),
+            hydrateFallbackElement: <div className="content" role="status"><span className="busy-indicator" /></div>,
+            handle: { title: 'VersionTrophies' },
+          },
           { path: 'recent', element: <ChuniV2RecentPage />, handle: { title: 'PlayRecord' } },
           { path: 'song', element: <ChuniV2SongListPage />, handle: { title: 'MusicList' } },
           { path: 'song/ranking/:id/:level', element: <ChuniV2SongRankingPage />, handle: { title: 'SongRanking' } },

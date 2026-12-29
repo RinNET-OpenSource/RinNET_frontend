@@ -5,8 +5,7 @@ import { Sheet } from '@/components/ui/sheet';
 import { api } from '@/lib/api/client';
 import { notice } from '@/lib/message';
 import { getCurrentUser } from '@/lib/user';
-import { assetsHost } from '@/lib/utils';
-import { padDigits } from '@/lib/format';
+import { useChuniJacket } from './ChuniJacket';
 import type { ChuniV2Song, ChuniV2SongRankingRow, ChuniV2SongRecord } from './song-models';
 import './ChuniV2SongScoreRanking.css';
 
@@ -56,6 +55,7 @@ export function ChuniV2SongScoreRanking({
   const [sheetOpen, setSheetOpen] = useState(open);
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const music = selectedMusic ?? renderedMusic;
+  const jacket = useChuniJacket(music?.musicId);
   const [songData, setSongData] = useState<Record<number, ChuniV2SongRecord>>({});
   const [ranking, setRanking] = useState<ChuniV2SongRankingRow[]>([]);
   const [currentLevel, setCurrentLevel] = useState(3);
@@ -187,7 +187,9 @@ export function ChuniV2SongScoreRanking({
         overlayClassName="chuni-v2-song-score-ranking-overlay"
         title={music.name}
         artist={music.artistName}
-        jacket={`${assetsHost}assets/chuni/jacket/CHU_UI_Jacket_${padDigits(music.musicId, 4)}.webp`}
+        jacket={jacket.src}
+        onImageError={jacket.onError}
+        imageReferrerPolicy={jacket.referrerPolicy}
       >
         {recordsReady && (
           <section>
@@ -254,7 +256,7 @@ export function ChuniV2SongScoreRanking({
                         {index < 3 ? (
                           <img
                             className="medal"
-                            src={`${assetsHost}assets/${['gold', 'silver', 'bronze'][index]}-medal.svg`}
+                            src={`/assets/${['gold', 'silver', 'bronze'][index]}-medal.svg`}
                             alt=""
                           />
                         ) : (

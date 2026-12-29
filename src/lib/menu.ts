@@ -39,6 +39,7 @@ export const menu = new Map<string, Menu[]>([
     [
       { id: 0, name: 'Profile', url: 'chuni/v2/profile', displayCondition: DisplayCondition.HasProfile },
       { id: 1, name: 'Rating', url: 'chuni/v2/rating', displayCondition: DisplayCondition.HasProfile },
+      { id: 9, name: 'VersionTrophies', url: 'chuni/v2/trophies', displayCondition: DisplayCondition.HasProfile },
       { id: 2, name: 'PlayRecord', url: 'chuni/v2/recent', displayCondition: DisplayCondition.HasProfile },
       { id: 3, name: 'MusicList', url: 'chuni/v2/song', displayCondition: DisplayCondition.Always },
       { id: 4, name: 'Character', url: 'chuni/v2/character', displayCondition: DisplayCondition.HasProfile },

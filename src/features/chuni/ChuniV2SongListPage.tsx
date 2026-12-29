@@ -5,39 +5,14 @@ import { dbGetAll } from '@/lib/db/db';
 import { preloadStates } from '@/lib/db/preload';
 import { notice } from '@/lib/message';
 import { useStore } from '@/lib/store';
-import { assetsHost, enableImages } from '@/lib/utils';
-import { padDigits } from '@/lib/format';
+import { ChuniJacket } from './ChuniJacket';
 import { ChuniV2Pagination } from './ChuniV2Pagination';
 import { ChuniV2SongScoreRanking } from './ChuniV2SongScoreRanking';
+import { RELEASES } from './releases';
 import type { ChuniV2Song, ChuniV2SongLevelInfo } from './song-models';
 import './ChuniV2SongListPage.css';
 
 const PAGE_SIZE = 15;
-
-const RELEASES = [
-  ['v1 1.00.00', 'ORIGIN'],
-  ['v1 1.05.00', 'ORIGIN PLUS'],
-  ['v1 1.10.00', 'AIR'],
-  ['v1 1.15.00', 'AIR PLUS'],
-  ['v1 1.20.00', 'STAR'],
-  ['v1 1.25.00', 'STAR PLUS'],
-  ['v1 1.30.00', 'AMAZON'],
-  ['v1 1.35.00', 'AMAZON PLUS'],
-  ['v1 1.40.00', 'CRYSTAL'],
-  ['v1 1.45.00', 'CRYSTAL PLUS'],
-  ['v1 1.50.00', 'PARADISE'],
-  ['v1 1.55.00', 'PARADISE LOST'],
-  ['v2 2.00.00', 'NEW'],
-  ['v2 2.05.00', 'NEW PLUS'],
-  ['v2 2.10.00', 'SUN'],
-  ['v2 2.15.00', 'SUN PLUS'],
-  ['v2 2.20.00', 'LUMINOUS'],
-  ['v2 2.25.00', 'LUMINOUS PLUS'],
-  ['v2 2.30.00', 'VERSE'],
-  ['v2 2.40.00', 'X-VERSE'],
-  ['v2 2.45.00', 'X-VERSE-X'],
-  ['v2 2.50.00', 'MATE'],
-] as const;
 
 const GENRES = [
   ['POPS_ANIME', 'POPS & ANIME'],
@@ -262,13 +237,7 @@ export function ChuniV2SongListPage() {
         >
           <div className="song-info panel-body inline-row gap-2 p-0">
             <div className="jacket-container media-frame aspect-square">
-              {enableImages && (
-                <img
-                  className="absolute rounded-s-md"
-                  src={`${assetsHost}assets/chuni/jacket/CHU_UI_Jacket_${padDigits(song.musicId, 4)}.webp`}
-                  alt=""
-                />
-              )}
+              <ChuniJacket musicId={song.musicId} className="absolute inset-0 size-full rounded-s-md" />
             </div>
             <div className="overflow-hidden">
               <div className="song-info-title truncate font-bold">
